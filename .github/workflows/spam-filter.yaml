@@ -1,0 +1,61 @@
+name: Spam filter
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  filter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check and close spam
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const blackList = [
+              "recomplauncher",
+            ];
+
+            const isPR = !!context.payload.pull_request;
+            const item = context.payload.issue || context.payload.pull_request;
+            const content = `${item.title}\n${item.body || ""}`.toLowerCase();
+            const matched = blackList.find(term =>
+              content.includes(term.toLowerCase())
+            );
+
+            if (!matched) {
+              console.log("Nothing to report.");
+              return;
+            }
+
+            console.log(`Black listed pattern detected: "${matched}"`);
+
+            const number = item.number;
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: number,
+              body: "Automatically closed: this submission matches our spam filters."
+            });
+
+            if (isPR) {
+              await github.rest.pulls.update({
+                ...context.repo,
+                pull_number: number,
+                state: "closed"
+              });
+            } else {
+              await github.rest.issues.update({
+                ...context.repo,
+                issue_number: number,
+                state: "closed",
+                state_reason: "not_planned"
+              });
+            }
+
+            console.log(`Closed ${isPR ? "PR" : "issue"} #${number}`);
