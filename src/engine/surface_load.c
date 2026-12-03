@@ -981,71 +981,77 @@ static void load_object_collision_model_internal(bool isSOC) {
     s16 *collisionData = gCurrentObject->collisionData;
     f32 tangibleDist = gCurrentObject->oCollisionDistance;
 
-    smlua_call_event_hooks(HOOK_OBJECT_LOAD_COLLISION_MODEL, gCurrentObject, &collisionData, &tangibleDist);
-
-    if (collisionData == NULL) { return; }
-
-    s32 numVertices = 64;
-    if (collisionData[0] == COL_INIT()) {
-        numVertices = collisionData[1];
-    }
-    if (numVertices <= 0) {
-        LOG_ERROR("Object collisions had invalid vertex count");
-        return;
-    }
-    if (numVertices >= 4096) {
-        LOG_ERROR("Object collisions had too many vertices");
-        return;
-    }
-
-    static s32 sVertexDataCount = 0;
-    static s16* sVertexData = NULL;
-
     // start loading collision
     sIsLoadingCollision = true;
 
-    // allocate vertex data
-    if (numVertices > sVertexDataCount || sVertexData == NULL) {
-        if (sVertexData) { free(sVertexData); }
-        sVertexDataCount = numVertices;
-        if (sVertexDataCount < 64) { sVertexDataCount = 64; }
-        sVertexData = malloc((3 * sVertexDataCount + 1) * sizeof(s16));
-        LOG_INFO("Reallocating object vertex data: %u", sVertexDataCount);
-    }
+    smlua_call_event_hooks(HOOK_OBJECT_LOAD_COLLISION_MODEL, gCurrentObject, &collisionData, &tangibleDist);
 
-    u8 anyPlayerInTangibleRange = FALSE;
-    if (!isSOC) {
-        for (s32 i = 0; i < MAX_PLAYERS; i++) {
-            f32 dist = dist_between_objects(gCurrentObject, gMarioStates[i].marioObj);
-            if (dist < tangibleDist) {
-                anyPlayerInTangibleRange = TRUE;
-                break;
+    if (collisionData != NULL) {
+
+        s32 numVertices = 64;
+        if (collisionData[0] == COL_INIT()) {
+            numVertices = collisionData[1];
+        }
+        if (numVertices <= 0) {
+            sIsLoadingCollision = false;
+            LOG_ERROR("Object collisions had invalid vertex count");
+            return;
+        }
+        if (numVertices >= 4096) {
+            sIsLoadingCollision = false;
+            LOG_ERROR("Object collisions had too many vertices");
+            return;
+        }
+
+        static s32 sVertexDataCount = 0;
+        static s16 *sVertexData = NULL;
+
+        // allocate vertex data
+        if (numVertices > sVertexDataCount || sVertexData == NULL) {
+            if (sVertexData) {
+                free(sVertexData);
+            }
+            sVertexDataCount = numVertices;
+            if (sVertexDataCount < 64) {
+                sVertexDataCount = 64;
+            }
+            sVertexData = malloc((3 * sVertexDataCount + 1) * sizeof(s16));
+            LOG_INFO("Reallocating object vertex data: %u", sVertexDataCount);
+        }
+
+        u8 anyPlayerInTangibleRange = FALSE;
+        if (!isSOC) {
+            for (s32 i = 0; i < MAX_PLAYERS; i++) {
+                f32 dist = dist_between_objects(gCurrentObject, gMarioStates[i].marioObj);
+                if (dist < tangibleDist) {
+                    anyPlayerInTangibleRange = TRUE;
+                    break;
+                }
             }
         }
 
-        // If the object collision is supposed to be loaded more than the
-        // drawing distance of 4000, extend the drawing range.
-        if (gCurrentObject->oCollisionDistance > 4000.0f) {
-            gCurrentObject->oDrawingDistance = gCurrentObject->oCollisionDistance;
-        }
-    }
+        // Update if no Time Stop, in range, and in the current room. (or if static)
+        if (isSOC
+            || (!(gTimeStopState & TIME_STOP_ACTIVE) && (anyPlayerInTangibleRange)
+                && !(gCurrentObject->activeFlags & ACTIVE_FLAG_IN_DIFFERENT_ROOM))) {
+            collisionData++;
+            transform_object_vertices(&collisionData, sVertexData);
 
-    // Update if no Time Stop, in range, and in the current room. (or if static)
-    if (isSOC ||
-        (!(gTimeStopState & TIME_STOP_ACTIVE)
-        && (anyPlayerInTangibleRange)
-        && !(gCurrentObject->activeFlags & ACTIVE_FLAG_IN_DIFFERENT_ROOM))
-    ) {
-        collisionData++;
-        transform_object_vertices(&collisionData, sVertexData);
-
-        // TERRAIN_LOAD_CONTINUE acts as an "end" to the terrain data.
-        while (*collisionData != TERRAIN_LOAD_CONTINUE) {
-            load_object_surfaces(&collisionData, sVertexData, isSOC);
+            // TERRAIN_LOAD_CONTINUE acts as an "end" to the terrain data.
+            while (*collisionData != TERRAIN_LOAD_CONTINUE) {
+                load_object_surfaces(&collisionData, sVertexData, isSOC);
+            }
         }
     }
 
     if (!isSOC) {
+
+        // If the object collision is supposed to be loaded more than the
+        // drawing distance of 4000, extend the drawing range.
+        if (tangibleDist > 4000.0f) {
+            gCurrentObject->oDrawingDistance = tangibleDist;
+        }
+
         f32 marioDist = dist_between_objects(gCurrentObject, gMarioStates[0].marioObj);
         if (draw_distance_scalar_is_infinite() ||
             marioDist < gCurrentObject->oDrawingDistance * draw_distance_scalar()

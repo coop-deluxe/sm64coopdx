@@ -539,6 +539,7 @@ bool smlua_call_event_hooks_HOOK_OBJECT_LOAD_COLLISION_MODEL(struct Object *obj,
         // call the callback
         if (0 != smlua_call_hook(L, 1, 2, 0, hook->mod[i], hook->modFile[i])) {
             LOG_LUA("Failed to call the callback for hook %s - '%s/%s'", sLuaHookedEventTypeName[HOOK_OBJECT_LOAD_COLLISION_MODEL], hook->mod[i]->relativePath, hook->modFile[i]->relativePath);
+            lua_settop(L, prevTop);
             continue;
         }
         hookResult = true;
@@ -558,7 +559,7 @@ bool smlua_call_event_hooks_HOOK_OBJECT_LOAD_COLLISION_MODEL(struct Object *obj,
         // return colDistance
         if (lua_type(L, -1) == LUA_TNUMBER) {
             f32 dist = smlua_to_number(L, -1);
-            if (dist >= 0) {
+            if (dist >= 0.0f) {
                 *colDistance = dist;
             }
         }
