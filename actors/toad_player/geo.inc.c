@@ -118,7 +118,7 @@ const GeoLayout toad_player_geo_body[] = {
                   GEO_OPEN_NODE(),
                      GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, toad_player_left_arm), // starts sharing solid color with toad_player_left_forearm (yellow)
                      GEO_OPEN_NODE(),
-                        GEO_ANIMATED_PART(LAYER_OPAQUE, 28, 0, 2, toad_player_left_forearm_shared_dl),
+                        GEO_ANIMATED_PART(LAYER_OPAQUE, 28, 0, 2, toad_player_left_forearm),
                         GEO_OPEN_NODE(),
                            GEO_BRANCH(1, toad_player_geo_left_hand), // stops sharing because hand has its solid color (white)
                         GEO_CLOSE_NODE(),
@@ -128,7 +128,7 @@ const GeoLayout toad_player_geo_body[] = {
                   GEO_OPEN_NODE(),
                      GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, toad_player_right_arm), // starts sharing solid color of his dl with toad_player_right_forearm (yellow)
                      GEO_OPEN_NODE(),
-                        GEO_ANIMATED_PART(LAYER_OPAQUE, 28, 0, -2, toad_player_right_forearm_shared_dl),
+                        GEO_ANIMATED_PART(LAYER_OPAQUE, 28, 0, -2, toad_player_right_forearm),
                         GEO_OPEN_NODE(),
                            GEO_BRANCH(1, toad_player_geo_right_hand), // stops sharing because hand has its solid color (white)
                         GEO_CLOSE_NODE(),
@@ -136,7 +136,7 @@ const GeoLayout toad_player_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, 38, NULL),
+            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, 34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL), // starts sharing solid color of his dl with toad_player_left_leg (purple)
                GEO_OPEN_NODE(),
@@ -146,7 +146,7 @@ const GeoLayout toad_player_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, -38, NULL),
+            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, -34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL), // starts sharing solid color of his dl with toad_player_left_leg (purple)
                GEO_OPEN_NODE(),
@@ -289,7 +289,7 @@ const GeoLayout toad_player_vanish_geo_body[] = {
                   GEO_OPEN_NODE(),
                      GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, toad_player_left_arm), // starts sharing solid color with toad_player_left_forearm (yellow)
                      GEO_OPEN_NODE(),
-                        GEO_ANIMATED_PART(LAYER_TRANSPARENT, 28, 0, 2, toad_player_left_forearm_shared_dl),
+                        GEO_ANIMATED_PART(LAYER_TRANSPARENT, 28, 0, 2, toad_player_left_forearm),
                         GEO_OPEN_NODE(),
                            GEO_BRANCH(1, toad_player_vanish_geo_left_hand), // stops sharing because hand has its solid color (white)
                         GEO_CLOSE_NODE(),
@@ -299,7 +299,7 @@ const GeoLayout toad_player_vanish_geo_body[] = {
                   GEO_OPEN_NODE(),
                      GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, toad_player_right_arm), // starts sharing solid color of his dl with toad_player_right_forearm (yellow)
                      GEO_OPEN_NODE(),
-                        GEO_ANIMATED_PART(LAYER_TRANSPARENT, 28, 0, -2, toad_player_right_forearm_shared_dl),
+                        GEO_ANIMATED_PART(LAYER_TRANSPARENT, 28, 0, -2, toad_player_right_forearm),
                         GEO_OPEN_NODE(),
                            GEO_BRANCH(1, toad_player_vanish_geo_right_hand), // stops sharing because hand has its solid color (white)
                         GEO_CLOSE_NODE(),
@@ -307,7 +307,7 @@ const GeoLayout toad_player_vanish_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, 38, NULL),
+            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, 34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL), // starts sharing solid color of his dl with toad_player_left_leg (purple)
                GEO_OPEN_NODE(),
@@ -317,7 +317,7 @@ const GeoLayout toad_player_vanish_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, -38, NULL),
+            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, -34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL), // starts sharing solid color of his dl with toad_player_left_leg (purple)
                GEO_OPEN_NODE(),
@@ -429,7 +429,7 @@ const GeoLayout toad_player_metal_geo_body[] = {
             GEO_ASM(0, geo_mario_tilt_torso),
             GEO_ROTATION_NODE(0x00, 0, 0, 0),
             GEO_OPEN_NODE(),
-               GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, toad_player_torso_metal),
+               GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, toad_player_metal_torso),
                GEO_OPEN_NODE(),
                   GEO_ANIMATED_PART(LAYER_OPAQUE, 83, 0, 0, NULL),
                   GEO_OPEN_NODE(),
@@ -457,7 +457,7 @@ const GeoLayout toad_player_metal_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, 38, NULL),
+            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, 34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL), // starts sharing metal texture with the dls below
                GEO_OPEN_NODE(),
@@ -467,7 +467,7 @@ const GeoLayout toad_player_metal_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, -38, NULL),
+            GEO_ANIMATED_PART(LAYER_OPAQUE, 13, 7, -34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL),
                GEO_OPEN_NODE(),
@@ -499,7 +499,7 @@ const GeoLayout toad_player_metal_vanish_geo_face_and_wings[] = {
       GEO_SWITCH_CASE(0, geo_switch_mario_cap_on_off),
       GEO_OPEN_NODE(),
          GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_metal_cap_on_shared_dl),
-         GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_metal_cap_off_shared_dl),
+         GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_metal_cap_off_shared_dl_transparent),
       GEO_CLOSE_NODE(),
       GEO_TRANSLATE_ROTATE(0, 138, -117, -132, 22, -40, -135),
       GEO_OPEN_NODE(),
@@ -579,7 +579,7 @@ const GeoLayout toad_player_metal_vanish_geo_body[] = {
             GEO_ASM(0, geo_mario_tilt_torso),
             GEO_ROTATION_NODE(0x00, 0, 0, 0),
             GEO_OPEN_NODE(),
-               GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, toad_player_torso_metal),
+               GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, toad_player_metal_torso),
                GEO_OPEN_NODE(),
                   GEO_ANIMATED_PART(LAYER_TRANSPARENT, 83, 0, 0, NULL),
                   GEO_OPEN_NODE(),
@@ -607,7 +607,7 @@ const GeoLayout toad_player_metal_vanish_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, 38, NULL),
+            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, 34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL), // starts sharing metal texture with the dls below
                GEO_OPEN_NODE(),
@@ -617,7 +617,7 @@ const GeoLayout toad_player_metal_vanish_geo_body[] = {
                   GEO_CLOSE_NODE(),
                GEO_CLOSE_NODE(),
             GEO_CLOSE_NODE(),
-            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, -38, NULL),
+            GEO_ANIMATED_PART(LAYER_TRANSPARENT, 13, 7, -34, NULL),
             GEO_OPEN_NODE(),
                GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL),
                GEO_OPEN_NODE(),
