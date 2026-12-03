@@ -100,7 +100,7 @@ const GeoLayout toad_player_geo_right_hand[] = {
 const GeoLayout toad_player_geo_body[] = {
    GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL),
    GEO_OPEN_NODE(),
-      GEO_SCALE(0x00, 86016),
+      GEO_SCALE(0x00, 199729),
       GEO_OPEN_NODE(),
          GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL), // starts sharing solid color with toad_player_torso (purple)
          GEO_OPEN_NODE(),
@@ -271,7 +271,7 @@ const GeoLayout toad_player_vanish_geo_right_hand[] = {
 const GeoLayout toad_player_vanish_geo_body[] = {
    GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL),
    GEO_OPEN_NODE(),
-      GEO_SCALE(0x00, 86016),
+      GEO_SCALE(0x00, 199729),
       GEO_OPEN_NODE(),
          GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL), // starts sharing solid color with toad_player_torso (purple)
          GEO_OPEN_NODE(),
@@ -421,7 +421,7 @@ const GeoLayout toad_player_metal_geo_right_hand[] = {
 const GeoLayout toad_player_metal_geo_body[] = {
    GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL),
    GEO_OPEN_NODE(),
-      GEO_SCALE(0x00, 86016),
+      GEO_SCALE(0x00, 199729),
       GEO_OPEN_NODE(),
          GEO_ANIMATED_PART(LAYER_OPAQUE, 0, 0, 0, NULL), // starts sharing metal texture with the dls below
          GEO_OPEN_NODE(),
@@ -571,7 +571,7 @@ const GeoLayout toad_player_metal_vanish_geo_right_hand[] = {
 const GeoLayout toad_player_metal_vanish_geo_body[] = {
    GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL),
    GEO_OPEN_NODE(),
-      GEO_SCALE(0x00, 86016),
+      GEO_SCALE(0x00, 199729),
       GEO_OPEN_NODE(),
          GEO_ANIMATED_PART(LAYER_TRANSPARENT, 0, 0, 0, NULL), // starts sharing metal texture with the dls below
          GEO_OPEN_NODE(),
