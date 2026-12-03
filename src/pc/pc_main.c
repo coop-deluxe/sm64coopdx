@@ -406,7 +406,7 @@ void produce_one_frame(void) {
     CTX_EXTENT(CTX_SMLUA, smlua_update);
 
     // If we aren't threaded
-    if (gAudioThread.state == INVALID) {
+    if (gAudioThread.state == THREAD_STATE_INVALID) {
         CTX_EXTENT(CTX_AUDIO, buffer_audio);
     }
 
@@ -647,6 +647,7 @@ int main(int argc, char *argv[]) {
     while (true) {
         debug_context_reset();
         CTX_BEGIN(CTX_TOTAL);
+        call_queued_thread_callbacks();
         gfx_wm_main_loop(produce_one_frame);
 #ifdef DISCORD_SDK
         discord_update();
