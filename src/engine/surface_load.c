@@ -976,12 +976,18 @@ static void load_object_collision_model_internal(bool isSOC) {
     static bool sIsLoadingCollision = false;
 
     if (!gCurrentObject) { return; }
-    if (gCurrentObject->collisionData == NULL) { return; }
     if (sIsLoadingCollision) { return; }
 
+    s16 *collisionData = gCurrentObject->collisionData;
+    f32 tangibleDist = gCurrentObject->oCollisionDistance;
+
+    smlua_call_event_hooks(HOOK_OBJECT_LOAD_COLLISION_MODEL, gCurrentObject, &collisionData, &tangibleDist);
+
+    if (collisionData == NULL) { return; }
+
     s32 numVertices = 64;
-    if (gCurrentObject->collisionData[0] == COL_INIT()) {
-        numVertices = gCurrentObject->collisionData[1];
+    if (collisionData[0] == COL_INIT()) {
+        numVertices = collisionData[1];
     }
     if (numVertices <= 0) {
         LOG_ERROR("Object collisions had invalid vertex count");
@@ -1007,12 +1013,8 @@ static void load_object_collision_model_internal(bool isSOC) {
         LOG_INFO("Reallocating object vertex data: %u", sVertexDataCount);
     }
 
-    s16* collisionData = gCurrentObject->collisionData;
-
     u8 anyPlayerInTangibleRange = FALSE;
     if (!isSOC) {
-        f32 tangibleDist = gCurrentObject->oCollisionDistance;
-
         for (s32 i = 0; i < MAX_PLAYERS; i++) {
             f32 dist = dist_between_objects(gCurrentObject, gMarioStates[i].marioObj);
             if (dist < tangibleDist) {

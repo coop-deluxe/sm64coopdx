@@ -521,6 +521,53 @@ bool smlua_call_event_hooks_HOOK_ON_FIND_POISON_GAS_LEVEL(f32 x, f32 z, f32 *gas
     return false;
 }
 
+bool smlua_call_event_hooks_HOOK_OBJECT_LOAD_COLLISION_MODEL(struct Object *obj, s16 **colData, f32 *colDistance) {
+    lua_State *L = gLuaState;
+    if (L == NULL) { return false; }
+    bool hookResult = false;
+
+    struct LuaHookedEvent *hook = &sHookedEvents[HOOK_OBJECT_LOAD_COLLISION_MODEL];
+    for (int i = 0; i < hook->count; i++) {
+        s32 prevTop = lua_gettop(L);
+
+        // push the callback onto the stack
+        lua_rawgeti(L, LUA_REGISTRYINDEX, hook->reference[i]);
+
+        // push obj
+        smlua_push_object(L, LOT_OBJECT, obj, NULL);
+
+        // call the callback
+        if (0 != smlua_call_hook(L, 1, 2, 0, hook->mod[i], hook->modFile[i])) {
+            LOG_LUA("Failed to call the callback for hook %s - '%s/%s'", sLuaHookedEventTypeName[HOOK_OBJECT_LOAD_COLLISION_MODEL], hook->mod[i]->relativePath, hook->modFile[i]->relativePath);
+            continue;
+        }
+        hookResult = true;
+
+        //no collision if 0
+        if (lua_type(L, -2) == LUA_TNUMBER && smlua_to_number(L, -2) == 0) {
+            *colData = NULL;
+        } else if (lua_type(L, -2) == LUA_TUSERDATA) {
+            // return colData
+
+            Collision *colPointer = (Collision *) smlua_to_cpointer(L, -2, LVT_COLLISION_P);
+            if (gSmLuaConvertSuccess) {
+                *colData = colPointer;
+            }
+        }
+
+        // return colDistance
+        if (lua_type(L, -1) == LUA_TNUMBER) {
+            f32 dist = smlua_to_number(L, -1);
+            if (dist >= 0) {
+                *colDistance = dist;
+            }
+        }
+
+        lua_settop(L, prevTop);
+    }
+    return hookResult;
+}
+
   ////////////////////
  // hooked actions //
 ////////////////////

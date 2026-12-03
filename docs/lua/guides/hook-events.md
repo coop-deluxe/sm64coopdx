@@ -72,3 +72,4 @@
 | HOOK_ON_DYNOS_PACK_TOGGLED | Called after a DynOS pack is toggled | `string` dynosPackName, `boolean` enabled |
 | HOOK_BEFORE_PLAY_MODE_UPDATE | Called before the play mode is ran. Return a number to override the play mode to be ran. | `number` playMode |
 | HOOK_ON_PLAY_MODE_UPDATE | Called after the play mode is ran. Return a number to override the change level. | `number` playMode |
+| HOOK_OBJECT_LOAD_COLLISION_MODEL | Called before a model loads a collision model. Return a `Pointer_Collision` to override the default collision or `0` to ignore it. Return a `number` as a second parameter to override the default collision distance. | [Object](../structs.md#Object) obj |
