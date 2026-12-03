@@ -7,8 +7,8 @@ static const Lights1 toad_cap_black_lights_group = gdSPDefLights1(
 #include "actors/toad_player/toad_player_externs.h"
 #define toad_cap_texture_metal_shade              mario_texture_metal
 #define toad_cap_texture_metal_light              mario_texture_metal
-#define toad_cap_texture_cap                      toad_player_texture_cap
-#define toad_cap_texture_spots                    toad_player_texture_cap
+#define toad_cap_texture_cap                      toad_player_texture_head
+#define toad_cap_texture_spots                    toad_player_texture_head
 #define toad_cap_texture_wings_half_1             mario_texture_wings_half_1
 #define toad_cap_texture_wings_half_2             mario_texture_wings_half_2
 #define toad_cap_texture_metal_wings_half_1_shade mario_texture_metal_wings_half_1

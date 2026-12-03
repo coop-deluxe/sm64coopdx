@@ -1,4 +1,4 @@
-extern ALIGNED8 const Texture toad_player_texture_cap[];
+extern ALIGNED8 const Texture toad_player_texture_head[];
 extern ALIGNED8 const Texture toad_player_texture_hair[];
 extern ALIGNED8 const Texture toad_player_texture_hair_metal[];
 extern ALIGNED8 const Texture toad_player_texture_eyes_front[];

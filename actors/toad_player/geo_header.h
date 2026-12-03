@@ -136,7 +136,7 @@ extern const Gfx toad_player_metal_cap_off_shared_dl[];
 extern const Gfx toad_player_metal_cap_off_shared_dl_transparent[];
 extern const Gfx toad_player_left_hand_open_shared_dl[];
 extern const Gfx toad_player_left_hand_open[];
-extern const Gfx toad_player_metal_left_hand_open[];
+extern const Gfx toad_player_metal_left_hand_open_shared_dl[];
 extern const Gfx toad_player_right_hand_open_dl[];
 extern const Gfx toad_player_right_hand_open[];
 extern const Gfx toad_player_metal_right_hand_open[];

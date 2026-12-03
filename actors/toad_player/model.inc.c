@@ -33,7 +33,7 @@ static const Lights1 toad_player_brown_lights_group = gdSPDefLights1(
 #define toad_player_texture_metal_wings_half_1 mario_texture_metal_wings_half_1
 #define toad_player_texture_metal_wings_half_2 mario_texture_metal_wings_half_2
 
-ALIGNED8 const Texture toad_player_texture_cap[] = {
+ALIGNED8 const Texture toad_player_texture_head[] = {
     #include "actors/toad_player/custom_toad_head.ia16.inc.c"
 };
 
@@ -1488,7 +1488,7 @@ const Gfx mat_toad_player_cap_spots[] = {
     gsDPSetCombineLERP(0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0),
     gsDPSetRenderMode(G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2),
     gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_cap),
+    gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_head),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
     gsDPLoadBlock(7, 0, 0, 1023, 256),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
@@ -1507,7 +1507,7 @@ const Gfx mat_toad_player_cap_spots_transparent[] = {
     gsDPPipeSync(),
     gsDPSetCombineLERP(0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0),
     gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_cap),
+    gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_head),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
     gsDPLoadBlock(7, 0, 0, 1023, 256),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),

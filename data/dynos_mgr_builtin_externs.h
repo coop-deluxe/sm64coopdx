@@ -1677,6 +1677,7 @@ extern ALIGNED8 const Texture luigi_texture_hair_sideburn[];
 extern ALIGNED8 const Texture luigi_texture_mustache[];
 extern ALIGNED8 const Texture toad_player_texture_head[];
 extern ALIGNED8 const Texture toad_player_texture_hair[];
+extern ALIGNED8 const Texture toad_player_texture_hair_metal[];
 extern ALIGNED8 const Texture toad_player_texture_face_neutral[];
 extern ALIGNED8 const Texture toad_player_texture_face_dead[];
 extern ALIGNED8 const Texture toad_player_texture_eyes_front[];
