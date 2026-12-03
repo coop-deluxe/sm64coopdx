@@ -337,7 +337,7 @@ const Gfx toad_player_right_hand_closed_shared_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static const Vtx toad_player_left_foot_dl_vertex[20] = {
+static const Vtx toad_player_left_foot_shared_dl_vertex[20] = {
     {{ {56, 5, 48}, 0, {-16, -16}, {47, 51, 107, 0} }},
     {{ {40, -23, 38}, 0, {-16, -16}, {249, 188, 107, 0} }},
     {{ {64, -32, 20}, 0, {-16, -16}, {69, 159, 43, 0} }},
@@ -360,8 +360,8 @@ static const Vtx toad_player_left_foot_dl_vertex[20] = {
     {{ {-5, -11, -11}, 0, {-16, -16}, {168, 172, 220, 0} }},
 };
 
-const Gfx toad_player_left_foot_dl[] = {
-    gsSPVertex(toad_player_left_foot_dl_vertex + 0, 20, 0),
+const Gfx toad_player_left_foot_shared_dl[] = {
+    gsSPVertex(toad_player_left_foot_shared_dl_vertex + 0, 20, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
     gsSP2Triangles(3, 0, 4, 0, 4, 0, 5, 0),
     gsSP2Triangles(0, 6, 5, 0, 6, 0, 7, 0),
@@ -383,7 +383,7 @@ const Gfx toad_player_left_foot_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static const Vtx toad_player_right_foot_dl_vertex[20] = {
+static const Vtx toad_player_right_foot_shared_dl_vertex[20] = {
     {{ {56, 5, 43}, 0, {-16, -16}, {47, 51, 107, 0} }},
     {{ {-1, -2, 24}, 0, {-16, -16}, {189, 212, 99, 0} }},
     {{ {40, -23, 33}, 0, {-16, -16}, {249, 188, 107, 0} }},
@@ -406,8 +406,8 @@ static const Vtx toad_player_right_foot_dl_vertex[20] = {
     {{ {-1, -2, -29}, 0, {-16, -16}, {188, 214, 157, 0} }},
 };
 
-const Gfx toad_player_right_foot_dl[] = {
-    gsSPVertex(toad_player_right_foot_dl_vertex + 0, 20, 0),
+const Gfx toad_player_right_foot_shared_dl[] = {
+    gsSPVertex(toad_player_right_foot_shared_dl_vertex + 0, 20, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
     gsSP2Triangles(4, 3, 0, 0, 5, 4, 0, 0),
     gsSP2Triangles(5, 0, 6, 0, 0, 7, 6, 0),
@@ -1992,26 +1992,26 @@ const Gfx toad_player_metal_right_hand_closed[] = {
 
 const Gfx toad_player_left_foot[] = {
     gsSPDisplayList(mat_toad_player_brown),
-    gsSPDisplayList(toad_player_left_foot_dl),
+    gsSPDisplayList(toad_player_left_foot_shared_dl),
     gsSPEndDisplayList(),
 };
 
 const Gfx toad_player_metal_left_foot_shared_dl[] = {
     gsSPDisplayList(mat_toad_player_metal),
-    gsSPDisplayList(toad_player_left_foot_dl),
+    gsSPDisplayList(toad_player_left_foot_shared_dl),
     gsSPDisplayList(mat_revert_toad_player_metal),
     gsSPEndDisplayList(),
 };
 
 const Gfx toad_player_right_foot[] = {
     gsSPDisplayList(mat_toad_player_brown),
-    gsSPDisplayList(toad_player_right_foot_dl),
+    gsSPDisplayList(toad_player_right_foot_shared_dl),
     gsSPEndDisplayList(),
 };
 
 const Gfx toad_player_metal_right_foot[] = {
     gsSPDisplayList(mat_toad_player_metal),
-    gsSPDisplayList(toad_player_right_foot_dl),
+    gsSPDisplayList(toad_player_right_foot_shared_dl),
     gsSPDisplayList(mat_revert_toad_player_metal),
     gsSPEndDisplayList(),
 };
