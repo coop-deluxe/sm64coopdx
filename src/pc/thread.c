@@ -13,17 +13,9 @@ static pthread_mutex_t sThreadCallbackMutex = PTHREAD_MUTEX_INITIALIZER;
 
 int init_thread_handle(struct ThreadHandle *handle, void *(*entry)(void *), void *arg, void *sp, size_t sp_size) {
     int err1 = init_mutex(handle);
-    if (err1 != 0) {
-        return err1;
-    }
-
     int err2 = init_thread(handle, entry, arg, sp, sp_size);
-    if (err2 != 0) {
-        destroy_mutex(handle);
-        return err2;
-    }
 
-    return 0;
+    return (err1 != 0 || err2 != 0);
 }
 
 void free_thread_handle(struct ThreadHandle *handle) {
@@ -149,24 +141,13 @@ int init_mutex(struct ThreadHandle *handle) {
     err = pthread_mutexattr_destroy(&mtattr);
     assert(err == 0);
 
-    handle->mutexInited = (ret == 0);
-
     return ret;
 }
 
 int destroy_mutex(struct ThreadHandle *handle) {
     assert(handle != NULL);
 
-    if (!handle->mutexInited) {
-        return 0;
-    }
-
-    int ret = pthread_mutex_destroy(&handle->mutex);
-    if (ret == 0) {
-        handle->mutexInited = false;
-    }
-
-    return ret;
+    return pthread_mutex_destroy(&handle->mutex);
 }
 
 int lock_mutex(struct ThreadHandle *handle) {
