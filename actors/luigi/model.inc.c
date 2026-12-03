@@ -1360,7 +1360,7 @@ const Gfx luigi_metal_torso_shared_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Vtx luigi_l_logo_dl_vertex[7] = {
+static const Vtx luigi_l_logo_dl_vertex[7] = {
     {{{186, 83, 26}, 0, {728, 764}, {0x52, 0x55, 0x30, 0xFF}}},
     {{{147, 31, 77}, 0, {1198, 1106}, {0x04, 0x46, 0x6A, 0xFF}}},
     {{{247, 60, 57}, 0, {1004, 94}, {0x39, 0x4A, 0x55, 0xFF}}},
@@ -1370,7 +1370,7 @@ Vtx luigi_l_logo_dl_vertex[7] = {
     {{{147, 31, -76}, 0, {-206, 1116}, {0x03, 0x46, 0x96, 0xFF}}},
 };
 
-Vtx luigi_eyes_cap_on_dl_vertex[12] = {
+static const Vtx luigi_eyes_cap_on_dl_vertex[12] = {
     {{{94, 76, -56}, 0, {-102, 860}, {0x30, 0x5C, 0xB7, 0xFF}}},
     {{{78, 89, -20}, 0, {282, 1022}, {0x40, 0x5B, 0xC3, 0xFF}}},
     {{{135, 74, -54}, 0, {-88, 412}, {0x19, 0x5C, 0xAC, 0xFF}}},
@@ -1385,7 +1385,7 @@ Vtx luigi_eyes_cap_on_dl_vertex[12] = {
     {{{147, 31, -76}, 0, {-322, 286}, {0x03, 0x46, 0x96, 0xFF}}},
 };
 
-Vtx luigi_hair_sideburn_cap_on_dl_vertex[12] = {
+static const Vtx luigi_hair_sideburn_cap_on_dl_vertex[12] = {
     {{{115, -12, -91}, 0, {916, 184}, {0xED, 0x24, 0x88, 0xFF}}},
     {{{88, 42, -76}, 0, {-70, 700}, {0x11, 0x27, 0x88, 0xFF}}},
     {{{147, 31, -76}, 0, {90, -58}, {0x03, 0x46, 0x96, 0xFF}}},
@@ -1400,7 +1400,7 @@ Vtx luigi_hair_sideburn_cap_on_dl_vertex[12] = {
     {{{147, 31, 77}, 0, {22, -68}, {0x04, 0x46, 0x6A, 0xFF}}},
 };
 
-Vtx luigi_mustache_cap_on_dl_vertex[18] = {
+static const Vtx luigi_mustache_cap_on_dl_vertex[18] = {
     {{{58, 93, 28}, 0, {342, 368}, {0x0E, 0x16, 0x7C, 0xFF}}},
     {{{66, 76, 68}, 0, {898, -18}, {0x23, 0x59, 0x53, 0xFF}}},
     {{{78, 89, 20}, 0, {224, 146}, {0x40, 0x5B, 0x3D, 0xFF}}},
@@ -1421,7 +1421,7 @@ Vtx luigi_mustache_cap_on_dl_vertex[18] = {
     {{{-7, 40, -42}, 0, {806, 1162}, {0x94, 0x1D, 0xC4, 0xFF}}},
 };
 
-Vtx luigi_face_cap_dl_vertex[30] = {
+static const Vtx luigi_face_cap_dl_vertex[30] = {
     {{{115, -12, -91}, 0, {0, 0}, {0xED, 0x24, 0x88, 0xFF}}},
     {{{129, -50, -108}, 0, {0, 0}, {0xDE, 0xD4, 0x8E, 0xFF}}},
     {{{88, -51, -73}, 0, {0, 0}, {0xD9, 0xAF, 0xA6, 0xFF}}},
@@ -1454,7 +1454,7 @@ Vtx luigi_face_cap_dl_vertex[30] = {
     {{{186, 83, -25}, 0, {0, 0}, {0x51, 0x54, 0xCF, 0xFF}}},
 };
 
-Vtx luigi_face_part_cap_on_dl_vertex[60] = {
+static const Vtx luigi_face_part_cap_on_dl_vertex[60] = {
     {{{24, 91, 0}, 0, {0, 0}, {0x95, 0x44, 0x00, 0xFF}}},
     {{{13, 83, -24}, 0, {0, 0}, {0xB1, 0x61, 0xEA, 0xFF}}},
     {{{13, 83, 24}, 0, {0, 0}, {0xB1, 0x61, 0x16, 0xFF}}},
@@ -1517,7 +1517,7 @@ Vtx luigi_face_part_cap_on_dl_vertex[60] = {
     {{{77, 157, 0}, 0, {0, 0}, {0x27, 0x79, 0x00, 0xFF}}},
 };
 
-Vtx luigi_face_back_hair_cap_on_dl_vertex[19] = {
+static const Vtx luigi_face_back_hair_cap_on_dl_vertex[19] = {
     {{{62, -96, 42}, 0, {0, 0}, {0xC9, 0x99, 0x31, 0xFF}}},
     {{{88, -51, 74}, 0, {0, 0}, {0xD9, 0xAF, 0x59, 0xFF}}},
     {{{51, -44, 65}, 0, {0, 0}, {0xE3, 0xCA, 0x6F, 0xFF}}},
@@ -1539,7 +1539,7 @@ Vtx luigi_face_back_hair_cap_on_dl_vertex[19] = {
     {{{5, -113, 53}, 0, {0, 0}, {0xDA, 0x93, 0x35, 0xFF}}},
 };
 
-Gfx luigi_l_logo_dl[] = {
+const Gfx luigi_l_logo_dl[] = {
     gsSPVertex(luigi_l_logo_dl_vertex + 0, 7, 0),
     gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
     gsSP2Triangles(3, 4, 0, 0, 3, 5, 4, 0),
@@ -1547,7 +1547,7 @@ Gfx luigi_l_logo_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_eyes_cap_on_dl[] = {
+const Gfx luigi_eyes_cap_on_dl[] = {
     gsSPVertex(luigi_eyes_cap_on_dl_vertex + 0, 12, 0),
     gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
     gsSP2Triangles(1, 4, 3, 0, 1, 5, 4, 0),
@@ -1558,7 +1558,7 @@ Gfx luigi_eyes_cap_on_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_hair_sideburn_cap_on_dl[] = {
+const Gfx luigi_hair_sideburn_cap_on_dl[] = {
     gsSPVertex(luigi_hair_sideburn_cap_on_dl_vertex + 0, 12, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
     gsSP2Triangles(1, 3, 4, 0, 4, 5, 1, 0),
@@ -1567,7 +1567,7 @@ Gfx luigi_hair_sideburn_cap_on_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_mustache_cap_on_dl[] = {
+const Gfx luigi_mustache_cap_on_dl[] = {
     gsSPVertex(luigi_mustache_cap_on_dl_vertex + 0, 18, 0),
     gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
     gsSP2Triangles(0, 4, 3, 0, 5, 3, 4, 0),
@@ -1580,7 +1580,7 @@ Gfx luigi_mustache_cap_on_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_face_part_cap_on_dl[] = {
+const Gfx luigi_face_part_cap_on_dl[] = {
     gsSPVertex(luigi_face_part_cap_on_dl_vertex + 0, 60, 0),
     gsSP2Triangles(0, 1, 2, 0, 2, 1, 3, 0),
     gsSP2Triangles(1, 4, 3, 0, 5, 3, 4, 0),
@@ -1625,7 +1625,7 @@ Gfx luigi_face_part_cap_on_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_face_cap_dl[] = {
+const Gfx luigi_face_cap_dl[] = {
     gsSPVertex(luigi_face_cap_dl_vertex + 0, 30, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
     gsSP2Triangles(4, 3, 0, 0, 4, 5, 3, 0),
@@ -1652,7 +1652,7 @@ Gfx luigi_face_cap_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_face_back_hair_cap_on_dl[] = {
+const Gfx luigi_face_back_hair_cap_on_dl[] = {
     gsSPVertex(luigi_face_back_hair_cap_on_dl_vertex + 0, 19, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
     gsSP2Triangles(2, 4, 3, 0, 4, 2, 5, 0),
@@ -2333,7 +2333,7 @@ const Gfx luigi_metal_cap_on_shared_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Vtx luigi_eyes_cap_off_dl_vertex[12] = {
+static const Vtx luigi_eyes_cap_off_dl_vertex[12] = {
     {{{94, 76, -56}, 0, {-102, 860}, {0x30, 0x5C, 0xB7, 0xFF}}},
     {{{78, 89, -20}, 0, {282, 1022}, {0x40, 0x5B, 0xC3, 0xFF}}},
     {{{135, 74, -54}, 0, {-88, 412}, {0x19, 0x5C, 0xAC, 0xFF}}},
@@ -2348,7 +2348,7 @@ Vtx luigi_eyes_cap_off_dl_vertex[12] = {
     {{{147, 31, -76}, 0, {-322, 286}, {0xFE, 0x36, 0x8D, 0xFF}}},
 };
 
-Vtx luigi_hair_sideburn_cap_off_dl_vertex[12] = {
+static const Vtx luigi_hair_sideburn_cap_off_dl_vertex[12] = {
     {{{88, 42, 77}, 0, {-74, 726}, {0x10, 0x28, 0x77, 0xFF}}},
     {{{34, 34, 79}, 0, {196, 1366}, {0xDA, 0x21, 0x75, 0xFF}}},
     {{{32, -5, 85}, 0, {968, 1192}, {0xC2, 0x05, 0x6F, 0xFF}}},
@@ -2363,7 +2363,7 @@ Vtx luigi_hair_sideburn_cap_off_dl_vertex[12] = {
     {{{147, 31, -76}, 0, {90, -58}, {0xFE, 0x36, 0x8D, 0xFF}}},
 };
 
-Vtx luigi_mustache_cap_off_dl_vertex[18] = {
+static const Vtx luigi_mustache_cap_off_dl_vertex[18] = {
     {{{66, 76, -67}, 0, {992, -10}, {0x23, 0x59, 0xAD, 0xFF}}},
     {{{58, 93, -27}, 0, {360, 296}, {0x0E, 0x16, 0x84, 0xFF}}},
     {{{78, 89, -20}, 0, {322, -20}, {0x40, 0x5B, 0xC3, 0xFF}}},
@@ -2384,7 +2384,7 @@ Vtx luigi_mustache_cap_off_dl_vertex[18] = {
     {{{34, 34, 79}, 0, {1276, 438}, {0xDA, 0x21, 0x75, 0xFF}}},
 };
 
-Vtx luigi_face_part_cap_off_dl_vertex[60] = {
+static const Vtx luigi_face_part_cap_off_dl_vertex[60] = {
     {{{66, 76, -67}, 0, {0, 0}, {0x23, 0x59, 0xAD, 0xFF}}},
     {{{78, 89, -20}, 0, {0, 0}, {0x40, 0x5B, 0xC3, 0xFF}}},
     {{{94, 76, -56}, 0, {0, 0}, {0x30, 0x5C, 0xB7, 0xFF}}},
@@ -2447,7 +2447,7 @@ Vtx luigi_face_part_cap_off_dl_vertex[60] = {
     {{{80, -24, 93}, 0, {0, 0}, {0x04, 0x59, 0x5B, 0xFF}}},
 };
 
-Vtx luigi_face_hair_cap_off_dl_vertex[52] = {
+static const Vtx luigi_face_hair_cap_off_dl_vertex[52] = {
     {{{147, 31, 77}, 0, {0, 0}, {0x05, 0x38, 0x72, 0xFF}}},
     {{{191, 66, 66}, 0, {0, 0}, {0x10, 0x52, 0x5F, 0xFF}}},
     {{{142, 63, 58}, 0, {0, 0}, {0xE4, 0x5D, 0x52, 0xFF}}},
@@ -2502,7 +2502,7 @@ Vtx luigi_face_hair_cap_off_dl_vertex[52] = {
     {{{5, -113, -53}, 0, {0, 0}, {0xDA, 0x93, 0xCB, 0xFF}}},
 };
 
-Gfx luigi_eyes_cap_off_dl[] = {
+const Gfx luigi_eyes_cap_off_dl[] = {
     gsSPVertex(luigi_eyes_cap_off_dl_vertex + 0, 12, 0),
     gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
     gsSP2Triangles(1, 4, 3, 0, 1, 5, 4, 0),
@@ -2513,7 +2513,7 @@ Gfx luigi_eyes_cap_off_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_mustache_cap_off_dl[] = {
+const Gfx luigi_mustache_cap_off_dl[] = {
     gsSPVertex(luigi_mustache_cap_off_dl_vertex + 0, 18, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
     gsSP2Triangles(0, 4, 3, 0, 5, 3, 4, 0),
@@ -2526,7 +2526,7 @@ Gfx luigi_mustache_cap_off_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_hair_sideburn_cap_off_dl[] = {
+const Gfx luigi_hair_sideburn_cap_off_dl[] = {
     gsSPVertex(luigi_hair_sideburn_cap_off_dl_vertex + 0, 12, 0),
     gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
     gsSP2Triangles(3, 4, 0, 0, 5, 0, 4, 0),
@@ -2535,7 +2535,7 @@ Gfx luigi_hair_sideburn_cap_off_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_face_part_cap_off_dl[] = {
+const Gfx luigi_face_part_cap_off_dl[] = {
     gsSPVertex(luigi_face_part_cap_off_dl_vertex + 0, 60, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
     gsSP2Triangles(3, 2, 4, 0, 4, 5, 3, 0),
@@ -2580,7 +2580,7 @@ Gfx luigi_face_part_cap_off_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx luigi_face_hair_cap_off_dl[] = {
+const Gfx luigi_face_hair_cap_off_dl[] = {
     gsSPVertex(luigi_face_hair_cap_off_dl_vertex + 0, 52, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
     gsSP2Triangles(0, 4, 3, 0, 5, 3, 4, 0),
