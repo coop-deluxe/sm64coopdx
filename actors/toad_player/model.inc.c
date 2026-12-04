@@ -2361,7 +2361,7 @@ const Gfx toad_player_cap_off_eyes_dead[] = {
 const Gfx toad_player_cap_off_eyes_front_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_center),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
@@ -2370,7 +2370,7 @@ const Gfx toad_player_cap_off_eyes_front_transparent[] = {
 const Gfx toad_player_cap_off_eyes_half_closed_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_half_closed),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
@@ -2379,7 +2379,7 @@ const Gfx toad_player_cap_off_eyes_half_closed_transparent[] = {
 const Gfx toad_player_cap_off_eyes_closed_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_closed),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
@@ -2388,7 +2388,7 @@ const Gfx toad_player_cap_off_eyes_closed_transparent[] = {
 const Gfx toad_player_cap_off_eyes_right_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_right),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
@@ -2397,7 +2397,7 @@ const Gfx toad_player_cap_off_eyes_right_transparent[] = {
 const Gfx toad_player_cap_off_eyes_left_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_left),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
@@ -2406,7 +2406,7 @@ const Gfx toad_player_cap_off_eyes_left_transparent[] = {
 const Gfx toad_player_cap_off_eyes_up_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_up),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
@@ -2415,7 +2415,7 @@ const Gfx toad_player_cap_off_eyes_up_transparent[] = {
 const Gfx toad_player_cap_off_eyes_down_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_down),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
@@ -2424,7 +2424,7 @@ const Gfx toad_player_cap_off_eyes_down_transparent[] = {
 const Gfx toad_player_cap_off_eyes_dead_transparent[] = {
     gsSPDisplayList(mat_toad_player_hair_transparent),
     gsSPDisplayList(toad_player_face_hair_cap_off_dl),
-    gsSPDisplayList(mat_toad_player_hair_transparent),
+    gsSPDisplayList(mat_revert_toad_player_hair_transparent),
     gsSPDisplayList(mat_toad_player_eyes_dead),
     gsSPDisplayList(toad_player_face_part_cap_off_dl),
     gsSPEndDisplayList(),
