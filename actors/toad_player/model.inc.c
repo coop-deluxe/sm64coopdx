@@ -1813,6 +1813,7 @@ const Gfx mat_revert_toad_player_metal_right_hand_cap_wing[] = {
     gsDPPipeSync(),
     gsDPSetCombineMode(G_CC_SHADE, G_CC_SHADE),
     gsSPSetGeometryMode(G_CULL_BACK | G_SHADING_SMOOTH),
+    gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPEndDisplayList(),
 };
 
@@ -1837,6 +1838,7 @@ const Gfx mat_revert_toad_player_metal_right_hand_cap_wing_tip[] = {
     gsDPPipeSync(),
     gsDPSetCombineMode(G_CC_SHADE, G_CC_SHADE),
     gsSPSetGeometryMode(G_CULL_BACK | G_SHADING_SMOOTH),
+    gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPEndDisplayList(),
 };
 
