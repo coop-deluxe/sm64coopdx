@@ -1795,7 +1795,7 @@ const Gfx mat_revert_toad_player_right_hand_cap_wing_tip[] = {
 const Gfx mat_toad_player_metal_right_hand_cap_wing[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_CULL_BACK),
-    gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL1, 0, ENVIRONMENT, COMBINED, 0, 0, 0, COMBINED),
+    gsDPSetCombineLERP(TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL1, 0, PRIMITIVE, COMBINED, 0, 0, 0, COMBINED),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
     gsSPCopyLightsPlayerPart(CAP),
@@ -1820,7 +1820,7 @@ const Gfx mat_revert_toad_player_metal_right_hand_cap_wing[] = {
 const Gfx mat_toad_player_metal_right_hand_cap_wing_tip[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_CULL_BACK),
-    gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL1, 0, ENVIRONMENT, COMBINED, 0, 0, 0, COMBINED),
+    gsDPSetCombineLERP(TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL1, 0, PRIMITIVE, COMBINED, 0, 0, 0, COMBINED),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
     gsSPCopyLightsPlayerPart(CAP),

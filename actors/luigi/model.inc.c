@@ -2328,12 +2328,14 @@ const Gfx luigi_face_hair_cap_off_dl[] = {
 // 0x040139C0 - 0x040139E8
 const Gfx luigi_face_cap_off_dl[] = {
     gsSPDisplayList(luigi_hair_sideburn_cap_off_dl),
-    gsDPSetCombineLERP(PRIMITIVE, 0, TEXEL0, 0, TEXEL0, 0, ENVIRONMENT, 0, 1, 0, COMBINED, COMBINED, 0, 0, 0, COMBINED),
+    gsDPSetCombineLERP(1, 0, PRIMITIVE, ENVIRONMENT, 0, 0, 0, 0, COMBINED, 0, TEXEL0, 0, TEXEL0, 0, ENVIRONMENT, 0),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPSetRenderMode(G_RM_NOOP, G_RM_AA_ZB_XLU_SURF2),
     gsSPTexture(65535, 65535, 0, 0, 1),
     gsDPSetPrimColor(0, 0, 115, 6, 0, 255),
     gsSPCopyPlayerPartToColor(G_COL_PRIM, 4, 0),
+    gsDPSetEnvRGB(57, 3, 0),
+    gsSPCopyPlayerPartToColor(G_COL_ENV, 4, 1),
     gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, luigi_texture_hair_sideburn),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
     gsDPLoadBlock(7, 0, 0, 1023, 256),
@@ -2552,11 +2554,13 @@ const Gfx luigi_cap_off_eyes_dead[] = {
 // 0x040139C0 - 0x040139E8
 const Gfx luigi_face_cap_off_transparent_dl[] = {
     gsSPDisplayList(luigi_hair_sideburn_cap_off_dl),
-    gsDPSetCombineLERP(PRIMITIVE, 0, TEXEL0, 0, TEXEL0, 0, ENVIRONMENT, 0, 1, 0, COMBINED, COMBINED, 0, 0, 0, COMBINED),
+    gsDPSetCombineLERP(1, 0, PRIMITIVE, ENVIRONMENT, 0, 0, 0, 0, COMBINED, 0, TEXEL0, 0, TEXEL0, 0, ENVIRONMENT, 0),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
     gsDPSetPrimColor(0, 0, 115, 6, 0, 255),
     gsSPCopyPlayerPartToColor(G_COL_PRIM, 4, 0),
+    gsDPSetEnvRGB(57, 3, 0),
+    gsSPCopyPlayerPartToColor(G_COL_ENV, 4, 1),
     gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, luigi_texture_hair_sideburn),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
     gsDPLoadBlock(7, 0, 0, 1023, 256),
@@ -3242,7 +3246,7 @@ const Gfx luigi_metal_right_hand_cap_shared_dl[] = {
 const Gfx luigi_metal_right_hand_cap_shared_dl_wings[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_CULL_BACK),
-    gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, TEXEL0, 0, SHADE, 0, TEXEL1, 0, ENVIRONMENT, COMBINED, 0, 0, 0, COMBINED),
+    gsDPSetCombineLERP(TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL1, 0, PRIMITIVE, COMBINED, 0, 0, 0, COMBINED),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
     gsSPCopyLightsPlayerPart(CAP),
