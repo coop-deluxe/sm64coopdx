@@ -2759,10 +2759,11 @@ const Gfx mario_metal_right_hand_cap_shared_dl[] = {
 const Gfx mario_metal_right_hand_cap_shared_dl_wings[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_CULL_BACK),
-    gsDPSetCombineLERP(TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL1, 0, SHADE, COMBINED, 0, 0, 0, COMBINED),
+    gsDPSetCombineLERP(TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL1, 0, PRIMITIVE, COMBINED, 0, 0, 0, COMBINED),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
-    gsSPCopyLightsPlayerPart(CAP),
+    gsDPSetPrimColor(0, 0, 127, 127, 127, 255),
+    gsSPCopyPlayerPartToColor(G_COL_PRIM, 6, 0),
     gsDPSetEnvRGB(127, 127, 127),
     gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, mario_texture_metal_wings_half_1),
     gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
