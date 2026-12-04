@@ -227,53 +227,37 @@ const Gfx mat_revert_toad_cap_metal[] = {
     gsSPEndDisplayList(),
 };
 
-const Gfx mat_toad_cap_base[] = {
-    gsSPCopyLightsPlayerPart(GLOVES),
+const Gfx mat_toad_cap_top[] = {
+    gsSPSetLights1(toad_cap_seg3_lights_0301CF20),
     gsDPPipeSync(),
-    gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+    gsDPSetCombineLERP(PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, 0, 0, 0, ENVIRONMENT, COMBINED, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
+    gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
+    gsDPSetPrimColor(0, 0, 255, 0, 0, 255),
+    gsSPCopyPlayerPartToColor(G_COL_PRIM, 6, 0),
+    gsDPSetEnvRGB(255, 255, 255),
+    gsSPCopyPlayerPartToColor(G_COL_ENV, 2, 0),
+    gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_cap_texture_head),
+    gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+    gsDPLoadBlock(7, 0, 0, 1023, 256),
+    gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+    gsDPSetTileSize(0, 0, 0, 124, 124),
+    gsSPEndDisplayList(),
+};
+
+const Gfx mat_revert_toad_cap_top[] = {
+    gsDPPipeSync(),
+    gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_cap_bottom[] = {
+    gsSPSetLights1(toad_cap_seg3_lights_0301CF20),
     gsDPPipeSync(),
     gsDPSetCombineLERP(PRIMITIVE, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, PRIMITIVE, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
     gsSPTexture(65535, 65535, 0, 0, 1),
-    gsSPCopyLightsPlayerPart(GLOVES),
-    gsDPSetPrimColor(0, 0, 115, 115, 115, 255),
-    gsSPEndDisplayList(),
-};
-
-const Gfx mat_toad_cap_spots[] = {
-    gsSPCopyLightsPlayerPart(CAP),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0),
-    gsDPSetRenderMode(G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_cap_texture_head),
-    gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 256),
-    gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
-};
-
-const Gfx mat_revert_toad_cap_spots[] = {
-    gsDPPipeSync(),
-    gsDPSetRenderMode(G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2),
-    gsSPEndDisplayList(),
-};
-
-const Gfx mat_toad_cap_spots_transparent[] = {
-    gsSPCopyLightsPlayerPart(CAP),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0, 0, 0, 0, SHADE, TEXEL0, 0, ENVIRONMENT, 0),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_cap_texture_head),
-    gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 256),
-    gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
+    gsDPSetPrimColor(0, 0, 127, 127, 127, 255),
+    gsSPCopyPlayerPartToColor(G_COL_PRIM, 2, 1),
     gsSPEndDisplayList(),
 };
 
@@ -447,11 +431,9 @@ const Gfx toad_cap_material_revert_render_settings[] = {
 
 
 const Gfx toad_cap_seg3_dl_03022F48[] = {
-    gsSPDisplayList(mat_toad_cap_base),
+    gsSPDisplayList(mat_toad_cap_top),
     gsSPDisplayList(toad_cap_top_dl),
-    gsSPDisplayList(mat_toad_cap_spots),
-    gsSPDisplayList(toad_cap_top_dl),
-    gsSPDisplayList(mat_revert_toad_cap_spots),
+    gsSPDisplayList(mat_revert_toad_cap_top),
     gsSPDisplayList(mat_toad_cap_bottom),
     gsSPDisplayList(toad_cap_bottom_dl),
     gsSPDisplayList(toad_cap_material_revert_render_settings),
@@ -459,9 +441,7 @@ const Gfx toad_cap_seg3_dl_03022F48[] = {
 };
 
 const Gfx toad_cap_seg3_dl_03022F48_transparent[] = {
-    gsSPDisplayList(mat_toad_cap_base),
-    gsSPDisplayList(toad_cap_top_dl),
-    gsSPDisplayList(mat_toad_cap_spots_transparent),
+    gsSPDisplayList(mat_toad_cap_top),
     gsSPDisplayList(toad_cap_top_dl),
     gsSPDisplayList(mat_toad_cap_bottom),
     gsSPDisplayList(toad_cap_bottom_dl),
@@ -487,9 +467,7 @@ const Gfx toad_cap_seg3_dl_030230B0[] = {
 };
 
 const Gfx toad_cap_seg3_dl_03023160[] = {
-    gsSPDisplayList(mat_toad_cap_base),
-    gsSPDisplayList(toad_cap_top_dl),
-    gsSPDisplayList(mat_toad_cap_spots_transparent),
+    gsSPDisplayList(mat_toad_cap_top),
     gsSPDisplayList(toad_cap_top_dl),
     gsSPDisplayList(mat_toad_cap_bottom),
     gsSPDisplayList(toad_cap_bottom_dl),

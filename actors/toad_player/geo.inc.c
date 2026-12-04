@@ -179,14 +179,14 @@ const GeoLayout toad_player_vanish_geo_face_and_wings[] = {
       GEO_OPEN_NODE(),
          GEO_SWITCH_CASE(0, geo_switch_mario_eyes),
          GEO_OPEN_NODE(),
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_front_transparent),
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_half_closed_transparent),
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_closed_transparent),
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_right_transparent), // unused
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_left_transparent), // unused
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_up_transparent), // unused
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_down_transparent), // unused
-            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_dead_transparent),
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_front),
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_half_closed),
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_closed),
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_right), // unused
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_left), // unused
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_up), // unused
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_down), // unused
+            GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_cap_on_eyes_dead),
          GEO_CLOSE_NODE(),
          GEO_SWITCH_CASE(0, geo_switch_mario_eyes),
          GEO_OPEN_NODE(),
@@ -257,8 +257,8 @@ const GeoLayout toad_player_vanish_geo_right_hand[] = {
          GEO_HELD_OBJECT(0x00, 0, 0, 0, geo_switch_mario_hand_grab_pos),
       GEO_CLOSE_NODE(),
       GEO_ANIMATED_PART(LAYER_TRANSPARENT, 26, 0, 0, toad_player_right_hand_peace), // here we go hand
-      GEO_ANIMATED_PART(LAYER_TRANSPARENT, 26, 0, 0, toad_player_right_hand_cap_transparent),
-      GEO_ANIMATED_PART(LAYER_TRANSPARENT, 26, 0, 0, toad_player_right_hand_cap_transparent),
+      GEO_ANIMATED_PART(LAYER_TRANSPARENT, 26, 0, 0, toad_player_right_hand_cap),
+      GEO_ANIMATED_PART(LAYER_TRANSPARENT, 26, 0, 0, toad_player_right_hand_cap),
       GEO_OPEN_NODE(),
          GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_player_right_hand_cap_wings),
       GEO_CLOSE_NODE(),

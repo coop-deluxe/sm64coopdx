@@ -15,7 +15,7 @@ const GeoLayout toads_cap_geo[] = {
             GEO_SWITCH_CASE(2, geo_switch_anim_state),
             GEO_OPEN_NODE(),
                GEO_DISPLAY_LIST(LAYER_OPAQUE, toad_cap_seg3_dl_03022F48),
-               GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_cap_seg3_dl_03022F48_transparent),
+               GEO_DISPLAY_LIST(LAYER_TRANSPARENT, toad_cap_seg3_dl_03022F48),
             GEO_CLOSE_NODE(),
          GEO_CLOSE_NODE(),
       GEO_CLOSE_NODE(),
