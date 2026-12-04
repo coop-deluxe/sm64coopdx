@@ -3524,7 +3524,7 @@ const Gfx wario_metal_right_hand_cap_shared_dl[] = {
 const Gfx wario_metal_right_hand_cap_shared_dl_wings[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_CULL_BACK),
-    gsDPSetCombineLERP(TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL1, 0, PRIMITIVE, COMBINED, 0, 0, 0, COMBINED),
+    gsDPSetCombineLERP(TEXEL0, 0, ENVIRONMENT, 0, TEXEL0, 0, ENVIRONMENT, 0, TEXEL1, 0, SHADE, COMBINED, 0, 0, 0, COMBINED),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
     gsSPCopyLightsPlayerPart(CAP),
