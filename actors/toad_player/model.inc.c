@@ -46,35 +46,67 @@ ALIGNED8 const Texture toad_player_texture_hair_metal[] = {
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_front[] = {
-    #include "actors/toad_player/custom_toad_eyes_center.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_center.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_front_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_center.ia16.inc.c"
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_half_closed[] = {
-    #include "actors/toad_player/custom_toad_eyes_half_closed.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_half_closed.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_half_closed_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_half_closed.ia16.inc.c"
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_closed[] = {
-    #include "actors/toad_player/custom_toad_eyes_closed.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_closed.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_closed_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_closed.ia16.inc.c"
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_right[] = {
-    #include "actors/toad_player/custom_toad_eyes_left.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_left.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_right_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_left.ia16.inc.c"
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_left[] = {
-    #include "actors/toad_player/custom_toad_eyes_right.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_right.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_left_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_right.ia16.inc.c"
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_up[] = {
-    #include "actors/toad_player/custom_toad_eyes_up.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_up.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_up_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_up.ia16.inc.c"
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_down[] = {
-    #include "actors/toad_player/custom_toad_eyes_down.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_down.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_down_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_down.ia16.inc.c"
 };
 
 ALIGNED8 const Texture toad_player_texture_eyes_dead[] = {
-    #include "actors/toad_player/custom_toad_eyes_dead.rgba32.inc.c"
+    #include "actors/toad_player/custom_toad_eyes_dead.rgba16.inc.c"
+};
+
+ALIGNED8 const Texture toad_player_texture_eyes_dead_shine[] = {
+    #include "actors/toad_player/custom_toad_eyes_dead.ia16.inc.c"
 };
 
 static const Vtx toad_player_left_arm_shared_dl_vertex[20] = {
@@ -1558,107 +1590,147 @@ const Gfx mat_revert_toad_player_hair_transparent[] = {
 };
 
 const Gfx mat_toad_player_eyes_center[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_front),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_front),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_front_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_eyes_half_closed[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_half_closed),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_half_closed),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_half_closed_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_eyes_closed[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_closed),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_closed),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_closed_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_eyes_right[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_right),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_right),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_right_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_eyes_left[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_left),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_left),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_left_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_eyes_up[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_up),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_up),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_up_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_eyes_down[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_down),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_down),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_down_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_eyes_dead[] = {
-    gsSPCopyLightsPlayerPart(SKIN),
-    gsDPPipeSync(),
-    gsDPSetCombineLERP(TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL0_ALPHA, SHADE, TEXEL0_ALPHA, 0, 0, 0, ENVIRONMENT),
-    gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 1, toad_player_texture_eyes_dead),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
-    gsDPLoadBlock(7, 0, 0, 1023, 128),
-    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_32b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
-    gsDPSetTileSize(0, 0, 0, 124, 124),
-    gsSPEndDisplayList(),
+	gsSPCopyLightsPlayerPart(SKIN),
+	gsDPPipeSync(),
+	gsDPSetCombineLERP(TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT, TEXEL0, TEXEL1, SHADE, TEXEL1, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 1),
+	gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_dead),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(7, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0, 0, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(0, 0, 0, 124, 124),
+	gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, toad_player_texture_eyes_dead_shine),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 256, 6, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
+	gsDPLoadBlock(6, 0, 0, 1023, 256),
+	gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 8, 256, 1, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0, G_TX_CLAMP | G_TX_NOMIRROR, 5, 0),
+	gsDPSetTileSize(1, 0, 0, 124, 124),
+	gsSPEndDisplayList(),
 };
 
 const Gfx mat_toad_player_cap_bottom[] = {
