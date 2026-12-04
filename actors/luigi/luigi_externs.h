@@ -1,7 +1,11 @@
 extern ALIGNED8 const Texture luigi_texture_l_logo[];
-extern ALIGNED8 const Texture luigi_texture_l_blend[];
-extern ALIGNED8 const Texture luigi_texture_l_cap[];
 extern ALIGNED8 const Texture luigi_texture_hair_sideburn[];
-extern ALIGNED8 const Texture luigi_texture_add_sideburn[];
-extern ALIGNED8 const Texture luigi_texture_skin_sideburn[];
 extern ALIGNED8 const Texture luigi_texture_mustache[];
+extern ALIGNED8 const Texture luigi_texture_eyes_front[];
+extern ALIGNED8 const Texture luigi_texture_eyes_half_closed[];
+extern ALIGNED8 const Texture luigi_texture_eyes_closed[];
+extern ALIGNED8 const Texture luigi_texture_eyes_right[];
+extern ALIGNED8 const Texture luigi_texture_eyes_left[];
+extern ALIGNED8 const Texture luigi_texture_eyes_up[];
+extern ALIGNED8 const Texture luigi_texture_eyes_down[];
+extern ALIGNED8 const Texture luigi_texture_eyes_dead[];
