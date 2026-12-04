@@ -1744,7 +1744,7 @@ const Gfx mat_revert_toad_player_eyes[] = {
     gsSPEndDisplayList(),
 };
 
-const Gfx mat_toad_player_cap_top_bottom[] = {
+const Gfx mat_toad_player_cap_bottom[] = {
     gsSPSetLights1(toad_player_white_lights_group),
     gsDPPipeSync(),
     gsDPSetCombineLERP(PRIMITIVE, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT, PRIMITIVE, 0, SHADE, 0, 0, 0, 0, ENVIRONMENT),
@@ -2426,7 +2426,7 @@ const Gfx toad_player_right_hand_cap[] = {
     gsSPDisplayList(mat_toad_player_cap_top),
     gsSPDisplayList(toad_player_right_hand_cap_top_dl),
     gsSPDisplayList(mat_revert_toad_player_cap_top),
-    gsSPDisplayList(mat_toad_player_cap_top_bottom),
+    gsSPDisplayList(mat_toad_player_cap_bottom),
     gsSPDisplayList(toad_player_right_hand_cap_bottom_dl),
     gsSPEndDisplayList(),
 };
