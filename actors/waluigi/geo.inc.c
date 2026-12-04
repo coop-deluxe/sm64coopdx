@@ -673,7 +673,7 @@ const GeoLayout waluigi_geo_load_body[] = {
 const GeoLayout waluigi_geo[] = {
    GEO_NODE_START(),
    GEO_OPEN_NODE(),
-      GEO_SHADOW(SHADOW_CIRCLE_PLAYER, 0xB4, 100),
+      GEO_SHADOW(SHADOW_CIRCLE_PLAYER, 0xB4, 126),
          GEO_OPEN_NODE(),
             GEO_SCALE(0x00, 32768),
             GEO_OPEN_NODE(),

@@ -706,7 +706,7 @@ const GeoLayout wario_geo_load_body[] = {
 const GeoLayout wario_geo[] = {
    GEO_NODE_START(),
    GEO_OPEN_NODE(),
-      GEO_SHADOW(SHADOW_CIRCLE_PLAYER, 0xB4, 100),
+      GEO_SHADOW(SHADOW_CIRCLE_PLAYER, 0xB4, 113),
          GEO_OPEN_NODE(),
             GEO_SCALE(0x00, 16384),
             GEO_OPEN_NODE(),

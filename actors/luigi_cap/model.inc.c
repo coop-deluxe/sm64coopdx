@@ -3,8 +3,8 @@
 
 // 0x0301CF08
 static const Lights1 luigi_cap_seg3_lights_0301CF08 = gdSPDefLights1(
-    0x00, 0x39, 0x00,
-    0x00, 0x73, 0x00, 0x28, 0x28, 0x28
+    0x00, 0x1f, 0x00,
+    0x00, 0x3f, 0x00, 0x28, 0x28, 0x28
 );
 
 // 0x0301CF20
@@ -15,8 +15,8 @@ static const Lights1 luigi_cap_seg3_lights_0301CF20 = gdSPDefLights1(
 
 // 0x0301CF38
 static const Lights1 luigi_cap_seg3_lights_0301CF38 = gdSPDefLights1(
-    0x00, 0x7f, 0x00,
-    0x00, 0xff, 0x00, 0x28, 0x28, 0x28
+    0x00, 0x46, 0x00,
+    0x00, 0x8c, 0x00, 0x28, 0x28, 0x28
 );
 
 #include "actors/mario/mario_externs.h"
@@ -178,7 +178,7 @@ const Gfx luigi_cap_seg3_dl_03022F48[] = {
     gsDPSetCombineLERP(1, PRIMITIVE, TEXEL0, PRIMITIVE, 0, 0, 0, ENVIRONMENT, COMBINED, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetPrimColor(0, 0, 255, 0, 0, 255),
+    gsDPSetPrimColor(0, 0, 0, 164, 0, 255),
     gsSPCopyPlayerPartToColor(G_COL_PRIM, 7, 0),
     gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, luigi_cap_texture_l_logo),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),
@@ -298,7 +298,7 @@ const Gfx luigi_cap_seg3_dl_03023160[] = {
     gsDPSetCombineLERP(1, PRIMITIVE, TEXEL0, PRIMITIVE, 0, 0, 0, ENVIRONMENT, COMBINED, SHADE, TEXEL0_ALPHA, SHADE, 0, 0, 0, ENVIRONMENT),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPTexture(65535, 65535, 0, 0, 1),
-    gsDPSetPrimColor(0, 0, 255, 0, 0, 255),
+    gsDPSetPrimColor(0, 0, 0, 164, 0, 255),
     gsSPCopyPlayerPartToColor(G_COL_PRIM, 7, 0),
     gsDPSetTextureImage(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 1, luigi_cap_texture_l_logo),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b_LOAD_BLOCK, 0, 0, 7, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0, G_TX_WRAP | G_TX_NOMIRROR, 0, 0),

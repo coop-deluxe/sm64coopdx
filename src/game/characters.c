@@ -15,8 +15,7 @@
 
 extern Gfx mario_cap_seg3_dl_03022F48[];
 extern Gfx luigi_cap_seg3_dl_03022F48[];
-extern Gfx toad_cap_mesh_layer_1[];
-extern Gfx toad_cap_mesh_layer_5[];
+extern Gfx toad_cap_seg3_dl_03022F48[];
 extern Gfx waluigi_cap_seg3_dl_03022F48[];
 extern Gfx wario_cap_seg3_dl_03022F48[];
 
@@ -171,7 +170,7 @@ struct Character gCharacters[CT_MAX] = {
         .capWingModelId        = MODEL_TOADS_WING_CAP,
         .capMetalWingModelId   = MODEL_TOADS_WINGED_METAL_CAP,
         .capEnemyLayer         = LAYER_OPAQUE,
-        .capEnemyGfx           = toad_cap_mesh_layer_1,
+        .capEnemyGfx           = toad_cap_seg3_dl_03022F48,
         .capEnemyDecalGfx      = NULL,
         .torsoRotMult          = 1.0f,
         // anim
