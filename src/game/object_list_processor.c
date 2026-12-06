@@ -70,9 +70,10 @@ s16 gDebugInfoOverwrite[16][8];
 u32 gTimeStopState;
 
 /**
- * The pool that objects are allocated from.
+ * The pool that objects are allocated from. It grows on demand up to
+ * OBJECT_POOL_CAPACITY objects, and its objects are never freed.
  */
-struct Object gObjectPool[OBJECT_POOL_CAPACITY];
+struct GrowingArray *gObjectPool = NULL;
 
 /**
  * A special object whose purpose is to act as a parent for macro objects.
@@ -599,9 +600,9 @@ void clear_objects(void) {
     init_free_object_list();
     clear_object_lists(gObjectListArray);
 
-    for (i = 0; i < OBJECT_POOL_CAPACITY; i++) {
-        gObjectPool[i].activeFlags = ACTIVE_FLAG_DEACTIVATED;
-        geo_reset_object_node(&gObjectPool[i].header.gfx);
+    growing_array_for_each_(gObjectPool, struct Object, obj) {
+        obj->activeFlags = ACTIVE_FLAG_DEACTIVATED;
+        geo_reset_object_node(&obj->header.gfx);
     }
 
     gObjectLists = gObjectListArray;

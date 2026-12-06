@@ -255,10 +255,12 @@ void *growing_array_alloc(struct GrowingArray *array, u32 size) {
         }
 
         // Alloc element if needed
-        void **elem = &array->buffer[array->count++];
+        void **elem = &array->buffer[array->count];
         if (!*elem) {
             *elem = array->alloc(size);
+            if (!*elem) { return NULL; }
         }
+        array->count++;
         memset(*elem, 0, size);
         return *elem;
     }

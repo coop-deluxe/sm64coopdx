@@ -7,6 +7,7 @@
 #include "engine/math_util.h"
 #include "engine/surface_collision.h"
 #include "level_table.h"
+#include "memory.h"
 #include "object_constants.h"
 #include "object_fields.h"
 #include "object_helpers.h"
@@ -16,6 +17,18 @@
 #include "pc/network/network.h"
 #include "pc/lua/smlua_hooks.h"
 #include "pc/debug_context.h"
+#include "pc/platform.h"
+
+/**
+ * The number of objects allocated up front when the object pool is created.
+ * The pool grows past this on demand, up to OBJECT_POOL_CAPACITY.
+ */
+#define OBJECT_POOL_INIT_CAPACITY 256
+
+/**
+ * The number of objects in the pool that are currently allocated (not on the free list).
+ */
+static u32 sObjectPoolActiveCount = 0;
 
 /**
  * An unused linked list struct that seems to have been replaced by ObjectNode.
@@ -77,9 +90,63 @@ struct LinkedList *unused_try_allocate(struct LinkedList *destList,
 }
 
 /**
+ * Allocate a new, zeroed and deactivated object at the end of the object pool.
+ * Returns NULL if the pool is full or the allocation failed.
+ *
+ * Objects are never freed or removed from the pool once allocated. Pointers to
+ * unloaded objects are kept around by behaviors, sync objects and Lua mods, and
+ * they must stay readable, as they were when the pool was a static array.
+ */
+static struct Object *object_pool_alloc(void) {
+    if (gObjectPool == NULL || gObjectPool->count >= OBJECT_POOL_CAPACITY) { return NULL; }
+
+    struct Object *obj = growing_array_alloc(gObjectPool, sizeof(struct Object));
+    if (obj == NULL) {
+        LOG_ERROR("Failed to allocate a new object for the object pool (%u objects allocated)", gObjectPool->count);
+        return NULL;
+    }
+
+    obj->activeFlags = ACTIVE_FLAG_DEACTIVATED;
+    return obj;
+}
+
+/**
+ * Add a new object to the pool and push it onto the free list.
+ * Returns false if the pool could not grow.
+ */
+static bool grow_object_pool(void) {
+    struct Object *obj = object_pool_alloc();
+    if (obj == NULL) { return false; }
+
+    // Every object in the pool is a child of gObjParentGraphNode, loaded or not
+    geo_reset_object_node(&obj->header.gfx);
+
+    obj->header.next = gFreeObjectList.next;
+    gFreeObjectList.next = &obj->header;
+    return true;
+}
+
+/**
+ * Returns whether an object can be allocated without having to unload an
+ * unimportant object to make room for it.
+ */
+bool object_pool_has_free_slot(void) {
+    return gFreeObjectList.next != NULL
+        || (gObjectPool != NULL && gObjectPool->count < OBJECT_POOL_CAPACITY);
+}
+
+/**
+ * Returns the number of objects currently allocated from the object pool.
+ */
+u32 object_pool_get_active_count(void) {
+    return sObjectPoolActiveCount;
+}
+
+/**
  * Attempt to allocate an object from freeList (singly linked) and append it
- * to the end of destList (doubly linked). Return the object, or NULL if
- * freeList is empty.
+ * to the end of destList (doubly linked). The object pool is grown if
+ * freeList is the global free list and it is empty. Return the object, or NULL
+ * if no object could be allocated.
  */
 struct Object *try_allocate_object(struct ObjectNode *destList, struct ObjectNode *freeList) {
     struct ObjectNode *nextObj = NULL;
@@ -87,6 +154,11 @@ struct Object *try_allocate_object(struct ObjectNode *destList, struct ObjectNod
     if (destList == NULL || freeList == NULL) {
         LOG_ERROR("Failed to try and allocate a object because either the destList %p or freeList %p was NULL!", destList, freeList);
         return NULL;
+    }
+
+    // Out of free slots, grow the pool if it hasn't reached its capacity yet
+    if (freeList->next == NULL && freeList == &gFreeObjectList) {
+        grow_object_pool();
     }
 
     if ((nextObj = freeList->next) != NULL) {
@@ -108,6 +180,8 @@ struct Object *try_allocate_object(struct ObjectNode *destList, struct ObjectNod
 
     geo_remove_child(&nextObj->gfx.node);
     geo_add_child(&gObjParentGraphNode, &nextObj->gfx.node);
+
+    if (freeList == &gFreeObjectList) { sObjectPoolActiveCount++; }
 
     struct Object* ret = (struct Object *) nextObj;
     ret->ctx = 0
@@ -147,26 +221,39 @@ static void deallocate_object(struct ObjectNode *freeList, struct ObjectNode *ob
     // Insert at beginning of free list
     obj->next = freeList->next;
     freeList->next = obj;
+
+    if (freeList == &gFreeObjectList && sObjectPoolActiveCount > 0) { sObjectPoolActiveCount--; }
 }
 
 /**
- * Add every object in the pool to the free object list.
+ * Create the object pool if needed, and add every object in it to the free
+ * object list, in pool order.
+ * The pool is created once and never freed: it only grows, and objects that
+ * were allocated in a previous level are reused.
  */
 void init_free_object_list(void) {
-    s32 poolLength = OBJECT_POOL_CAPACITY;
+    if (gObjectPool == NULL) {
+        gObjectPool = growing_array_init(NULL, OBJECT_POOL_INIT_CAPACITY, malloc, free);
+        if (gObjectPool == NULL) {
+            sys_fatal("Failed to create the object pool");
+        }
 
-    // Add the first object in the pool to the free list
-    struct Object *obj = &gObjectPool[0];
-    gFreeObjectList.next = (struct ObjectNode *) obj;
+        // Allocate the initial objects up front, so most levels never need to grow the pool
+        // Their graph nodes are reset by clear_objects
+        while (gObjectPool->count < OBJECT_POOL_INIT_CAPACITY && object_pool_alloc() != NULL);
+    }
 
     // Link each object in the pool to the following object
-    for (s32 i = 0; i < poolLength - 1; i++) {
-        obj->header.next = &(obj + 1)->header;
-        obj++;
+    struct ObjectNode *prev = &gFreeObjectList;
+    growing_array_for_each_(gObjectPool, struct Object, obj) {
+        prev->next = &obj->header;
+        prev = &obj->header;
     }
 
     // End the list
-    obj->header.next = NULL;
+    prev->next = NULL;
+
+    sObjectPoolActiveCount = 0;
 }
 
 /**

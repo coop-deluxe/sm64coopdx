@@ -7,6 +7,8 @@
 #include "macros.h"
 #include "types.h"
 
+struct GrowingArray;
+
 /**
  * Flags for gTimeStopState. These control which objects are processed each frame
  * and also track some miscellaneous info.
@@ -22,8 +24,9 @@
 
 /**
  * The maximum number of objects that can be loaded at once.
+ * The object pool is allocated on demand, so this is only an upper bound.
  */
-#define OBJECT_POOL_CAPACITY 1200
+#define OBJECT_POOL_CAPACITY 4096
 
 /**
  * Every object is categorized into an object list, which controls the order
@@ -79,7 +82,9 @@ extern s16 gDebugInfo[][8];
 extern s16 gDebugInfoOverwrite[][8];
 
 extern u32 gTimeStopState;
-extern struct Object gObjectPool[];
+// Every object ever allocated, in allocation order. Objects are never freed or
+// removed from it, so a pointer to an unloaded object stays valid.
+extern struct GrowingArray *gObjectPool;
 extern struct Object gMacroObjectDefaultParent;
 extern struct ObjectNode *gObjectLists;
 extern struct ObjectNode gFreeObjectList;

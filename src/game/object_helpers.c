@@ -742,7 +742,7 @@ struct Object *try_to_spawn_object(s16 offsetY, f32 scale, struct Object *parent
                                    const BehaviorScript *behavior) {
     struct Object *obj;
 
-    if (gFreeObjectList.next != NULL) {
+    if (object_pool_has_free_slot()) {
         obj = spawn_object(parent, model, behavior);
         if (obj == NULL) { return NULL; }
         obj->oPosY += offsetY;

@@ -2,6 +2,7 @@
 #include "../network.h"
 #include "game/area.h"
 #include "game/interaction.h"
+#include "game/memory.h"
 #include "game/object_list_processor.h"
 #include "game/object_helpers.h"
 #include "game/interaction.h"
@@ -16,8 +17,7 @@
 
 // TODO: move to common utility location
 static struct Object* get_object_matching_respawn_info(u32* respawnInfo) {
-    for (s32 i = 0; i < OBJECT_POOL_CAPACITY; i++) {
-        struct Object* o = &gObjectPool[i];
+    growing_array_for_each_(gObjectPool, struct Object, o) {
         if (o->respawnInfo == respawnInfo) { return o; }
     }
     return NULL;

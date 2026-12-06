@@ -5208,6 +5208,27 @@ Skips animation interpolation for a frame
 
 <br />
 
+## obj_get_count
+
+### Description
+Gets the number of objects currently loaded. The object limit is `OBJECT_POOL_CAPACITY`
+
+### Lua Example
+`local integerValue = obj_get_count()`
+
+### Parameters
+- None
+
+### Returns
+- `integer`
+
+### C Prototype
+`u32 obj_get_count(void);`
+
+[:arrow_up_small:](#)
+
+<br />
+
 ---
 # functions from smlua_text_utils.h
 

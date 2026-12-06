@@ -3,6 +3,7 @@
 #include "object_fields.h"
 #include "game/object_helpers.h"
 #include "game/interaction.h"
+#include "game/spawn_object.h"
 #include "engine/math_util.h"
 
 #include "pc/lua/smlua.h"
@@ -616,6 +617,10 @@ void obj_skip_interpolation(struct Object *o) {
 
 void obj_anim_skip_interpolation(struct Object *o) {
     if (o) { o->header.gfx.animInfo.prevAnimFrameTimestamp = 0; }
+}
+
+u32 obj_get_count(void) {
+    return object_pool_get_active_count();
 }
 
 #ifdef DEVELOPMENT

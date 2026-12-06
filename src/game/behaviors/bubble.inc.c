@@ -12,7 +12,7 @@ void bhv_object_bubble_loop(void) {
     f32 bubbleY = o->oPosY;
 
     if (bubbleY > waterY) {
-        if (gFreeObjectList.next) {
+        if (object_pool_has_free_slot()) {
             bubbleSplash = spawn_object_at_origin(o, 0, MODEL_SMALL_WATER_SPLASH, bhvBubbleSplash);
             if (bubbleSplash != NULL) {
                 bubbleSplash->oPosX = o->oPosX;

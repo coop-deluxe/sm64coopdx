@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "../network.h"
 #include "game/interaction.h"
+#include "game/memory.h"
 #include "game/object_list_processor.h"
 #include "game/object_helpers.h"
 #include "game/interaction.h"
@@ -18,8 +19,7 @@
 
 // TODO: move to common utility location
 static struct Object* get_object_matching_respawn_info(s16* respawnInfo) {
-    for (s32 i = 0; i < OBJECT_POOL_CAPACITY; i++) {
-        struct Object* o = &gObjectPool[i];
+    growing_array_for_each_(gObjectPool, struct Object, o) {
         if (o->respawnInfo == respawnInfo) { return o; }
     }
     return NULL;
@@ -200,8 +200,9 @@ void network_receive_level_macro(struct Packet* p) {
                 o->oCoinUnkF4 = (o->oBehParams >> 8) & 0xFF;
 
                 u8 childIndex = 0;
-                for (s32 i = 0; i < OBJECT_POOL_CAPACITY; i++) {
-                    struct Object* o2 = &gObjectPool[i];
+                // index the pool on every iteration, in case it grows inside the loop
+                for (u32 i = 0; gObjectPool != NULL && i < gObjectPool->count; i++) {
+                    struct Object* o2 = gObjectPool->buffer[i];
                     if (o2->parentObj != o) { continue; }
                     if (o2 == o) { continue; }
                     if (o2->behavior != smlua_override_behavior(bhvCoinFormationSpawn) &&
@@ -214,8 +215,9 @@ void network_receive_level_macro(struct Packet* p) {
                 }
                 LOG_INFO("rx macro special: coin formation");
             } else if (behavior == bhvGoombaTripletSpawner) {
-                for (s32 i = 0; i < OBJECT_POOL_CAPACITY; i++) {
-                    struct Object* o2 = &gObjectPool[i];
+                // index the pool on every iteration, in case it grows inside the loop
+                for (u32 i = 0; gObjectPool != NULL && i < gObjectPool->count; i++) {
+                    struct Object* o2 = gObjectPool->buffer[i];
                     if (o2->parentObj != o) { continue; }
                     if (o2 == o) { continue; }
                     if (o2->behavior != smlua_override_behavior(bhvGoomba)) { continue; }
