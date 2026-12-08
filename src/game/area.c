@@ -205,6 +205,7 @@ struct ObjectWarpNode *area_get_warp_node_from_params(struct Object *o) {
 void load_obj_warp_nodes(void) {
     struct ObjectWarpNode *sp24 = NULL;
     struct Object *sp20 = (struct Object *) gObjParentGraphNode.children;
+    if (sp20 == NULL) { return; }
 
     do {
         struct Object *sp1C = sp20;
