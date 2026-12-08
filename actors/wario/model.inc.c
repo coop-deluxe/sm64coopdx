@@ -299,48 +299,62 @@ const Gfx wario_left_forearm_shared_dl[] = {
     gsSPEndDisplayList(),
 };
 
-// 0x0400D3E8
-ROM_ASSET_LOAD_VTX(wario_left_hand_closed_shared_dl_vertex_group1, 0x00114750, 78432, 0x0000d3e8, 256);
+static const Vtx wario_left_hand_closed_shared_dl_vertex[28] = {
+    {{{30, -65, 7}, 0, {0, 0}, {0xA2, 0xAC, 0x12, 0x00}}},
+    {{{-16, -16, -4}, 0, {0, 0}, {0x8C, 0xCD, 0x02, 0x00}}},
+    {{{19, -43, -44}, 0, {0, 0}, {0x1A, 0xB6, 0x9C, 0x00}}},
+    {{{6, -7, 40}, 0, {0, 0}, {0x98, 0xD2, 0x38, 0x00}}},
+    {{{-20, 51, 9}, 0, {0, 0}, {0x83, 0xF3, 0x13, 0x00}}},
+    {{{-11, 29, -43}, 0, {0, 0}, {0xF0, 0x41, 0x94, 0x00}}},
+    {{{29, -28, -36}, 0, {0, 0}, {0x09, 0xC7, 0x8F, 0x00}}},
+    {{{5, 27, -35}, 0, {0, 0}, {0xD5, 0x40, 0x9B, 0x00}}},
+    {{{-1, 44, 6}, 0, {0, 0}, {0xEA, 0x6F, 0x3A, 0x00}}},
+    {{{-20, 51, 9}, 0, {0, 0}, {0x2D, 0x72, 0x21, 0x00}}},
+    {{{6, -7, 40}, 0, {0, 0}, {0x44, 0x1B, 0x68, 0x00}}},
+    {{{19, -1, 30}, 0, {0, 0}, {0x00, 0xFD, 0x7F, 0x00}}},
+    {{{38, -46, 3}, 0, {0, 0}, {0x42, 0xA2, 0x36, 0x00}}},
+    {{{30, -65, 7}, 0, {0, 0}, {0x74, 0xD5, 0x1D, 0x00}}},
+    {{{65, -51, 8}, 0, {0, 0}, {0x01, 0x84, 0x1C, 0x00}}},
+    {{{90, -35, -69}, 0, {0, 0}, {0x0C, 0xB2, 0x9D, 0x00}}},
+    {{{37, 8, -50}, 0, {0, 0}, {0xC6, 0xFE, 0x8F, 0x00}}},
+    {{{36, 71, -32}, 0, {0, 0}, {0xD0, 0x4F, 0xA9, 0x00}}},
+    {{{14, 66, 11}, 0, {0, 0}, {0xA9, 0x59, 0x1B, 0x00}}},
+    {{{41, 7, 47}, 0, {0, 0}, {0xE1, 0xF0, 0x7A, 0x00}}},
+    {{{120, -29, 5}, 0, {0, 0}, {0x68, 0xC5, 0x2B, 0x00}}},
+    {{{113, -7, -52}, 0, {0, 0}, {0x64, 0x0A, 0xB2, 0x00}}},
+    {{{69, 13, -68}, 0, {0, 0}, {0x00, 0x21, 0x85, 0x00}}},
+    {{{64, 62, -42}, 0, {0, 0}, {0x22, 0x55, 0xA8, 0x00}}},
+    {{{66, 91, 9}, 0, {0, 0}, {0x11, 0x7A, 0x1D, 0x00}}},
+    {{{97, 33, 46}, 0, {0, 0}, {0x4C, 0x20, 0x61, 0x00}}},
+    {{{111, 45, -18}, 0, {0, 0}, {0x6C, 0x3C, 0xE5, 0x00}}},
+    {{{101, 19, -52}, 0, {0, 0}, {0x43, 0x35, 0xA2, 0x00}}},
+};
 
-// 0x0400D4E8
-ROM_ASSET_LOAD_VTX(wario_left_hand_closed_shared_dl_vertex_group2, 0x00114750, 78432, 0x0000d4e8, 224);
-
-// 0x0400D5C8
-ROM_ASSET_LOAD_VTX(wario_left_hand_closed_shared_dl_vertex_group3, 0x00114750, 78432, 0x0000d5c8, 240);
-
-// 0x0400D6B8
-ROM_ASSET_LOAD_VTX(wario_left_hand_closed_shared_dl_vertex_group4, 0x00114750, 78432, 0x0000d6b8, 160);
-
-// 0x0400D758 - 0x0400D8F0
 const Gfx wario_left_hand_closed_shared_dl[] = {
-    gsSPVertex(wario_left_hand_closed_shared_dl_vertex_group1, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 6,  1,  0, 0x0,  2,  1,  7, 0x0),
-    gsSP2Triangles( 7,  1,  6, 0x0,  6,  4,  8, 0x0),
-    gsSP2Triangles( 8,  4,  3, 0x0,  9,  3,  2, 0x0),
-    gsSP2Triangles( 0, 10, 11, 0x0, 12, 10,  0, 0x0),
-    gsSP1Triangle(13, 14, 15, 0x0),
-    gsSPVertex(wario_left_hand_closed_shared_dl_vertex_group2, 14, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 5,  1,  3, 0x0,  6,  7,  8, 0x0),
-    gsSP2Triangles( 9, 10,  3, 0x0,  1,  0,  9, 0x0),
-    gsSP2Triangles( 9,  3,  1, 0x0,  5,  2,  1, 0x0),
-    gsSP2Triangles( 0,  2,  7, 0x0,  7,  2,  8, 0x0),
-    gsSP2Triangles( 8,  2, 11, 0x0, 11,  2,  5, 0x0),
-    gsSP2Triangles( 9,  7,  6, 0x0,  6,  8, 12, 0x0),
-    gsSP2Triangles(12,  8, 13, 0x0, 13,  5,  4, 0x0),
-    gsSPVertex(wario_left_hand_closed_shared_dl_vertex_group3, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  1,  3, 0x0),
-    gsSP2Triangles( 3,  1,  4, 0x0,  4,  1,  5, 0x0),
-    gsSP2Triangles( 5,  1,  0, 0x0,  6,  7,  2, 0x0),
-    gsSP2Triangles( 8,  2,  3, 0x0,  3,  9, 10, 0x0),
-    gsSP2Triangles(10,  9, 11, 0x0, 11,  7,  6, 0x0),
-    gsSP2Triangles(10, 12, 13, 0x0,  6, 14, 12, 0x0),
-    gsSPVertex(wario_left_hand_closed_shared_dl_vertex_group4, 10, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  0, 0x0),
-    gsSP2Triangles( 1,  5,  2, 0x0,  0,  2,  3, 0x0),
-    gsSP2Triangles( 6,  7,  8, 0x0,  8,  9,  6, 0x0),
-    gsSP1Triangle( 7,  1,  8, 0x0),
+    gsSPVertex(wario_left_hand_closed_shared_dl_vertex + 0, 28, 0),
+    gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
+    gsSP2Triangles(4, 1, 3, 0, 5, 1, 4, 0),
+    gsSP2Triangles(2, 1, 5, 0, 6, 2, 5, 0),
+    gsSP2Triangles(5, 7, 6, 0, 8, 7, 5, 0),
+    gsSP2Triangles(5, 9, 8, 0, 8, 9, 10, 0),
+    gsSP2Triangles(10, 11, 8, 0, 12, 11, 10, 0),
+    gsSP2Triangles(10, 13, 12, 0, 12, 13, 2, 0),
+    gsSP2Triangles(2, 6, 12, 0, 14, 12, 6, 0),
+    gsSP2Triangles(6, 15, 14, 0, 6, 16, 15, 0),
+    gsSP2Triangles(6, 7, 16, 0, 17, 16, 7, 0),
+    gsSP2Triangles(18, 17, 7, 0, 7, 8, 18, 0),
+    gsSP2Triangles(8, 19, 18, 0, 8, 11, 19, 0),
+    gsSP2Triangles(19, 11, 12, 0, 12, 14, 19, 0),
+    gsSP2Triangles(14, 20, 19, 0, 15, 20, 14, 0),
+    gsSP2Triangles(15, 21, 20, 0, 22, 21, 15, 0),
+    gsSP2Triangles(16, 22, 15, 0, 22, 16, 17, 0),
+    gsSP2Triangles(22, 17, 23, 0, 24, 23, 17, 0),
+    gsSP2Triangles(17, 18, 24, 0, 19, 24, 18, 0),
+    gsSP2Triangles(19, 25, 24, 0, 20, 25, 19, 0),
+    gsSP2Triangles(20, 26, 25, 0, 21, 26, 20, 0),
+    gsSP2Triangles(27, 26, 21, 0, 22, 27, 21, 0),
+    gsSP2Triangles(23, 27, 22, 0, 27, 23, 26, 0),
+    gsSP2Triangles(24, 26, 23, 0, 25, 26, 24, 0),
     gsSPEndDisplayList(),
 };
 
@@ -444,44 +458,62 @@ const Gfx wario_right_forearm_shared_dl[] = {
     gsSPEndDisplayList(),
 };
 
-// 0x0400DFF8
-ROM_ASSET_LOAD_VTX(wario_right_hand_closed_dl_vertex_group1, 0x00114750, 78432, 0x0000dff8, 256);
+static const Vtx wario_right_hand_closed_dl_vertex[28] = {
+    {{{35, -45, -1}, 0, {0, 0}, {0x43, 0xA4, 0xC9, 0x00}}},
+    {{{27, -64, -4}, 0, {0, 0}, {0x74, 0xD4, 0xE6, 0x00}}},
+    {{{5, -3, -37}, 0, {0, 0}, {0x49, 0x1E, 0x9C, 0x00}}},
+    {{{15, -43, 46}, 0, {0, 0}, {0x15, 0xB2, 0x62, 0x00}}},
+    {{{26, -29, 39}, 0, {0, 0}, {0x04, 0xC2, 0x6F, 0x00}}},
+    {{{62, -49, -4}, 0, {0, 0}, {0x00, 0x85, 0xDF, 0x00}}},
+    {{{39, 10, -42}, 0, {0, 0}, {0xE5, 0xF5, 0x84, 0x00}}},
+    {{{17, 0, -26}, 0, {0, 0}, {0x04, 0x01, 0x81, 0x00}}},
+    {{{-2, 46, -1}, 0, {0, 0}, {0xED, 0x71, 0xC9, 0x00}}},
+    {{{-21, 53, -5}, 0, {0, 0}, {0x30, 0x72, 0xE5, 0x00}}},
+    {{{-16, 29, 46}, 0, {0, 0}, {0xED, 0x3D, 0x6E, 0x00}}},
+    {{{1, 27, 39}, 0, {0, 0}, {0xD2, 0x3C, 0x66, 0x00}}},
+    {{{-18, -13, 7}, 0, {0, 0}, {0x8B, 0xCF, 0xF8, 0x00}}},
+    {{{-21, 53, -5}, 0, {0, 0}, {0x84, 0xF5, 0xE7, 0x00}}},
+    {{{5, -3, -37}, 0, {0, 0}, {0x9A, 0xD5, 0xC2, 0x00}}},
+    {{{27, -64, -4}, 0, {0, 0}, {0xA2, 0xAF, 0xE7, 0x00}}},
+    {{{33, 7, 55}, 0, {0, 0}, {0xC2, 0xFA, 0x6F, 0x00}}},
+    {{{33, 70, 38}, 0, {0, 0}, {0xCE, 0x4D, 0x58, 0x00}}},
+    {{{64, 11, 74}, 0, {0, 0}, {0xFD, 0x1C, 0x7C, 0x00}}},
+    {{{84, -37, 74}, 0, {0, 0}, {0x08, 0xAE, 0x61, 0x00}}},
+    {{{117, -29, 1}, 0, {0, 0}, {0x68, 0xC5, 0xD7, 0x00}}},
+    {{{97, 34, -37}, 0, {0, 0}, {0x50, 0x22, 0xA3, 0x00}}},
+    {{{65, 91, 0}, 0, {0, 0}, {0x14, 0x7B, 0xE9, 0x00}}},
+    {{{11, 68, -5}, 0, {0, 0}, {0xAB, 0x5B, 0xE5, 0x00}}},
+    {{{61, 61, 49}, 0, {0, 0}, {0x20, 0x51, 0x5C, 0x00}}},
+    {{{97, 17, 58}, 0, {0, 0}, {0x41, 0x30, 0x62, 0x00}}},
+    {{{108, -9, 58}, 0, {0, 0}, {0x61, 0x06, 0x52, 0x00}}},
+    {{{109, 44, 27}, 0, {0, 0}, {0x6C, 0x3A, 0x21, 0x00}}},
+};
 
-// 0x0400E0F8
-ROM_ASSET_LOAD_VTX(wario_right_hand_closed_dl_vertex_group2, 0x00114750, 78432, 0x0000e0f8, 224);
-
-// 0x0400E1D8
-ROM_ASSET_LOAD_VTX(wario_right_hand_closed_dl_vertex_group3, 0x00114750, 78432, 0x0000e1d8, 240);
-
-// 0x0400E2C8 - 0x0400E458
 const Gfx wario_right_hand_closed_dl[] = {
-    gsSPVertex(wario_right_hand_closed_dl_vertex_group1, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  0,  4, 0x0),
-    gsSP2Triangles( 2,  5,  6, 0x0,  6,  7,  4, 0x0),
-    gsSP2Triangles( 4,  7,  8, 0x0,  8,  9, 10, 0x0),
-    gsSP2Triangles( 9,  5,  2, 0x0, 11, 12, 13, 0x0),
-    gsSP2Triangles(13, 12, 14, 0x0, 14, 12,  8, 0x0),
-    gsSP2Triangles( 8, 12,  9, 0x0,  9, 12, 11, 0x0),
-    gsSP1Triangle( 3, 15,  0, 0x0),
-    gsSPVertex(wario_right_hand_closed_dl_vertex_group2, 14, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  1,  3, 0x0),
-    gsSP2Triangles( 3,  4,  5, 0x0,  6,  7,  8, 0x0),
-    gsSP2Triangles( 8,  7,  1, 0x0,  1,  7,  4, 0x0),
-    gsSP2Triangles( 4,  7,  9, 0x0, 10,  7,  6, 0x0),
-    gsSP2Triangles( 9, 10,  5, 0x0, 10, 11,  5, 0x0),
-    gsSP2Triangles(11, 12,  5, 0x0,  1,  4,  3, 0x0),
-    gsSP2Triangles(11, 10,  6, 0x0,  6, 13, 11, 0x0),
-    gsSP2Triangles( 7, 10,  9, 0x0,  4,  9,  5, 0x0),
-    gsSP2Triangles( 0,  8,  1, 0x0,  6,  8,  0, 0x0),
-    gsSPVertex(wario_right_hand_closed_dl_vertex_group3, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  1,  3,  4, 0x0),
-    gsSP2Triangles( 4,  3,  5, 0x0,  5,  6,  7, 0x0),
-    gsSP2Triangles( 7,  6,  0, 0x0,  8,  6,  5, 0x0),
-    gsSP2Triangles( 9,  3,  1, 0x0,  0,  6,  8, 0x0),
-    gsSP2Triangles(10, 11,  1, 0x0, 11,  9,  1, 0x0),
-    gsSP2Triangles(11, 12,  9, 0x0,  1,  0, 10, 0x0),
-    gsSP2Triangles(13,  5,  3, 0x0,  3,  9, 14, 0x0),
-    gsSP1Triangle(14, 13,  3, 0x0),
+    gsSPVertex(wario_right_hand_closed_dl_vertex + 0, 28, 0),
+    gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
+    gsSP2Triangles(0, 4, 3, 0, 4, 0, 5, 0),
+    gsSP2Triangles(6, 5, 0, 0, 0, 7, 6, 0),
+    gsSP2Triangles(2, 7, 0, 0, 8, 7, 2, 0),
+    gsSP2Triangles(2, 9, 8, 0, 8, 9, 10, 0),
+    gsSP2Triangles(10, 11, 8, 0, 4, 11, 10, 0),
+    gsSP2Triangles(10, 3, 4, 0, 10, 12, 3, 0),
+    gsSP2Triangles(13, 12, 10, 0, 14, 12, 13, 0),
+    gsSP2Triangles(15, 12, 14, 0, 3, 12, 15, 0),
+    gsSP2Triangles(16, 11, 4, 0, 11, 16, 17, 0),
+    gsSP2Triangles(17, 16, 18, 0, 19, 18, 16, 0),
+    gsSP2Triangles(19, 16, 4, 0, 5, 19, 4, 0),
+    gsSP2Triangles(5, 20, 19, 0, 6, 20, 5, 0),
+    gsSP2Triangles(6, 21, 20, 0, 22, 21, 6, 0),
+    gsSP2Triangles(23, 22, 6, 0, 23, 6, 8, 0),
+    gsSP2Triangles(6, 7, 8, 0, 23, 8, 11, 0),
+    gsSP2Triangles(17, 23, 11, 0, 22, 23, 17, 0),
+    gsSP2Triangles(17, 24, 22, 0, 24, 17, 18, 0),
+    gsSP2Triangles(25, 24, 18, 0, 26, 25, 18, 0),
+    gsSP2Triangles(19, 26, 18, 0, 20, 26, 19, 0),
+    gsSP2Triangles(20, 27, 26, 0, 21, 27, 20, 0),
+    gsSP2Triangles(22, 27, 21, 0, 24, 27, 22, 0),
+    gsSP2Triangles(27, 24, 25, 0, 26, 27, 25, 0),
     gsSPEndDisplayList(),
 };
 
@@ -3134,65 +3166,77 @@ const Gfx wario_metal_cap_off_shared_dl[] = {
     gsSPEndDisplayList(),
 };
 
-// 0x04019538
-ROM_ASSET_LOAD_VTX(wario_left_hand_open_shared_dl_vertex_group1, 0x00114750, 78432, 0x00019538, 224);
+static const Vtx wario_left_hand_open_shared_dl_vertex[34] = {
+    {{{136, 82, -24}, 0, {0, 0}, {0x47, 0x60, 0x2B, 0x00}}},
+    {{{79, 100, -23}, 0, {0, 0}, {0xEC, 0x7D, 0xF6, 0x00}}},
+    {{{87, 46, 24}, 0, {0, 0}, {0x1D, 0x2A, 0x74, 0x00}}},
+    {{{134, 79, -47}, 0, {0, 0}, {0x3D, 0x44, 0xA8, 0x00}}},
+    {{{159, 38, -8}, 0, {0, 0}, {0x78, 0x0C, 0x29, 0x00}}},
+    {{{93, -19, 11}, 0, {0, 0}, {0x4E, 0xBD, 0x4B, 0x00}}},
+    {{{29, 18, 31}, 0, {0, 0}, {0xDA, 0x0C, 0x79, 0x00}}},
+    {{{7, 60, -10}, 0, {0, 0}, {0xAF, 0x61, 0x00, 0x00}}},
+    {{{29, 46, -46}, 0, {0, 0}, {0x05, 0x34, 0x8C, 0x00}}},
+    {{{88, 66, -38}, 0, {0, 0}, {0xFE, 0x0B, 0x81, 0x00}}},
+    {{{150, 31, -45}, 0, {0, 0}, {0x46, 0xC9, 0xA5, 0x00}}},
+    {{{100, -7, -30}, 0, {0, 0}, {0x5D, 0xF5, 0xAA, 0x00}}},
+    {{{100, -53, -42}, 0, {0, 0}, {0x57, 0xA9, 0xDF, 0x00}}},
+    {{{51, -38, 11}, 0, {0, 0}, {0xFE, 0x99, 0x4B, 0x00}}},
+    {{{29, -36, 7}, 0, {0, 0}, {0x34, 0xA5, 0x48, 0x00}}},
+    {{{12, 6, 19}, 0, {0, 0}, {0xFF, 0x1B, 0x7C, 0x00}}},
+    {{{-3, 39, -10}, 0, {0, 0}, {0xCD, 0x73, 0x13, 0x00}}},
+    {{{12, 33, -59}, 0, {0, 0}, {0xB9, 0x2A, 0x9F, 0x00}}},
+    {{{28, -1, -50}, 0, {0, 0}, {0xE4, 0xE0, 0x88, 0x00}}},
+    {{{86, -20, -54}, 0, {0, 0}, {0x27, 0x0A, 0x88, 0x00}}},
+    {{{78, 11, -41}, 0, {0, 0}, {0x35, 0x1C, 0x90, 0x00}}},
+    {{{46, -42, -40}, 0, {0, 0}, {0xD8, 0x9B, 0xBF, 0x00}}},
+    {{{23, -30, -30}, 0, {0, 0}, {0x09, 0xBF, 0x93, 0x00}}},
+    {{{15, -44, -35}, 0, {0, 0}, {0x18, 0x99, 0xB9, 0x00}}},
+    {{{23, -52, 14}, 0, {0, 0}, {0x26, 0x9D, 0x46, 0x00}}},
+    {{{2, 3, 29}, 0, {0, 0}, {0xF5, 0x17, 0x7C, 0x00}}},
+    {{{-19, 45, -9}, 0, {0, 0}, {0xBC, 0x69, 0x16, 0x00}}},
+    {{{-11, 16, -48}, 0, {0, 0}, {0xD3, 0x19, 0x8C, 0x00}}},
+    {{{1, 17, -42}, 0, {0, 0}, {0xD2, 0x09, 0x8A, 0x00}}},
+    {{{1, -37, -26}, 0, {0, 0}, {0x9B, 0xBA, 0xE0, 0x00}}},
+    {{{7, -43, 8}, 0, {0, 0}, {0xAD, 0xAA, 0x2B, 0x00}}},
+    {{{-7, -3, 19}, 0, {0, 0}, {0x90, 0xDA, 0x2D, 0x00}}},
+    {{{-22, 25, -8}, 0, {0, 0}, {0x83, 0x06, 0x14, 0x00}}},
+    {{{-17, 4, -36}, 0, {0, 0}, {0x89, 0xDD, 0xE7, 0x00}}},
+};
 
-// 0x04019618
-ROM_ASSET_LOAD_VTX(wario_left_hand_open_shared_dl_vertex_group2, 0x00114750, 78432, 0x00019618, 256);
-
-// 0x04019718
-ROM_ASSET_LOAD_VTX(wario_left_hand_open_shared_dl_vertex_group3, 0x00114750, 78432, 0x00019718, 256);
-
-// 0x04019818
-ROM_ASSET_LOAD_VTX(wario_left_hand_open_shared_dl_vertex_group4, 0x00114750, 78432, 0x00019818, 256);
-
-// 0x04019918
-ROM_ASSET_LOAD_VTX(wario_left_hand_open_shared_dl_vertex_group5, 0x00114750, 78432, 0x00019918, 256);
-
-// 0x04019A18
-ROM_ASSET_LOAD_VTX(wario_left_hand_open_shared_dl_vertex_group6, 0x00114750, 78432, 0x00019a18, 80);
-
-// 0x04019A68 - 0x04019CA0
 const Gfx wario_left_hand_open_shared_dl[] = {
-    gsSPVertex(wario_left_hand_open_shared_dl_vertex_group1, 14, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  0,  2, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  6,  3,  7, 0x0),
-    gsSP2Triangles( 1,  0,  5, 0x0,  5,  4,  1, 0x0),
-    gsSP2Triangles( 5,  3,  6, 0x0,  8,  9, 10, 0x0),
-    gsSP2Triangles( 8, 11,  9, 0x0, 12, 13, 11, 0x0),
-    gsSPVertex(wario_left_hand_open_shared_dl_vertex_group2, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  0,  3,  1, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  7,  8,  9, 0x0),
-    gsSP2Triangles( 0, 10,  7, 0x0, 11, 10,  0, 0x0),
-    gsSP2Triangles(12, 13, 11, 0x0,  9,  8, 13, 0x0),
-    gsSP2Triangles( 7,  5,  8, 0x0, 10, 14,  7, 0x0),
-    gsSP2Triangles(11, 14, 10, 0x0, 13,  4, 11, 0x0),
-    gsSP2Triangles( 8,  5, 13, 0x0,  3, 15,  1, 0x0),
-    gsSPVertex(wario_left_hand_open_shared_dl_vertex_group3, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  1,  0, 0x0),
-    gsSP2Triangles( 4,  5,  3, 0x0,  6,  7,  8, 0x0),
-    gsSP2Triangles( 1,  9, 10, 0x0,  5, 11,  1, 0x0),
-    gsSP2Triangles(12, 13,  5, 0x0, 14,  9, 15, 0x0),
-    gsSP1Triangle( 4,  7, 12, 0x0),
-    gsSPVertex(wario_left_hand_open_shared_dl_vertex_group4, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  3,  4, 0x0),
-    gsSP2Triangles( 5,  6,  7, 0x0,  7,  0,  2, 0x0),
-    gsSP2Triangles( 8,  6,  5, 0x0,  5,  9, 10, 0x0),
-    gsSP2Triangles(11,  3,  2, 0x0,  2, 12, 11, 0x0),
-    gsSP2Triangles( 3, 13,  9, 0x0,  6,  0,  7, 0x0),
-    gsSP2Triangles( 7,  4,  9, 0x0, 10, 14, 15, 0x0),
-    gsSP1Triangle(15, 14, 11, 0x0),
-    gsSPVertex(wario_left_hand_open_shared_dl_vertex_group5, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  1,  3,  4, 0x0),
-    gsSP2Triangles( 4,  3,  5, 0x0,  5,  6,  7, 0x0),
-    gsSP2Triangles( 7,  6,  0, 0x0,  2,  8,  9, 0x0),
-    gsSP2Triangles( 4, 10,  8, 0x0, 11, 10,  4, 0x0),
-    gsSP2Triangles( 7, 12, 11, 0x0,  9, 12,  7, 0x0),
-    gsSP2Triangles( 6,  3,  1, 0x0,  6,  5,  3, 0x0),
-    gsSP2Triangles(11, 12, 13, 0x0, 14, 10, 11, 0x0),
-    gsSP2Triangles( 8, 10, 15, 0x0, 10, 14, 15, 0x0),
-    gsSPVertex(wario_left_hand_open_shared_dl_vertex_group6, 5, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  0, 0x0),
+    gsSPVertex(wario_left_hand_open_shared_dl_vertex + 0, 34, 0),
+    gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+    gsSP2Triangles(0, 4, 3, 0, 4, 0, 2, 0),
+    gsSP2Triangles(5, 4, 2, 0, 5, 2, 6, 0),
+    gsSP2Triangles(6, 2, 1, 0, 6, 1, 7, 0),
+    gsSP2Triangles(8, 7, 1, 0, 1, 9, 8, 0),
+    gsSP2Triangles(3, 9, 1, 0, 9, 3, 10, 0),
+    gsSP2Triangles(3, 4, 10, 0, 10, 4, 5, 0),
+    gsSP2Triangles(11, 10, 5, 0, 12, 11, 5, 0),
+    gsSP2Triangles(12, 5, 13, 0, 13, 5, 6, 0),
+    gsSP2Triangles(14, 13, 6, 0, 6, 15, 14, 0),
+    gsSP2Triangles(16, 15, 6, 0, 16, 6, 7, 0),
+    gsSP2Triangles(16, 7, 17, 0, 7, 8, 17, 0),
+    gsSP2Triangles(18, 17, 8, 0, 19, 18, 8, 0),
+    gsSP2Triangles(19, 8, 20, 0, 8, 9, 20, 0),
+    gsSP2Triangles(20, 9, 11, 0, 9, 10, 11, 0),
+    gsSP2Triangles(19, 20, 11, 0, 19, 11, 12, 0),
+    gsSP2Triangles(12, 21, 19, 0, 13, 21, 12, 0),
+    gsSP2Triangles(14, 21, 13, 0, 14, 22, 21, 0),
+    gsSP2Triangles(23, 22, 14, 0, 14, 24, 23, 0),
+    gsSP2Triangles(25, 24, 14, 0, 14, 15, 25, 0),
+    gsSP2Triangles(25, 15, 16, 0, 16, 26, 25, 0),
+    gsSP2Triangles(27, 26, 16, 0, 16, 28, 27, 0),
+    gsSP2Triangles(17, 28, 16, 0, 28, 17, 18, 0),
+    gsSP2Triangles(22, 28, 18, 0, 22, 18, 21, 0),
+    gsSP2Triangles(21, 18, 19, 0, 27, 28, 22, 0),
+    gsSP2Triangles(22, 23, 27, 0, 23, 29, 27, 0),
+    gsSP2Triangles(30, 29, 23, 0, 24, 30, 23, 0),
+    gsSP2Triangles(25, 30, 24, 0, 25, 31, 30, 0),
+    gsSP2Triangles(32, 31, 25, 0, 26, 32, 25, 0),
+    gsSP2Triangles(27, 32, 26, 0, 27, 33, 32, 0),
+    gsSP2Triangles(29, 33, 27, 0, 31, 33, 29, 0),
+    gsSP2Triangles(29, 30, 31, 0, 31, 32, 33, 0),
     gsSPEndDisplayList(),
 };
 
@@ -3204,65 +3248,77 @@ const Gfx wario_left_hand_open[] = {
     gsSPEndDisplayList(),
 };
 
-// 0x04019CC0
-ROM_ASSET_LOAD_VTX(wario_right_hand_open_dl_vertex_group1, 0x00114750, 78432, 0x00019cc0, 224);
+static const Vtx wario_right_hand_open_dl_vertex[34] = {
+    {{{91, 42, -32}, 0, {0, 0}, {0x18, 0x20, 0x88, 0x00}}},
+    {{{86, 99, 10}, 0, {0, 0}, {0xEF, 0x7E, 0x00, 0x00}}},
+    {{{141, 80, 10}, 0, {0, 0}, {0x47, 0x5B, 0xCB, 0x00}}},
+    {{{34, 15, -34}, 0, {0, 0}, {0xD3, 0x03, 0x89, 0x00}}},
+    {{{97, -21, -15}, 0, {0, 0}, {0x49, 0xB6, 0xB8, 0x00}}},
+    {{{161, 35, -1}, 0, {0, 0}, {0x76, 0x06, 0xD2, 0x00}}},
+    {{{140, 78, 34}, 0, {0, 0}, {0x45, 0x4A, 0x4E, 0x00}}},
+    {{{95, 66, 28}, 0, {0, 0}, {0x04, 0x15, 0x7D, 0x00}}},
+    {{{38, 48, 40}, 0, {0, 0}, {0x0C, 0x3D, 0x6F, 0x00}}},
+    {{{15, 60, 6}, 0, {0, 0}, {0xB0, 0x62, 0xFC, 0x00}}},
+    {{{3, 41, 7}, 0, {0, 0}, {0xCE, 0x72, 0xE6, 0x00}}},
+    {{{18, 4, -19}, 0, {0, 0}, {0xF9, 0x11, 0x82, 0x00}}},
+    {{{34, -36, -4}, 0, {0, 0}, {0x2F, 0x9F, 0xBE, 0x00}}},
+    {{{54, -39, -10}, 0, {0, 0}, {0xF7, 0x94, 0xBE, 0x00}}},
+    {{{105, -51, 41}, 0, {0, 0}, {0x58, 0xAB, 0x23, 0x00}}},
+    {{{105, -6, 25}, 0, {0, 0}, {0x62, 0xFA, 0x51, 0x00}}},
+    {{{153, 32, 35}, 0, {0, 0}, {0x4A, 0xCF, 0x5A, 0x00}}},
+    {{{84, 12, 36}, 0, {0, 0}, {0x3D, 0x23, 0x6A, 0x00}}},
+    {{{91, -17, 51}, 0, {0, 0}, {0x2F, 0x13, 0x74, 0x00}}},
+    {{{36, 2, 48}, 0, {0, 0}, {0xE9, 0xEB, 0x7B, 0x00}}},
+    {{{23, 37, 54}, 0, {0, 0}, {0xBF, 0x32, 0x61, 0x00}}},
+    {{{10, 20, 39}, 0, {0, 0}, {0xD8, 0x13, 0x77, 0x00}}},
+    {{{-1, 20, 47}, 0, {0, 0}, {0xD9, 0x23, 0x74, 0x00}}},
+    {{{-10, 46, 6}, 0, {0, 0}, {0xBB, 0x67, 0xE5, 0x00}}},
+    {{{8, 1, -29}, 0, {0, 0}, {0xEE, 0x0D, 0x83, 0x00}}},
+    {{{28, -52, -10}, 0, {0, 0}, {0x21, 0x97, 0xC1, 0x00}}},
+    {{{21, -40, 37}, 0, {0, 0}, {0x1A, 0x9F, 0x4E, 0x00}}},
+    {{{29, -27, 32}, 0, {0, 0}, {0x0D, 0xC8, 0x71, 0x00}}},
+    {{{52, -39, 42}, 0, {0, 0}, {0xD8, 0xA1, 0x4B, 0x00}}},
+    {{{8, -34, 29}, 0, {0, 0}, {0x9B, 0xC0, 0x29, 0x00}}},
+    {{{-8, 8, 36}, 0, {0, 0}, {0x89, 0xE2, 0x20, 0x00}}},
+    {{{-13, 26, 7}, 0, {0, 0}, {0x82, 0x07, 0xF1, 0x00}}},
+    {{{0, -5, -17}, 0, {0, 0}, {0x8C, 0xDA, 0xDC, 0x00}}},
+    {{{12, -43, -3}, 0, {0, 0}, {0xA9, 0xAA, 0xE0, 0x00}}},
+};
 
-// 0x04019DA0
-ROM_ASSET_LOAD_VTX(wario_right_hand_open_dl_vertex_group2, 0x00114750, 78432, 0x00019da0, 256);
-
-// 0x04019EA0
-ROM_ASSET_LOAD_VTX(wario_right_hand_open_dl_vertex_group3, 0x00114750, 78432, 0x00019ea0, 256);
-
-// 0x04019FA0
-ROM_ASSET_LOAD_VTX(wario_right_hand_open_dl_vertex_group4, 0x00114750, 78432, 0x00019fa0, 256);
-
-// 0x0401A0A0
-ROM_ASSET_LOAD_VTX(wario_right_hand_open_dl_vertex_group5, 0x00114750, 78432, 0x0001a0a0, 256);
-
-// 0x0401A1A0
-ROM_ASSET_LOAD_VTX(wario_right_hand_open_dl_vertex_group6, 0x00114750, 78432, 0x0001a1a0, 80);
-
-// 0x0401A1F0 - 0x0401A428
 const Gfx wario_right_hand_open_dl[] = {
-    gsSPVertex(wario_right_hand_open_dl_vertex_group1, 14, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  0,  2,  3, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  7,  3,  4, 0x0),
-    gsSP2Triangles( 5,  2,  1, 0x0,  1,  6,  5, 0x0),
-    gsSP2Triangles( 4,  3,  5, 0x0,  8,  9, 10, 0x0),
-    gsSP2Triangles( 9, 11, 10, 0x0, 11, 12, 13, 0x0),
-    gsSPVertex(wario_right_hand_open_dl_vertex_group2, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  1,  3,  2, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  7,  8,  9, 0x0),
-    gsSP2Triangles( 9, 10,  2, 0x0,  2, 10, 11, 0x0),
-    gsSP2Triangles(11, 12, 13, 0x0, 12,  8,  7, 0x0),
-    gsSP2Triangles( 8,  5,  9, 0x0,  9, 14, 10, 0x0),
-    gsSP2Triangles(10, 14, 11, 0x0, 11,  6, 12, 0x0),
-    gsSP2Triangles(12,  5,  8, 0x0,  1, 15,  3, 0x0),
-    gsSPVertex(wario_right_hand_open_dl_vertex_group3, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  1,  3, 0x0),
-    gsSP2Triangles( 3,  4,  5, 0x0,  6,  7,  8, 0x0),
-    gsSP2Triangles( 9, 10,  1, 0x0,  1, 11,  4, 0x0),
-    gsSP2Triangles( 4, 12, 13, 0x0, 14, 10, 15, 0x0),
-    gsSP1Triangle(13,  7,  5, 0x0),
-    gsSPVertex(wario_right_hand_open_dl_vertex_group4, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  0, 0x0),
-    gsSP2Triangles( 5,  6,  7, 0x0,  0,  2,  5, 0x0),
-    gsSP2Triangles( 7,  6,  8, 0x0,  9, 10,  7, 0x0),
-    gsSP2Triangles( 0,  4, 11, 0x0, 11, 12,  0, 0x0),
-    gsSP2Triangles(10, 13,  4, 0x0,  5,  2,  6, 0x0),
-    gsSP2Triangles(10,  3,  5, 0x0, 14, 15,  9, 0x0),
-    gsSP1Triangle(11, 15, 14, 0x0),
-    gsSPVertex(wario_right_hand_open_dl_vertex_group5, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  1, 0x0),
-    gsSP2Triangles( 5,  4,  3, 0x0,  6,  7,  5, 0x0),
-    gsSP2Triangles( 2,  7,  6, 0x0,  8,  9,  0, 0x0),
-    gsSP2Triangles( 9, 10,  3, 0x0,  3, 10, 11, 0x0),
-    gsSP2Triangles(11, 12,  6, 0x0,  6, 12,  8, 0x0),
-    gsSP2Triangles( 1,  4,  7, 0x0,  4,  5,  7, 0x0),
-    gsSP2Triangles(13, 12, 11, 0x0, 11, 10, 14, 0x0),
-    gsSP2Triangles(15, 10,  9, 0x0, 15, 14, 10, 0x0),
-    gsSPVertex(wario_right_hand_open_dl_vertex_group6, 5, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  3,  4, 0x0),
+    gsSPVertex(wario_right_hand_open_dl_vertex + 0, 34, 0),
+    gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+    gsSP2Triangles(3, 0, 4, 0, 0, 5, 4, 0),
+    gsSP2Triangles(0, 2, 5, 0, 6, 5, 2, 0),
+    gsSP2Triangles(6, 2, 1, 0, 1, 7, 6, 0),
+    gsSP2Triangles(8, 7, 1, 0, 1, 9, 8, 0),
+    gsSP2Triangles(9, 1, 3, 0, 9, 3, 10, 0),
+    gsSP2Triangles(3, 11, 10, 0, 12, 11, 3, 0),
+    gsSP2Triangles(3, 13, 12, 0, 3, 4, 13, 0),
+    gsSP2Triangles(13, 4, 14, 0, 4, 15, 14, 0),
+    gsSP2Triangles(4, 16, 15, 0, 4, 5, 16, 0),
+    gsSP2Triangles(16, 5, 6, 0, 16, 6, 7, 0),
+    gsSP2Triangles(15, 16, 7, 0, 15, 7, 17, 0),
+    gsSP2Triangles(17, 7, 8, 0, 17, 8, 18, 0),
+    gsSP2Triangles(8, 19, 18, 0, 8, 20, 19, 0),
+    gsSP2Triangles(20, 8, 9, 0, 20, 9, 10, 0),
+    gsSP2Triangles(10, 21, 20, 0, 22, 21, 10, 0),
+    gsSP2Triangles(10, 23, 22, 0, 24, 23, 10, 0),
+    gsSP2Triangles(10, 11, 24, 0, 24, 11, 12, 0),
+    gsSP2Triangles(12, 25, 24, 0, 26, 25, 12, 0),
+    gsSP2Triangles(12, 27, 26, 0, 28, 27, 12, 0),
+    gsSP2Triangles(13, 28, 12, 0, 14, 28, 13, 0),
+    gsSP2Triangles(18, 28, 14, 0, 14, 15, 18, 0),
+    gsSP2Triangles(15, 17, 18, 0, 18, 19, 28, 0),
+    gsSP2Triangles(28, 19, 27, 0, 19, 21, 27, 0),
+    gsSP2Triangles(19, 20, 21, 0, 27, 21, 22, 0),
+    gsSP2Triangles(22, 26, 27, 0, 22, 29, 26, 0),
+    gsSP2Triangles(22, 30, 29, 0, 31, 30, 22, 0),
+    gsSP2Triangles(23, 31, 22, 0, 24, 31, 23, 0),
+    gsSP2Triangles(24, 32, 31, 0, 33, 32, 24, 0),
+    gsSP2Triangles(25, 33, 24, 0, 26, 33, 25, 0),
+    gsSP2Triangles(26, 29, 33, 0, 32, 33, 29, 0),
+    gsSP2Triangles(29, 30, 32, 0, 30, 31, 32, 0),
     gsSPEndDisplayList(),
 };
 
@@ -3284,110 +3340,153 @@ const Gfx wario_metal_right_hand_open[] = {
     gsSPEndDisplayList(),
 };
 
-// 0x0401A478
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_w_logo_dl_vertex, 0x00114750, 78432, 0x0001a478, 80);
+static const Vtx wario_right_hand_cap_w_logo_dl_vertex[5] = {
+    {{{135, 54, 4}, 0, {1144, 280}, {0xD7, 0x60, 0xB8, 0xFF}}},
+    {{{107, -20, -29}, 0, {496, 112}, {0xD1, 0x0E, 0x8B, 0xFF}}},
+    {{{88, 25, 46}, 0, {880, 752}, {0xD0, 0x3E, 0x9C, 0xFF}}},
+    {{{77, -68, 40}, 0, {112, 752}, {0xC5, 0xDE, 0x95, 0xFF}}},
+    {{{117, -102, -6}, 0, {-152, 280}, {0xC3, 0xB7, 0xAB, 0xFF}}},
+};
 
-// 0x0401A4C8
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_hand_position_dl_vertex_group1, 0x00114750, 78432, 0x0001a4c8, 240);
+static const Vtx wario_right_hand_cap_hand_position_dl_vertex[25] = {
+    {{{1, 27, 39}, 0, {0, 0}, {0xD4, 0x3C, 0x67, 0xFF}}},
+    {{{33, 8, 54}, 0, {0, 0}, {0xC2, 0xFA, 0x6F, 0xFF}}},
+    {{{33, 70, 38}, 0, {0, 0}, {0xCD, 0x4C, 0x57, 0xFF}}},
+    {{{26, -28, 39}, 0, {0, 0}, {0x04, 0xC2, 0x6F, 0xFF}}},
+    {{{-15, 29, 46}, 0, {0, 0}, {0xEE, 0x3C, 0x6E, 0xFF}}},
+    {{{-2, 46, 0}, 0, {0, 0}, {0xEE, 0x71, 0xCA, 0xFF}}},
+    {{{12, 68, -3}, 0, {0, 0}, {0xAA, 0x5A, 0xE6, 0xFF}}},
+    {{{65, 91, 0}, 0, {0, 0}, {0x13, 0x7B, 0xE8, 0xFF}}},
+    {{{61, 61, 49}, 0, {0, 0}, {0x1F, 0x51, 0x5D, 0xFF}}},
+    {{{63, 12, 73}, 0, {0, 0}, {0xFC, 0x1B, 0x7C, 0xFF}}},
+    {{{84, -36, 73}, 0, {0, 0}, {0x08, 0xAE, 0x60, 0xFF}}},
+    {{{62, -48, -3}, 0, {0, 0}, {0x00, 0x85, 0xE0, 0xFF}}},
+    {{{35, -44, 0}, 0, {0, 0}, {0x42, 0xA2, 0xCA, 0xFF}}},
+    {{{15, -42, 46}, 0, {0, 0}, {0x12, 0xB1, 0x61, 0xFF}}},
+    {{{-17, -14, 8}, 0, {0, 0}, {0x8B, 0xCF, 0xF8, 0xFF}}},
+    {{{-21, 53, -5}, 0, {0, 0}, {0xAD, 0x54, 0xD3, 0xFF}}},
+    {{{5, -3, -36}, 0, {0, 0}, {0x11, 0x06, 0x82, 0xFF}}},
+    {{{18, 1, -25}, 0, {0, 0}, {0x04, 0x00, 0x81, 0xFF}}},
+    {{{39, 10, -41}, 0, {0, 0}, {0xE4, 0xF4, 0x85, 0xFF}}},
+    {{{96, 34, -36}, 0, {0, 0}, {0x4F, 0x21, 0xA3, 0xFF}}},
+    {{{108, 44, 27}, 0, {0, 0}, {0x6C, 0x3A, 0x21, 0xFF}}},
+    {{{96, 17, 59}, 0, {0, 0}, {0x40, 0x30, 0x62, 0xFF}}},
+    {{{107, -9, 59}, 0, {0, 0}, {0x60, 0x06, 0x52, 0xFF}}},
+    {{{116, -28, 1}, 0, {0, 0}, {0x68, 0xC4, 0xD6, 0xFF}}},
+    {{{27, -62, -4}, 0, {0, 0}, {0x04, 0x8A, 0xD1, 0xFF}}},
+};
 
-// 0x0401A5B8
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_hand_position_dl_vertex_group2, 0x00114750, 78432, 0x0001a5b8, 256);
+static const Vtx wario_right_hand_cap_top_dl_vertex[28] = {
+    {{{117, -102, -6}, 0, {0, 0}, {0xC3, 0xB7, 0xAB, 0xFF}}},
+    {{{114, -128, 90}, 0, {0, 0}, {0x9C, 0xB2, 0x09, 0xFF}}},
+    {{{77, -68, 40}, 0, {0, 0}, {0xC5, 0xDE, 0x95, 0xFF}}},
+    {{{167, -174, 68}, 0, {0, 0}, {0xF4, 0x87, 0xDC, 0xFF}}},
+    {{{197, -82, -18}, 0, {0, 0}, {0x4E, 0xD9, 0xA3, 0xFF}}},
+    {{{107, -20, -29}, 0, {0, 0}, {0xD1, 0x0E, 0x8B, 0xFF}}},
+    {{{208, 17, -11}, 0, {0, 0}, {0x4B, 0x29, 0xA2, 0xFF}}},
+    {{{135, 54, 4}, 0, {0, 0}, {0xD7, 0x60, 0xB8, 0xFF}}},
+    {{{199, 103, 86}, 0, {0, 0}, {0x11, 0x7C, 0xED, 0xFF}}},
+    {{{137, 68, 102}, 0, {0, 0}, {0xA6, 0x51, 0x27, 0xFF}}},
+    {{{88, 25, 46}, 0, {0, 0}, {0xD0, 0x3E, 0x9C, 0xFF}}},
+    {{{53, 56, 57}, 0, {0, 0}, {0xA7, 0x5B, 0x0A, 0xFF}}},
+    {{{18, -13, 33}, 0, {0, 0}, {0x83, 0x10, 0xED, 0xFF}}},
+    {{{36, -91, 48}, 0, {0, 0}, {0x94, 0xBD, 0x00, 0xFF}}},
+    {{{75, -65, 57}, 0, {0, 0}, {0xB7, 0x01, 0x68, 0xFF}}},
+    {{{85, 20, 62}, 0, {0, 0}, {0xBB, 0xFB, 0x6A, 0xFF}}},
+    {{{184, 76, 136}, 0, {0, 0}, {0xB3, 0x47, 0x47, 0xFF}}},
+    {{{255, 82, 159}, 0, {0, 0}, {0x22, 0x6D, 0x37, 0xFF}}},
+    {{{219, 60, 176}, 0, {0, 0}, {0xB2, 0x23, 0x5E, 0xFF}}},
+    {{{265, 0, 226}, 0, {0, 0}, {0x14, 0x22, 0x79, 0xFF}}},
+    {{{311, -3, 178}, 0, {0, 0}, {0x7A, 0x23, 0x0B, 0xFF}}},
+    {{{298, -110, 171}, 0, {0, 0}, {0x60, 0xBF, 0x34, 0xFF}}},
+    {{{252, -107, 219}, 0, {0, 0}, {0xE5, 0xCC, 0x71, 0xFF}}},
+    {{{224, -176, 143}, 0, {0, 0}, {0x06, 0x87, 0x26, 0xFF}}},
+    {{{195, -148, 163}, 0, {0, 0}, {0xB2, 0xD1, 0x59, 0xFF}}},
+    {{{157, -150, 122}, 0, {0, 0}, {0x9E, 0xDF, 0x4A, 0xFF}}},
+    {{{251, -126, 122}, 0, {0, 0}, {0x67, 0xCC, 0xCA, 0xFF}}},
+    {{{269, 30, 132}, 0, {0, 0}, {0x73, 0x20, 0xD4, 0xFF}}},
+};
 
-// 0x0401A6B8
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_hand_position_dl_vertex_group3, 0x00114750, 78432, 0x0001a6b8, 224);
+static const Vtx wario_right_hand_cap_bottom_dl_vertex[10] = {
+    {{{75, -65, 57}, 0, {0, 0}, {0xB7, 0x01, 0x68, 0xFF}}},
+    {{{114, -128, 90}, 0, {0, 0}, {0x9C, 0xB2, 0x09, 0xFF}}},
+    {{{157, -150, 122}, 0, {0, 0}, {0x9E, 0xDF, 0x4A, 0xFF}}},
+    {{{85, 20, 62}, 0, {0, 0}, {0xBB, 0xFB, 0x6A, 0xFF}}},
+    {{{137, 68, 102}, 0, {0, 0}, {0xA6, 0x51, 0x27, 0xFF}}},
+    {{{184, 76, 136}, 0, {0, 0}, {0xB3, 0x47, 0x47, 0xFF}}},
+    {{{219, 60, 176}, 0, {0, 0}, {0xB2, 0x23, 0x5E, 0xFF}}},
+    {{{195, -148, 163}, 0, {0, 0}, {0xB2, 0xD1, 0x59, 0xFF}}},
+    {{{252, -107, 219}, 0, {0, 0}, {0xE5, 0xCC, 0x71, 0xFF}}},
+    {{{265, 0, 226}, 0, {0, 0}, {0x14, 0x22, 0x79, 0xFF}}},
+};
 
-// 0x0401A798
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_top_dl_vertex_group1, 0x00114750, 78432, 0x0001a798, 240);
-
-// 0x0401A888
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_top_dl_vertex_group2, 0x00114750, 78432, 0x0001a888, 256);
-
-// 0x0401A988
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_top_dl_vertex_group3, 0x00114750, 78432, 0x0001a988, 256);
-
-// 0x0401AA88
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_top_dl_vertex_group4, 0x00114750, 78432, 0x0001aa88, 128);
-
-// 0x0401AB08
-ROM_ASSET_LOAD_VTX(wario_right_hand_cap_bottom_dl_vertex, 0x00114750, 78432, 0x0001ab08, 160);
-
-// 0x0401ABA8 - 0x0401ABD0
 const Gfx wario_right_hand_cap_w_logo_dl[] = {
-    gsSPVertex(wario_right_hand_cap_w_logo_dl_vertex, 5, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  1,  3,  2, 0x0),
-    gsSP1Triangle( 1,  4,  3, 0x0),
+    gsSPVertex(wario_right_hand_cap_w_logo_dl_vertex + 0, 5, 0),
+    gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
+    gsSP1Triangle(1, 4, 3, 0),
     gsSPEndDisplayList(),
 };
 
-// 0x0401ABD0 - 0x0401AD40
 const Gfx wario_right_hand_cap_top_dl[] = {
-    gsSPVertex(wario_right_hand_cap_top_dl_vertex_group1, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  0,  2, 0x0),
-    gsSP2Triangles( 2,  4,  5, 0x0,  6,  2,  1, 0x0),
-    gsSP2Triangles( 2,  6,  4, 0x0,  7,  4,  8, 0x0),
-    gsSP2Triangles( 8,  4,  6, 0x0,  4,  9,  5, 0x0),
-    gsSP2Triangles( 4,  7,  9, 0x0,  5,  9, 10, 0x0),
-    gsSP2Triangles(11, 12, 13, 0x0, 13, 14, 11, 0x0),
-    gsSPVertex(wario_right_hand_cap_top_dl_vertex_group2, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  1,  3,  4, 0x0),
-    gsSP2Triangles( 0,  3,  1, 0x0,  5,  2,  1, 0x0),
-    gsSP2Triangles( 6,  7,  8, 0x0,  0,  9,  3, 0x0),
-    gsSP2Triangles(10,  9,  0, 0x0, 11, 12,  2, 0x0),
-    gsSP2Triangles( 2,  5, 11, 0x0,  3,  9,  4, 0x0),
-    gsSP2Triangles(13, 14, 15, 0x0, 11,  5, 14, 0x0),
-    gsSP1Triangle( 7, 14,  5, 0x0),
-    gsSPVertex(wario_right_hand_cap_top_dl_vertex_group3, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  1,  3, 0x0),
-    gsSP2Triangles( 0,  4,  1, 0x0,  5,  6,  7, 0x0),
-    gsSP2Triangles( 7,  8,  9, 0x0,  7,  6,  8, 0x0),
-    gsSP2Triangles(10,  7,  9, 0x0, 11, 12,  9, 0x0),
-    gsSP2Triangles(10, 13, 14, 0x0, 12, 13, 10, 0x0),
-    gsSP1Triangle(13, 12, 15, 0x0),
-    gsSPVertex(wario_right_hand_cap_top_dl_vertex_group4, 8, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  1,  3, 0x0),
-    gsSP2Triangles( 3,  4,  5, 0x0,  3,  5,  6, 0x0),
-    gsSP1Triangle( 7,  0,  2, 0x0),
+    gsSPVertex(wario_right_hand_cap_top_dl_vertex + 0, 28, 0),
+    gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+    gsSP2Triangles(4, 3, 0, 0, 0, 5, 4, 0),
+    gsSP2Triangles(4, 5, 6, 0, 6, 5, 7, 0),
+    gsSP2Triangles(7, 8, 6, 0, 8, 7, 9, 0),
+    gsSP2Triangles(10, 9, 7, 0, 10, 11, 9, 0),
+    gsSP2Triangles(10, 12, 11, 0, 2, 12, 10, 0),
+    gsSP2Triangles(13, 12, 2, 0, 13, 2, 1, 0),
+    gsSP2Triangles(14, 13, 1, 0, 14, 12, 13, 0),
+    gsSP2Triangles(14, 15, 12, 0, 11, 12, 15, 0),
+    gsSP2Triangles(9, 11, 15, 0, 8, 9, 16, 0),
+    gsSP2Triangles(16, 17, 8, 0, 18, 17, 16, 0),
+    gsSP2Triangles(19, 17, 18, 0, 19, 20, 17, 0),
+    gsSP2Triangles(21, 20, 19, 0, 22, 21, 19, 0),
+    gsSP2Triangles(23, 21, 22, 0, 24, 23, 22, 0),
+    gsSP2Triangles(25, 23, 24, 0, 3, 23, 25, 0),
+    gsSP2Triangles(1, 3, 25, 0, 3, 26, 23, 0),
+    gsSP2Triangles(26, 3, 4, 0, 26, 4, 27, 0),
+    gsSP2Triangles(4, 6, 27, 0, 6, 8, 27, 0),
+    gsSP2Triangles(17, 27, 8, 0, 17, 20, 27, 0),
+    gsSP2Triangles(26, 27, 20, 0, 20, 21, 26, 0),
+    gsSP1Triangle(26, 21, 23, 0),
     gsSPEndDisplayList(),
 };
 
-// 0x0401AD40 - 0x0401AED0
 const Gfx wario_right_hand_cap_hand_position_dl[] = {
-    gsSPVertex(wario_right_hand_cap_hand_position_dl_vertex_group1, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  3,  0, 0x0),
-    gsSP2Triangles( 2,  1,  4, 0x0,  2,  5,  6, 0x0),
-    gsSP2Triangles( 6,  3,  2, 0x0,  5,  2,  4, 0x0),
-    gsSP2Triangles( 3,  7,  0, 0x0,  3,  6,  8, 0x0),
-    gsSP2Triangles( 3,  8,  7, 0x0,  9,  0,  7, 0x0),
-    gsSP2Triangles(10,  0,  9, 0x0,  1,  0, 10, 0x0),
-    gsSP2Triangles(11,  1, 10, 0x0, 11,  4,  1, 0x0),
-    gsSP2Triangles( 7, 12, 13, 0x0,  8, 12,  7, 0x0),
-    gsSP2Triangles(13, 14,  7, 0x0,  7, 14,  9, 0x0),
-    gsSPVertex(wario_right_hand_cap_hand_position_dl_vertex_group2, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 4,  3,  6, 0x0,  6,  2,  4, 0x0),
-    gsSP2Triangles( 7,  5,  4, 0x0,  8,  9,  3, 0x0),
-    gsSP2Triangles( 3,  9, 10, 0x0, 10,  6,  3, 0x0),
-    gsSP2Triangles( 5, 11,  3, 0x0,  3, 11,  8, 0x0),
-    gsSP2Triangles(10,  0,  6, 0x0,  6,  0,  2, 0x0),
-    gsSP2Triangles( 2,  1, 12, 0x0,  5, 13, 11, 0x0),
-    gsSP2Triangles( 1, 14, 12, 0x0, 14, 15, 12, 0x0),
-    gsSPVertex(wario_right_hand_cap_hand_position_dl_vertex_group3, 14, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  1,  0, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  6,  5,  7, 0x0),
-    gsSP2Triangles( 7,  5,  8, 0x0,  8,  5,  9, 0x0),
-    gsSP2Triangles( 3, 10,  1, 0x0, 11, 10,  3, 0x0),
-    gsSP2Triangles( 1, 10,  2, 0x0,  2, 10, 12, 0x0),
-    gsSP2Triangles(12, 10, 13, 0x0, 10, 11, 13, 0x0),
+    gsSPVertex(wario_right_hand_cap_hand_position_dl_vertex + 0, 25, 0),
+    gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+    gsSP2Triangles(3, 0, 4, 0, 4, 0, 5, 0),
+    gsSP2Triangles(6, 5, 0, 0, 2, 6, 0, 0),
+    gsSP2Triangles(7, 6, 2, 0, 2, 8, 7, 0),
+    gsSP2Triangles(8, 2, 9, 0, 2, 1, 9, 0),
+    gsSP2Triangles(10, 9, 1, 0, 10, 1, 3, 0),
+    gsSP2Triangles(11, 10, 3, 0, 3, 12, 11, 0),
+    gsSP2Triangles(12, 3, 13, 0, 4, 13, 3, 0),
+    gsSP2Triangles(4, 14, 13, 0, 15, 14, 4, 0),
+    gsSP2Triangles(5, 15, 4, 0, 16, 15, 5, 0),
+    gsSP2Triangles(5, 17, 16, 0, 18, 17, 5, 0),
+    gsSP2Triangles(6, 18, 5, 0, 6, 7, 18, 0),
+    gsSP2Triangles(7, 19, 18, 0, 7, 20, 19, 0),
+    gsSP2Triangles(8, 20, 7, 0, 20, 8, 21, 0),
+    gsSP2Triangles(21, 8, 9, 0, 22, 21, 9, 0),
+    gsSP2Triangles(10, 22, 9, 0, 23, 22, 10, 0),
+    gsSP2Triangles(11, 23, 10, 0, 18, 23, 11, 0),
+    gsSP2Triangles(18, 11, 12, 0, 12, 17, 18, 0),
+    gsSP2Triangles(16, 17, 12, 0, 12, 24, 16, 0),
+    gsSP2Triangles(13, 24, 12, 0, 13, 14, 24, 0),
+    gsSP2Triangles(24, 14, 16, 0, 16, 14, 15, 0),
+    gsSP2Triangles(18, 19, 23, 0, 19, 20, 23, 0),
+    gsSP2Triangles(23, 20, 22, 0, 22, 20, 21, 0),
     gsSPEndDisplayList(),
 };
 
-// 0x0401AED0 - 0x0401AF20
 const Gfx wario_right_hand_cap_bottom_dl[] = {
-    gsSPVertex(wario_right_hand_cap_bottom_dl_vertex, 10, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  0,  2, 0x0),
-    gsSP2Triangles( 4,  3,  2, 0x0,  5,  4,  2, 0x0),
-    gsSP2Triangles( 6,  5,  2, 0x0,  6,  2,  7, 0x0),
-    gsSP2Triangles( 8,  9,  6, 0x0,  6,  7,  8, 0x0),
+    gsSPVertex(wario_right_hand_cap_bottom_dl_vertex + 0, 10, 0),
+    gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
+    gsSP2Triangles(4, 3, 2, 0, 5, 4, 2, 0),
+    gsSP2Triangles(6, 5, 2, 0, 6, 2, 7, 0),
+    gsSP2Triangles(6, 7, 8, 0, 8, 9, 6, 0),
     gsSPEndDisplayList(),
 };
 
@@ -3407,45 +3506,39 @@ const Gfx wario_right_hand_cap_dl[] = {
     gsSPEndDisplayList(),
 };
 
-// 0x0401AF60
-static const Vtx wario_right_hand_cap_wings_half_1_dl_vertex[] = {
-    {{{   368,    146,      7}, 0, {   990,      0}, {0xbe, 0x65, 0xda, 0xff}}},
-    {{{   166,     37,     68}, 0, {     0,   2012}, {0xbe, 0x65, 0xda, 0xff}}},
-    {{{   212,     96,    143}, 0, {   990,   2012}, {0xbe, 0x65, 0xda, 0xff}}},
-    {{{   368,    146,      7}, 0, {   990,      0}, {0xbe, 0x64, 0xd9, 0xff}}},
-    {{{   322,     87,    -67}, 0, {     0,      0}, {0xbe, 0x64, 0xd9, 0xff}}},
-    {{{   166,     37,     68}, 0, {     0,   2012}, {0xbe, 0x64, 0xd9, 0xff}}},
-    {{{   178,   -177,    128}, 0, {   990,   2012}, {0xa8, 0xb4, 0xcf, 0xff}}},
-    {{{   149,   -100,     60}, 0, {     0,   2012}, {0xa8, 0xb4, 0xcf, 0xff}}},
-    {{{   319,   -248,    -14}, 0, {   990,      0}, {0xa8, 0xb4, 0xcf, 0xff}}},
-    {{{   290,   -171,    -81}, 0, {     0,      0}, {0xa8, 0xb4, 0xcf, 0xff}}},
+static const Vtx wario_right_hand_cap_wings_half_1_dl_vertex[8] = {
+    {{{389, 133, 8}, 0, {990, 0}, {0xBE, 0x65, 0xD9, 0xFF}}},
+    {{{188, 22, 68}, 0, {0, 2012}, {0xBE, 0x65, 0xD9, 0xFF}}},
+    {{{233, 81, 143}, 0, {990, 2012}, {0xBE, 0x65, 0xD9, 0xFF}}},
+    {{{344, 74, -66}, 0, {0, 0}, {0xBD, 0x65, 0xD9, 0xFF}}},
+    {{{204, -168, 128}, 0, {990, 2012}, {0xA8, 0xB3, 0xCF, 0xFF}}},
+    {{{174, -91, 60}, 0, {0, 2012}, {0xA7, 0xB3, 0xCF, 0xFF}}},
+    {{{345, -238, -15}, 0, {990, 0}, {0xA7, 0xB3, 0xCF, 0xFF}}},
+    {{{316, -161, -81}, 0, {0, 0}, {0xA7, 0xB4, 0xCF, 0xFF}}},
 };
 
-// 0x0401B000
-static const Vtx wario_right_hand_cap_wings_half_2_dl_vertex[] = {
-    {{{   414,    206,     82}, 0, {   990,      0}, {0xbe, 0x64, 0xd9, 0xff}}},
-    {{{   212,     96,    143}, 0, {     0,   2012}, {0xbe, 0x64, 0xd9, 0xff}}},
-    {{{   258,    156,    218}, 0, {   990,   2012}, {0xbe, 0x64, 0xd9, 0xff}}},
-    {{{   368,    146,      7}, 0, {     0,      0}, {0xbe, 0x64, 0xd9, 0xff}}},
-    {{{   178,   -177,    128}, 0, {     0,   2012}, {0xa8, 0xb3, 0xcf, 0xff}}},
-    {{{   319,   -248,    -14}, 0, {     0,      0}, {0xa8, 0xb3, 0xcf, 0xff}}},
-    {{{   349,   -325,     53}, 0, {   990,      0}, {0xa8, 0xb3, 0xcf, 0xff}}},
-    {{{   207,   -253,    195}, 0, {   990,   2012}, {0xa8, 0xb3, 0xcf, 0xff}}},
+static const Vtx wario_right_hand_cap_wings_half_2_dl_vertex[8] = {
+    {{{435, 193, 84}, 0, {990, 0}, {0xBD, 0x65, 0xD9, 0xFF}}},
+    {{{233, 81, 143}, 0, {0, 2012}, {0xBE, 0x65, 0xD9, 0xFF}}},
+    {{{279, 141, 219}, 0, {990, 2012}, {0xBD, 0x65, 0xD9, 0xFF}}},
+    {{{389, 133, 8}, 0, {0, 0}, {0xBE, 0x65, 0xD9, 0xFF}}},
+    {{{204, -168, 128}, 0, {0, 2012}, {0xA8, 0xB3, 0xCF, 0xFF}}},
+    {{{345, -238, -15}, 0, {0, 0}, {0xA7, 0xB3, 0xCF, 0xFF}}},
+    {{{375, -315, 52}, 0, {990, 0}, {0xA8, 0xB3, 0xCF, 0xFF}}},
+    {{{233, -245, 194}, 0, {990, 2012}, {0xA8, 0xB3, 0xCF, 0xFF}}},
 };
 
-// 0x0401B080 - 0x0401B0B0
 const Gfx wario_right_hand_cap_wings_half_1_dl[] = {
-    gsSPVertex(wario_right_hand_cap_wings_half_1_dl_vertex, 10, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 6,  7,  8, 0x0,  7,  9,  8, 0x0),
+    gsSPVertex(wario_right_hand_cap_wings_half_1_dl_vertex + 0, 8, 0),
+    gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+    gsSP2Triangles(4, 5, 6, 0, 5, 7, 6, 0),
     gsSPEndDisplayList(),
 };
 
-// 0x0401B0B0 - 0x0401B0E0
 const Gfx wario_right_hand_cap_wings_half_2_dl[] = {
-    gsSPVertex(wario_right_hand_cap_wings_half_2_dl_vertex, 8, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  0,  3,  1, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  7,  4,  6, 0x0),
+    gsSPVertex(wario_right_hand_cap_wings_half_2_dl_vertex + 0, 8, 0),
+    gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+    gsSP2Triangles(4, 5, 6, 0, 7, 4, 6, 0),
     gsSPEndDisplayList(),
 };
 
@@ -3546,91 +3639,154 @@ const Gfx wario_metal_right_hand_cap_shared_dl_wings[] = {
     gsSPEndDisplayList(),
 };
 
-// 0x0401B2D0
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group1, 0x00114750, 78432, 0x0001b2d0, 256);
+static const Vtx wario_right_hand_peace_shared_dl_vertex[104] = {
+    {{{-4, 43, 0}, 0, {0, 0}, {0xD3, 0x66, 0x3C, 0xFF}}},
+    {{{0, 24, 42}, 0, {0, 0}, {0xFE, 0x45, 0x6B, 0x00}}},
+    {{{20, 34, 46}, 0, {0, 0}, {0xC0, 0x2B, 0x65, 0x00}}},
+    {{{95, 68, -8}, 0, {0, 0}, {0xC1, 0x67, 0x28, 0xFF}}},
+    {{{95, 54, 27}, 0, {0, 0}, {0xC1, 0x67, 0x28, 0xFF}}},
+    {{{142, 95, -3}, 0, {0, 0}, {0xC1, 0x67, 0x28, 0xFF}}},
+    {{{164, 66, -9}, 0, {0, 0}, {0x5D, 0x4D, 0x26, 0xFF}}},
+    {{{142, 95, -3}, 0, {0, 0}, {0x60, 0x48, 0x2A, 0x00}}},
+    {{{138, 81, 24}, 0, {0, 0}, {0x5D, 0x4D, 0x26, 0x00}}},
+    {{{156, 60, 28}, 0, {0, 0}, {0x5B, 0xA8, 0x02, 0xFF}}},
+    {{{118, 19, 3}, 0, {0, 0}, {0x59, 0xA6, 0xF7, 0x00}}},
+    {{{164, 66, -9}, 0, {0, 0}, {0x58, 0xA5, 0xF0, 0x00}}},
+    {{{164, 66, -9}, 0, {0, 0}, {0x58, 0xA5, 0xF0, 0xFF}}},
+    {{{118, 19, 3}, 0, {0, 0}, {0x59, 0xA6, 0xF7, 0xFF}}},
+    {{{100, 20, -38}, 0, {0, 0}, {0x52, 0xA5, 0xDD, 0xFF}}},
+    {{{138, 81, 24}, 0, {0, 0}, {0xC2, 0x67, 0x29, 0x00}}},
+    {{{142, 95, -3}, 0, {0, 0}, {0xC1, 0x67, 0x28, 0x00}}},
+    {{{110, 11, 33}, 0, {0, 0}, {0x5B, 0xA8, 0x02, 0xFF}}},
+    {{{138, 81, 24}, 0, {0, 0}, {0x5D, 0x4D, 0x26, 0xFF}}},
+    {{{156, 60, 28}, 0, {0, 0}, {0x5B, 0x53, 0x21, 0xFF}}},
+    {{{-24, 10, 37}, 0, {0, 0}, {0x89, 0xE1, 0x1F, 0x00}}},
+    {{{-28, 27, 0}, 0, {0, 0}, {0x83, 0xF8, 0xEA, 0x00}}},
+    {{{-9, -14, -23}, 0, {0, 0}, {0x92, 0xCF, 0xD7, 0x00}}},
+    {{{0, -39, 36}, 0, {0, 0}, {0x9C, 0xB9, 0x22, 0xFF}}},
+    {{{7, -55, 0}, 0, {0, 0}, {0xA8, 0xA6, 0xEC, 0xFF}}},
+    {{{17, -44, 47}, 0, {0, 0}, {0x0C, 0xBE, 0x6C, 0xFF}}},
+    {{{27, -66, -3}, 0, {0, 0}, {0xCE, 0x91, 0x24, 0xFF}}},
+    {{{-17, 26, 48}, 0, {0, 0}, {0xD6, 0x31, 0x6D, 0xFF}}},
+    {{{-24, 10, 37}, 0, {0, 0}, {0x89, 0xE1, 0x1F, 0xFF}}},
+    {{{-25, 48, -3}, 0, {0, 0}, {0x85, 0x10, 0xE4, 0xFF}}},
+    {{{-28, 27, 0}, 0, {0, 0}, {0x83, 0xF8, 0xEA, 0xFF}}},
+    {{{2, -6, -37}, 0, {0, 0}, {0xAC, 0xDA, 0xA8, 0xFF}}},
+    {{{-9, -14, -23}, 0, {0, 0}, {0x92, 0xCF, 0xD7, 0xFF}}},
+    {{{27, -66, -3}, 0, {0, 0}, {0xC4, 0xB8, 0xAA, 0xFF}}},
+    {{{0, 24, 42}, 0, {0, 0}, {0xFE, 0x45, 0x6B, 0xFF}}},
+    {{{26, -33, 41}, 0, {0, 0}, {0x12, 0xEC, 0x7C, 0xFF}}},
+    {{{27, -66, -3}, 0, {0, 0}, {0x68, 0xC7, 0x2C, 0xFF}}},
+    {{{36, -48, 0}, 0, {0, 0}, {0x68, 0xC7, 0x2C, 0xFF}}},
+    {{{20, 34, 46}, 0, {0, 0}, {0xC0, 0x2B, 0x65, 0xFF}}},
+    {{{51, -33, 59}, 0, {0, 0}, {0xEB, 0xB8, 0x67, 0xFF}}},
+    {{{52, 55, 51}, 0, {0, 0}, {0xF8, 0x44, 0x6B, 0xFF}}},
+    {{{101, -3, 58}, 0, {0, 0}, {0x51, 0x07, 0x62, 0xFF}}},
+    {{{99, -38, 44}, 0, {0, 0}, {0x38, 0xA0, 0x3D, 0xFF}}},
+    {{{63, -53, -6}, 0, {0, 0}, {0x0C, 0x86, 0xDE, 0xFF}}},
+    {{{114, -33, 17}, 0, {0, 0}, {0x53, 0xA3, 0x15, 0xFF}}},
+    {{{110, 11, 33}, 0, {0, 0}, {0x55, 0x16, 0x5B, 0xFF}}},
+    {{{95, 54, 27}, 0, {0, 0}, {0x32, 0x3E, 0x63, 0x00}}},
+    {{{156, 60, 28}, 0, {0, 0}, {0xFC, 0x13, 0x7D, 0xFF}}},
+    {{{138, 81, 24}, 0, {0, 0}, {0xFC, 0x15, 0x7D, 0x00}}},
+    {{{95, 54, 27}, 0, {0, 0}, {0x32, 0x3E, 0x63, 0xFF}}},
+    {{{63, 90, 1}, 0, {0, 0}, {0x1A, 0x6A, 0x40, 0xFF}}},
+    {{{95, 68, -8}, 0, {0, 0}, {0x4E, 0x5E, 0x24, 0xFF}}},
+    {{{9, 65, -2}, 0, {0, 0}, {0xBC, 0x55, 0x40, 0xFF}}},
+    {{{37, 8, -42}, 0, {0, 0}, {0xDE, 0xF5, 0x86, 0xFF}}},
+    {{{63, -53, -6}, 0, {0, 0}, {0x0C, 0x86, 0xDE, 0x00}}},
+    {{{36, -48, 0}, 0, {0, 0}, {0xDD, 0xBA, 0x9C, 0x00}}},
+    {{{106, -25, -20}, 0, {0, 0}, {0x07, 0xCD, 0x8C, 0xFF}}},
+    {{{100, 20, -38}, 0, {0, 0}, {0x0A, 0x1B, 0x84, 0xFF}}},
+    {{{63, 90, 1}, 0, {0, 0}, {0xFE, 0x41, 0x93, 0xFF}}},
+    {{{9, 65, -2}, 0, {0, 0}, {0xD0, 0x30, 0x95, 0xFF}}},
+    {{{-4, 43, 0}, 0, {0, 0}, {0xB2, 0x18, 0x9E, 0xFF}}},
+    {{{16, -1, -25}, 0, {0, 0}, {0xBE, 0xE5, 0x97, 0xFF}}},
+    {{{36, -48, 0}, 0, {0, 0}, {0xDD, 0xBA, 0x9C, 0xFF}}},
+    {{{95, 68, -8}, 0, {0, 0}, {0xFB, 0x45, 0x95, 0xFF}}},
+    {{{142, 95, -3}, 0, {0, 0}, {0xFD, 0x37, 0x8E, 0xFF}}},
+    {{{100, 20, -38}, 0, {0, 0}, {0x0A, 0x1B, 0x84, 0xFF}}},
+    {{{95, 68, -8}, 0, {0, 0}, {0xFB, 0x45, 0x95, 0xFF}}},
+    {{{164, 66, -9}, 0, {0, 0}, {0x15, 0x2A, 0x8A, 0xFF}}},
+    {{{63, -53, -6}, 0, {0, 0}, {0x0C, 0x86, 0xDE, 0x00}}},
+    {{{51, -33, 59}, 0, {0, 0}, {0xEB, 0xB8, 0x67, 0xFF}}},
+    {{{36, -48, 0}, 0, {0, 0}, {0xEB, 0x88, 0x24, 0xFF}}},
+    {{{26, -33, 41}, 0, {0, 0}, {0xE3, 0x8A, 0x25, 0xFF}}},
+    {{{-25, 48, -3}, 0, {0, 0}, {0x31, 0x4D, 0xA8, 0xFF}}},
+    {{{-4, 43, 0}, 0, {0, 0}, {0x31, 0x4D, 0xA8, 0x00}}},
+    {{{16, -1, -25}, 0, {0, 0}, {0x48, 0x20, 0x9C, 0x00}}},
+    {{{2, -6, -37}, 0, {0, 0}, {0x48, 0x20, 0x9C, 0xFF}}},
+    {{{36, -48, 0}, 0, {0, 0}, {0x53, 0xEE, 0xA1, 0x00}}},
+    {{{27, -66, -3}, 0, {0, 0}, {0x53, 0xEE, 0xA1, 0xFF}}},
+    {{{114, -33, 17}, 0, {0, 0}, {0x53, 0xA3, 0x15, 0xFF}}},
+    {{{99, -38, 44}, 0, {0, 0}, {0x38, 0xA0, 0x3D, 0x00}}},
+    {{{106, -25, -20}, 0, {0, 0}, {0x1C, 0x84, 0x00, 0x00}}},
+    {{{118, 19, 3}, 0, {0, 0}, {0x0A, 0x7D, 0x14, 0xFF}}},
+    {{{110, 11, 33}, 0, {0, 0}, {0x0A, 0x7A, 0x21, 0xFF}}},
+    {{{172, 8, 27}, 0, {0, 0}, {0x0C, 0x7B, 0x1E, 0xFF}}},
+    {{{182, 16, -12}, 0, {0, 0}, {0x0A, 0x7E, 0x0D, 0xFF}}},
+    {{{100, 20, -38}, 0, {0, 0}, {0x06, 0x7F, 0xFF, 0xFF}}},
+    {{{187, -15, -19}, 0, {0, 0}, {0x7A, 0x08, 0x21, 0xFF}}},
+    {{{182, 16, -12}, 0, {0, 0}, {0x79, 0x01, 0x25, 0xFF}}},
+    {{{172, 8, 27}, 0, {0, 0}, {0x7A, 0x08, 0x21, 0xFF}}},
+    {{{174, -17, 24}, 0, {0, 0}, {0x7A, 0x06, 0x23, 0xFF}}},
+    {{{182, 16, -12}, 0, {0, 0}, {0x26, 0x1E, 0x8B, 0xFF}}},
+    {{{187, -15, -19}, 0, {0, 0}, {0x18, 0xF9, 0x84, 0xFF}}},
+    {{{106, -25, -20}, 0, {0, 0}, {0x07, 0xCD, 0x8C, 0xFF}}},
+    {{{106, -25, -20}, 0, {0, 0}, {0x1C, 0x84, 0x00, 0xFF}}},
+    {{{174, -17, 24}, 0, {0, 0}, {0x19, 0x84, 0xF1, 0xFF}}},
+    {{{187, -15, -19}, 0, {0, 0}, {0x10, 0x82, 0x00, 0xFF}}},
+    {{{114, -33, 17}, 0, {0, 0}, {0xFF, 0xE2, 0x7B, 0xFF}}},
+    {{{172, 8, 27}, 0, {0, 0}, {0xFF, 0xE2, 0x7B, 0xFF}}},
+    {{{110, 11, 33}, 0, {0, 0}, {0x07, 0xD6, 0x78, 0xFF}}},
+    {{{174, -17, 24}, 0, {0, 0}, {0xF5, 0xEF, 0x7D, 0xFF}}},
+    {{{-17, 26, 48}, 0, {0, 0}, {0xD6, 0x31, 0x6D, 0xFF}}},
+    {{{0, 24, 42}, 0, {0, 0}, {0xFE, 0x45, 0x6B, 0xFF}}},
+    {{{-4, 43, 0}, 0, {0, 0}, {0xD3, 0x66, 0x3C, 0xFF}}},
+    {{{-25, 48, -3}, 0, {0, 0}, {0x1A, 0x73, 0x2F, 0xFF}}},
+};
 
-// 0x0401B3D0
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group2, 0x00114750, 78432, 0x0001b3d0, 224);
-
-// 0x0401B4B0
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group3, 0x00114750, 78432, 0x0001b4b0, 240);
-
-// 0x0401B5A0
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group4, 0x00114750, 78432, 0x0001b5a0, 256);
-
-// 0x0401B6A0
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group5, 0x00114750, 78432, 0x0001b6a0, 256);
-
-// 0x0401B7A0
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group6, 0x00114750, 78432, 0x0001b7a0, 240);
-
-// 0x0401B890
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group7, 0x00114750, 78432, 0x0001b890, 240);
-
-// 0x0401B980
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group8, 0x00114750, 78432, 0x0001b980, 240);
-
-// 0x0401BA70
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group9, 0x00114750, 78432, 0x0001ba70, 256);
-
-// 0x0401BB70
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group10, 0x00114750, 78432, 0x0001bb70, 224);
-
-// 0x0401BC50
-ROM_ASSET_LOAD_VTX(wario_right_hand_peace_shared_dl_vertex_group11, 0x00114750, 78432, 0x0001bc50, 48);
-
-// 0x0401BC80 - 0x0401BF30
 const Gfx wario_right_hand_peace_shared_dl[] = {
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group1, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  0,  2, 0x0),
-    gsSP2Triangles( 2,  4,  3, 0x0,  5,  6,  7, 0x0),
-    gsSP2Triangles( 8,  7,  9, 0x0,  7,  6, 10, 0x0),
-    gsSP2Triangles( 7, 10,  9, 0x0, 11,  8,  9, 0x0),
-    gsSP2Triangles( 7, 12,  5, 0x0, 10, 13, 14, 0x0),
-    gsSP2Triangles( 6, 15, 10, 0x0, 10, 14,  9, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group2, 14, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  1,  3,  4, 0x0),
-    gsSP2Triangles( 5,  6,  7, 0x0,  8,  0,  9, 0x0),
-    gsSP2Triangles(10, 11, 12, 0x0, 10, 12, 13, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group3, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  0,  2,  3, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  4,  6,  7, 0x0),
-    gsSP2Triangles( 7,  6,  8, 0x0,  7,  8,  9, 0x0),
-    gsSP2Triangles( 9,  8, 10, 0x0,  9, 10, 11, 0x0),
-    gsSP1Triangle(12, 13, 14, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group4, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 6,  7,  8, 0x0,  9, 10, 11, 0x0),
-    gsSP2Triangles( 2, 12, 13, 0x0,  3,  5, 12, 0x0),
-    gsSP1Triangle(12, 14, 15, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group5, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 6,  7,  8, 0x0,  9, 10, 11, 0x0),
-    gsSP2Triangles( 9, 11, 12, 0x0, 13, 14, 15, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group6, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 4,  3,  6, 0x0,  7,  8,  9, 0x0),
-    gsSP2Triangles( 4, 10, 11, 0x0, 12, 13, 14, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group7, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 6,  7,  8, 0x0,  9, 10,  7, 0x0),
-    gsSP2Triangles(10,  9, 11, 0x0, 12, 13, 14, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group8, 15, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  2,  3,  0, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  3,  2,  7, 0x0),
-    gsSP2Triangles( 8,  3,  7, 0x0,  9, 10, 11, 0x0),
-    gsSP1Triangle(12, 13, 14, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group9, 16, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  3,  4,  5, 0x0),
-    gsSP2Triangles( 6,  7,  8, 0x0,  9, 10, 11, 0x0),
-    gsSP2Triangles(12, 13, 14, 0x0, 12, 14, 15, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group10, 14, 0),
-    gsSP2Triangles( 0,  1,  2, 0x0,  0,  2,  3, 0x0),
-    gsSP2Triangles( 4,  5,  6, 0x0,  4,  6,  7, 0x0),
-    gsSP2Triangles( 8,  9, 10, 0x0,  8, 10, 11, 0x0),
-    gsSP2Triangles(12, 13,  9, 0x0, 12,  9,  8, 0x0),
-    gsSPVertex(wario_right_hand_peace_shared_dl_vertex_group11, 3, 0),
-    gsSP1Triangle( 0,  1,  2, 0x0),
+    gsSPVertex(wario_right_hand_peace_shared_dl_vertex + 0, 64, 0),
+    gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
+    gsSP2Triangles(6, 7, 8, 0, 9, 10, 11, 0),
+    gsSP2Triangles(12, 13, 14, 0, 4, 15, 16, 0),
+    gsSP2Triangles(9, 17, 13, 0, 18, 19, 6, 0),
+    gsSP2Triangles(20, 21, 22, 0, 23, 20, 22, 0),
+    gsSP2Triangles(22, 24, 23, 0, 25, 23, 24, 0),
+    gsSP2Triangles(25, 24, 26, 0, 27, 23, 25, 0),
+    gsSP2Triangles(27, 28, 23, 0, 29, 28, 27, 0),
+    gsSP2Triangles(29, 30, 28, 0, 31, 30, 29, 0),
+    gsSP2Triangles(31, 32, 30, 0, 33, 32, 31, 0),
+    gsSP2Triangles(33, 24, 32, 0, 25, 34, 27, 0),
+    gsSP2Triangles(25, 35, 34, 0, 36, 35, 25, 0),
+    gsSP2Triangles(36, 37, 35, 0, 34, 35, 38, 0),
+    gsSP2Triangles(35, 39, 38, 0, 39, 40, 38, 0),
+    gsSP2Triangles(39, 41, 40, 0, 42, 41, 39, 0),
+    gsSP2Triangles(39, 43, 42, 0, 42, 44, 41, 0),
+    gsSP2Triangles(44, 45, 41, 0, 45, 46, 41, 0),
+    gsSP2Triangles(46, 45, 47, 0, 47, 48, 46, 0),
+    gsSP2Triangles(41, 49, 40, 0, 40, 49, 50, 0),
+    gsSP2Triangles(50, 49, 51, 0, 40, 50, 52, 0),
+    gsSP2Triangles(40, 52, 38, 0, 38, 52, 0, 0),
+    gsSP2Triangles(53, 54, 55, 0, 54, 53, 56, 0),
+    gsSP2Triangles(53, 57, 56, 0, 58, 57, 53, 0),
+    gsSP2Triangles(59, 58, 53, 0, 59, 53, 60, 0),
+    gsSP2Triangles(53, 61, 60, 0, 62, 61, 53, 0),
+    gsSP1Triangle(58, 63, 57, 0),
+    gsSPVertex(wario_right_hand_peace_shared_dl_vertex + 64, 40, 0),
+    gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+    gsSP2Triangles(4, 5, 6, 0, 5, 7, 6, 0),
+    gsSP2Triangles(8, 9, 10, 0, 8, 10, 11, 0),
+    gsSP2Triangles(11, 10, 12, 0, 11, 12, 13, 0),
+    gsSP2Triangles(14, 15, 4, 0, 14, 4, 16, 0),
+    gsSP2Triangles(17, 18, 19, 0, 17, 19, 20, 0),
+    gsSP2Triangles(20, 21, 17, 0, 22, 23, 24, 0),
+    gsSP2Triangles(22, 24, 25, 0, 1, 26, 27, 0),
+    gsSP2Triangles(27, 28, 1, 0, 29, 30, 14, 0),
+    gsSP2Triangles(30, 29, 31, 0, 32, 33, 34, 0),
+    gsSP2Triangles(32, 35, 33, 0, 36, 37, 38, 0),
+    gsSP1Triangle(36, 38, 39, 0),
     gsSPEndDisplayList(),
 };
 
