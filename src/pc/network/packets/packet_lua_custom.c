@@ -127,7 +127,9 @@ void network_receive_lua_custom(struct Packet* p) {
         lua_settable(L, -3);
     }
 
-    smlua_call_event_hooks(HOOK_ON_PACKET_RECEIVE, modIndex, tableIndex);
+    u32 from = p->localIndex;
+    
+    smlua_call_event_hooks(HOOK_ON_PACKET_RECEIVE, modIndex, tableIndex, from);
     lua_pop(L, 1); // pop table
 }
 
@@ -241,7 +243,9 @@ void network_receive_lua_custom_bytestring(struct Packet* p) {
     lua_pushlstring(L, sBytestring, bytestringLength);
     s32 bytestringIndex = lua_gettop(L);
 
+    u32 from = p->localIndex;
+    
     // call hook
-    smlua_call_event_hooks(HOOK_ON_PACKET_BYTESTRING_RECEIVE, modIndex, bytestringIndex);
+    smlua_call_event_hooks(HOOK_ON_PACKET_BYTESTRING_RECEIVE, modIndex, bytestringIndex, from);
     lua_pop(L, 1); // pop bytestring
 }
