@@ -526,7 +526,7 @@ const GeoLayout mario_metal_vanish_geo_face_and_wings[] = {
 
 // 0x17002390
 const GeoLayout mario_metal_vanish_geo_left_hand[] = {
-   GEO_SWITCH_CASE(0, geo_switch_mario_hand),
+   GEO_SWITCH_CASE(1, geo_switch_mario_hand),
    GEO_OPEN_NODE(),
       GEO_ANIMATED_PART(LAYER_TRANSPARENT, 60, 0, 0, NULL),
       GEO_OPEN_NODE(),
