@@ -116,6 +116,13 @@ static bool is_rom_path_arg_valid(void) {
     return is_rom_valid(path);
 }
 
+static void append_loading_note(const char *note) {
+    // cut the note short rather than overflow the loading text
+    char *str = gCurrLoadingSegment.str;
+    size_t len = strlen(str);
+    snprintf(str + len, sizeof(gCurrLoadingSegment.str) - len, "\n\\#ffc000\\%s", note);
+}
+
 extern "C" {
 void legacy_folder_handler(void) {
     rename_tmp_folder();
@@ -142,11 +149,11 @@ void rom_on_drop_file(const char *path) {
         // the full error, with the path, is in the log: the loading text only has room for a short note
         if (!hasFailedRomCopy) {
             hasFailedRomCopy = true;
-            strcat(gCurrLoadingSegment.str, "\n\\#ffc000\\The rom you last dropped could not be copied to the user folder.");
+            append_loading_note("The rom you last dropped could not be copied to the user folder.");
         }
     } else if (!hasDroppedInvalidFile) {
         hasDroppedInvalidFile = true;
-        strcat(gCurrLoadingSegment.str, "\n\\#ffc000\\The file you last dropped was not a valid, vanilla SM64 rom.");
+        append_loading_note("The file you last dropped was not a valid, vanilla SM64 rom.");
     }
 }
 }
