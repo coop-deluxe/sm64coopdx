@@ -17,12 +17,16 @@ extern "C" {
 #include "loading.h"
 #include "fs/fs.h"
 #include "pc/cliopts.h"
+#include "pc/terminal.h"
 }
 
 namespace fs = std::filesystem;
 
 bool gRomIsValid = false;
 char gRomFilename[SYS_MAX_PATH] = "";
+
+// why the last rom checked was valid but could not be copied to the user folder
+static std::string sRomCopyError;
 
 struct VanillaMD5 {
     const char *localizationName;
@@ -51,6 +55,7 @@ inline static void rename_tmp_folder() {
 }
 
 static bool is_rom_valid(const std::string romPath) {
+    sRomCopyError.clear();
     u8 dataHash[16] = { 0 };
     mod_cache_md5(romPath.c_str(), dataHash);
 
@@ -75,7 +80,11 @@ static bool is_rom_valid(const std::string romPath) {
                     std::filesystem::copy_options::overwrite_existing,
                     ec
                 );
-                if (ec) { return false; } // e.g. the old baserom is read-only or locked
+                if (ec) { // e.g. the old baserom is read-only or locked
+                    sRomCopyError = "could not copy the rom to " + destPath + ": " + ec.message();
+                    log_to_terminal("ERROR: %s\n", sRomCopyError.c_str());
+                    return false;
+                }
             }
 
             snprintf(gRomFilename, SYS_MAX_PATH, "%s", destPath.c_str()); // Load the copied rom
@@ -116,6 +125,7 @@ bool main_rom_handler(void) {
     // the player asked for this exact ROM, so a wrong one is an error rather than a reason to look elsewhere
     // sys_fatal also shows a message box, as stdout is gone on Windows without a console
     if (gCLIOpts.romPath[0] && !is_rom_path_arg_valid()) {
+        if (!sRomCopyError.empty()) { sys_fatal("%s", sRomCopyError.c_str()); }
         sys_fatal("could not find valid vanilla us sm64 rom at the path given with --rom-path");
     }
     if (gRomIsValid) { return true; }
@@ -126,7 +136,15 @@ bool main_rom_handler(void) {
 
 void rom_on_drop_file(const char *path) {
     static bool hasDroppedInvalidFile = false;
-    if (strlen(path) > 0 && !is_rom_valid(path) && !hasDroppedInvalidFile) {
+    static bool hasFailedRomCopy = false;
+    if (strlen(path) == 0 || is_rom_valid(path)) { return; }
+    if (!sRomCopyError.empty()) {
+        // the full error, with the path, is in the log: the loading text only has room for a short note
+        if (!hasFailedRomCopy) {
+            hasFailedRomCopy = true;
+            strcat(gCurrLoadingSegment.str, "\n\\#ffc000\\The rom you last dropped could not be copied to the user folder.");
+        }
+    } else if (!hasDroppedInvalidFile) {
         hasDroppedInvalidFile = true;
         strcat(gCurrLoadingSegment.str, "\n\\#ffc000\\The file you last dropped was not a valid, vanilla SM64 rom.");
     }
