@@ -70,11 +70,14 @@ static bool is_rom_valid(const std::string romPath) {
             mod_cache_md5(destPath.c_str(), destHash);
             bool destIsSameRom = !memcmp(destHash, dataHash, 16);
             if (romPath != destPath && !destIsSameRom) {
+                std::error_code ec;
                 std::filesystem::copy_file(
                     std::filesystem::path(romPath),
                     std::filesystem::path(destPath),
-                    std::filesystem::copy_options::overwrite_existing
+                    std::filesystem::copy_options::overwrite_existing,
+                    ec
                 );
+                if (ec) { return false; } // e.g. the old baserom is read-only or locked
             }
 
             snprintf(gRomFilename, SYS_MAX_PATH, "%s", destPath.c_str()); // Load the copied rom
