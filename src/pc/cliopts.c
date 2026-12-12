@@ -80,7 +80,10 @@ bool parse_cli_opts(int argc, char* argv[]) {
             // a missing, empty or too-long path must not quietly fall back to the normal ROM search
             // (one byte under SYS_MAX_PATH, so that mod_cache_md5 hashes the whole path)
             const char *romPathArg = (i + 1) < argc ? argv[++i] : "";
-            if (romPathArg[0] == '\0' || !arg_string("--rom-path", romPathArg, gCLIOpts.romPath, SYS_MAX_PATH - 1)) {
+            if (romPathArg[0] == '\0') {
+                sys_fatal("--rom-path was given without a path");
+            }
+            if (!arg_string("--rom-path", romPathArg, gCLIOpts.romPath, SYS_MAX_PATH - 1)) {
                 sys_fatal("could not find valid vanilla us sm64 rom at the path given with --rom-path");
             }
         } else if (!strcmp(argv[i], "--hide-loading-screen")) {
