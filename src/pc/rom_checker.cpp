@@ -3,7 +3,6 @@
 #include <vector>
 #include <filesystem>
 #include <sstream>
-#include <cstdlib>
 #include <cstring>
 
 #if defined(_WIN32)
@@ -18,7 +17,6 @@ extern "C" {
 #include "loading.h"
 #include "fs/fs.h"
 #include "pc/cliopts.h"
-#include "pc/terminal.h"
 }
 
 namespace fs = std::filesystem;
@@ -116,9 +114,9 @@ void legacy_folder_handler(void) {
 
 bool main_rom_handler(void) {
     // the player asked for this exact ROM, so a wrong one is an error rather than a reason to look elsewhere
+    // sys_fatal also shows a message box, as stdout is gone on Windows without a console
     if (gCLIOpts.romPath[0] && !is_rom_path_arg_valid()) {
-        log_to_terminal("ERROR: could not find valid vanilla us sm64 rom at the path given with --rom-path\n");
-        exit(1);
+        sys_fatal("could not find valid vanilla us sm64 rom at the path given with --rom-path");
     }
     if (gRomIsValid) { return true; }
     if (scan_path_for_rom(fs_get_write_path(""))) { return true; }

@@ -81,8 +81,7 @@ bool parse_cli_opts(int argc, char* argv[]) {
             // (one byte under SYS_MAX_PATH, so that mod_cache_md5 hashes the whole path)
             const char *romPathArg = argv[++i];
             if (romPathArg[0] == '\0' || !arg_string("--rom-path", romPathArg, gCLIOpts.romPath, SYS_MAX_PATH - 1)) {
-                fprintf(stderr, "ERROR: --rom-path needs a valid path\n");
-                exit(1);
+                sys_fatal("could not find valid vanilla us sm64 rom at the path given with --rom-path");
             }
         } else if (!strcmp(argv[i], "--hide-loading-screen")) {
             gCLIOpts.hideLoadingScreen = true;
