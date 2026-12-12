@@ -76,10 +76,10 @@ bool parse_cli_opts(int argc, char* argv[]) {
             arg_string("--savepath", argv[++i], gCLIOpts.savePath, SYS_MAX_PATH);
         } else if (!strcmp(argv[i], "--configfile") && (i + 1) < argc) {
             arg_string("--configfile", argv[++i], gCLIOpts.configFile, SYS_MAX_PATH);
-        } else if (!strcmp(argv[i], "--rom-path") && (i + 1) < argc) {
-            // an empty or too-long path must not quietly fall back to the normal ROM search
+        } else if (!strcmp(argv[i], "--rom-path")) {
+            // a missing, empty or too-long path must not quietly fall back to the normal ROM search
             // (one byte under SYS_MAX_PATH, so that mod_cache_md5 hashes the whole path)
-            const char *romPathArg = argv[++i];
+            const char *romPathArg = (i + 1) < argc ? argv[++i] : "";
             if (romPathArg[0] == '\0' || !arg_string("--rom-path", romPathArg, gCLIOpts.romPath, SYS_MAX_PATH - 1)) {
                 sys_fatal("could not find valid vanilla us sm64 rom at the path given with --rom-path");
             }
