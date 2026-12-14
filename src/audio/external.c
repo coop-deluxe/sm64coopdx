@@ -2487,19 +2487,11 @@ void play_dialog_sound(s32 dialogID) {
 void set_sequence_player_volume(s32 player, f32 volume) {
     gSequencePlayers[player].volumeScale = volume;
 
-    // Rom-hacks audio fix
-    // Custom sequences tend to ignore volume scaling and muting...
-    // Force the BGM sequence player to follow the Vanilla behavior:
-    // - Volume can't go higher than default volume
-    // - Volume is reduced to 31% when the game is paused
-    // - Audio is stopped when the game is paused outside the Castle levels
     if (player == SEQ_PLAYER_LEVEL && sCurrentBackgroundMusicSeqId != 0xff) {
         struct SequencePlayer *seqPlayer = &gSequencePlayers[player];
         f32 maxVolume = get_current_background_music_default_volume() / 127.f;
         seqPlayer->volume = MIN(seqPlayer->volume, maxVolume);
         seqPlayer->fadeVolume = MIN(seqPlayer->fadeVolume, maxVolume);
-        seqPlayer->muteVolumeScale = 0.31f;
-        seqPlayer->muteBehavior = MUTE_BEHAVIOR_SOFTEN | ((gCurrCourseNum != 0) * (MUTE_BEHAVIOR_STOP_SCRIPT | MUTE_BEHAVIOR_STOP_NOTES));
     }
 }
 
