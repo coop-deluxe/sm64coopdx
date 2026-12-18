@@ -1653,7 +1653,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
     }
 
     if (seqChannel->stopScript) {
-        for (i = 0; i < LAYERS_MAX; i++) {
+        for (s32 i = 0; i < LAYERS_MAX; i++) {
             if (seqChannel->layers[i] != NULL) {
                 seq_channel_layer_process_script(seqChannel->layers[i]);
             }
