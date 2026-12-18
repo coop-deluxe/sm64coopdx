@@ -277,6 +277,17 @@
     .byte \a
 .endm
 
+.macro chan_writeseq val, pos, offset
+    .byte 0xc7, \val
+    .byte (\pos - sequence_start + \offset) >> 8, (\pos - sequence_start + \offset) & 0xff
+.endm
+
+.macro chan_writeseq_nextinstr val, offset
+    .byte 0xc7, \val
+    .byte (writeseq\@ - sequence_start + \offset) >> 8, (writeseq\@ - sequence_start + \offset) & 0xff
+    writeseq\@:
+.endm
+
 .macro chan_subtract a
     .byte 0xc8
     .byte \a
@@ -327,7 +338,7 @@
     .byte \a
 .endm
 
-.macro chan_setupdatesperframe_unimplemented a
+.macro chan_setupdatesperframe a
     .byte 0xd6
     .byte \a
 .endm
@@ -405,6 +416,25 @@
     .byte 0xe4
 .endm
 
+
+.ifdef (VERSION_EU || VERSION_SH)
+
+.macro chan_setreverbindex a
+    .byte 0xe5
+    .byte \a
+.endm
+
+.macro chan_setbookoffset a
+    .byte 0xe6
+    .byte \a
+.endm
+
+.macro chan_resetvibrato
+    .byte 0xec
+.endm
+
+.endif
+
 .macro chan_hang
     .byte 0xf3
 .endm
@@ -458,17 +488,6 @@
 
 .macro chan_end
     .byte 0xff
-.endm
-
-.macro chan_writeseq val, pos, offset
-    .byte 0xc7, \val
-    .byte (\pos - sequence_start + \offset) >> 8, (\pos - sequence_start + \offset) & 0xff
-.endm
-
-.macro chan_writeseq_nextinstr val, offset
-    .byte 0xc7, \val
-    .byte (writeseq\@ - sequence_start + \offset) >> 8, (writeseq\@ - sequence_start + \offset) & 0xff
-    writeseq\@:
 .endm
 
 .macro layer_portamento a, b, c
