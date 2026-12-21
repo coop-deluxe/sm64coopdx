@@ -27,7 +27,7 @@ static void print_help(void) {
     log_to_terminal("--height HEIGHT           Sets the window height.\n");
     log_to_terminal("--skip-intro              Skips the Peach and Lakitu intros when on a zero star save.\n");
     log_to_terminal("--server PORT             Starts the game and creates a new server on PORT.\n");
-    log_to_terminal("--client IP PORT          Starts the game and joins an existing server.\n");
+    log_to_terminal("--client IP [PORT]        Starts the game and joins an existing server.\n");
     log_to_terminal("--coopnet PASSWORD        Starts the game and creates a new CoopNet server.\n");
     log_to_terminal("--playername PLAYERNAME   Starts the game with a specific playername.\n");
     log_to_terminal("--playercount PLAYERCOUNT Starts the game with a specific player count limit.\n");
@@ -90,13 +90,13 @@ bool parse_cli_opts(int argc, char* argv[]) {
         } else if (!strcmp(argv[i], "--server") && (i + 1) < argc) {
             gCLIOpts.network = NT_SERVER;
             arg_uint("--server <port>", argv[++i], &gCLIOpts.networkPort);
-        } else if (!strcmp(argv[i], "--client") && (((i + 1) < argc) || (i + 2) < argc)) {
+        } else if (!strcmp(argv[i], "--client") && (i + 1) < argc && argv[i + 1][0] != '-') {
             gCLIOpts.network = NT_CLIENT;
             arg_string("--client <ip>", argv[++i], gCLIOpts.joinIp, IP_MAX_LEN);
-            if ((i + 2) < argc) {
+            if ((i + 1) < argc && argv[i + 1][0] != '-') {
                 arg_uint("--client <port>", argv[++i], &gCLIOpts.networkPort);
             } else {
-                gCLIOpts.networkPort = 7777;
+                gCLIOpts.networkPort = DEFAULT_PORT;
             }
         } else if (!strcmp(argv[i], "--coopnet") && (i + 1) < argc && argv[i + 1][0] != '-') {
             gCLIOpts.coopnet = true;
