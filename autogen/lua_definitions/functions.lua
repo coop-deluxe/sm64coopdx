@@ -13578,13 +13578,6 @@ function sync_object_forget(syncId)
     -- ...
 end
 
---- @param syncId integer
---- @param syncMode SyncMode
---- Changes the sync mode of a sync object
-function sync_object_set_mode(syncId, syncMode)
-    -- ...
-end
-
 --- @param o Object
 --- @param syncMode SyncMode
 --- @return SyncObject
@@ -13634,6 +13627,13 @@ end
 --- @return boolean
 --- Checks if a sync object is owned locally using a `syncId`
 function sync_object_is_owned_locally(syncId)
+    -- ...
+end
+
+--- @param syncId integer
+--- @param syncMode SyncMode
+--- Changes the sync mode of a sync object
+function sync_object_set_mode(syncId, syncMode)
     -- ...
 end
 
