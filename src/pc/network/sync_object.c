@@ -340,13 +340,6 @@ void sync_object_override_object(u32 syncId, struct Object* o) {
     so->o = o;
 }
 
-void sync_object_set_mode(u32 syncId, enum SyncMode syncMode) {
-    struct SyncObject* so = sync_object_get(syncId);
-    if (so == NULL || (u32)syncMode >= SYNC_MODE_MAX) { return; }
-
-    so->syncMode = syncMode;
-}
-
   ///////////
  // utils //
 ///////////

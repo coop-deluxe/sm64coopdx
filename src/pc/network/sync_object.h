@@ -95,8 +95,6 @@ struct Packet* sync_object_get_last_reliable_packet(u32 syncId);
 /////////////
 
 void sync_object_override_object(u32 syncId, struct Object* o);
-/* |description|Changes the sync mode of a sync object|descriptionEnd|*/
-void sync_object_set_mode(u32 syncId, enum SyncMode syncMode);
 
   ///////////
  // utils //

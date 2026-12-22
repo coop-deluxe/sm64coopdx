@@ -36480,25 +36480,6 @@ int smlua_func_sync_object_is_owned_locally(lua_State* L) {
     return 1;
 }
 
-int smlua_func_sync_object_set_mode(lua_State* L) {
-    if (L == NULL) { return 0; }
-
-    int top = lua_gettop(L);
-    if (top != 2) {
-        LOG_LUA_LINE("Improper param count for '%s': Expected %u, Received %u", "sync_object_set_mode", 2, top);
-        return 0;
-    }
-
-    u32 syncId = smlua_to_integer(L, 1);
-    if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 1, "sync_object_set_mode"); return 0; }
-    enum SyncMode syncMode = smlua_to_integer(L, 2);
-    if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 2, "sync_object_set_mode"); return 0; }
-
-    sync_object_set_mode(syncId, syncMode);
-
-    return 0;
-}
-
 
 
 void smlua_bind_functions_autogen(void) {
@@ -38659,6 +38640,5 @@ void smlua_bind_functions_autogen(void) {
     smlua_bind_function(L, "sync_object_get_object", smlua_func_sync_object_get_object);
     smlua_bind_function(L, "sync_object_is_initialized", smlua_func_sync_object_is_initialized);
     smlua_bind_function(L, "sync_object_is_owned_locally", smlua_func_sync_object_is_owned_locally);
-    smlua_bind_function(L, "sync_object_set_mode", smlua_func_sync_object_set_mode);
 
 }

@@ -13630,13 +13630,6 @@ function sync_object_is_owned_locally(syncId)
     -- ...
 end
 
---- @param syncId integer
---- @param syncMode SyncMode
---- Changes the sync mode of a sync object
-function sync_object_set_mode(syncId, syncMode)
-    -- ...
-end
-
 --- @alias Pointer_BehaviorScript BehaviorScript
 --- @alias Pointer_integer integer
 --- @alias Pointer_Vec4s Vec4s
