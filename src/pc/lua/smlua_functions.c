@@ -232,7 +232,7 @@ int smlua_func_reset_level(lua_State* L) {
     return 1;
 }
 
-static void* get_object_field_from_name(struct Object* obj, const char* name, u8* outSize) {
+void* get_object_field_from_name(struct Object* obj, const char* name, u8* outSize) {
     struct LuaObjectField* data = smlua_get_object_field(LOT_OBJECT, name);
     *outSize = 0;
 
@@ -254,35 +254,6 @@ static void* get_object_field_from_name(struct Object* obj, const char* name, u8
     }
 
     return ((u8*)(intptr_t)obj) + data->valueOffset;
-}
-
-int smlua_func_sync_object_init_field(lua_State* L) {
-    if (!smlua_functions_valid_param_count(L, 2)) { return 0; }
-
-    struct Object* obj = smlua_to_cobject(L, 1, LOT_OBJECT);
-    if (!gSmLuaConvertSuccess || obj == NULL) { LOG_LUA("sync_object_init_field: Failed to convert parameter 1"); return 0; }
-
-    if (obj->coopFlags & COOP_OBJ_FLAG_NON_SYNC) { LOG_LUA("Invalid object passed to sync_object_init_field()"); return 0; }
-
-    const char* fieldName = smlua_to_string(L, 2);
-    if (!gSmLuaConvertSuccess) { LOG_LUA("sync_object_init_field: Failed to convert parameter 2"); return 0; }
-
-    u8 fieldSize;
-    void* field = get_object_field_from_name(obj, fieldName, &fieldSize);
-
-    if (field == NULL) {
-        LOG_LUA_LINE("Unknown field passed to sync_object_init_field(): %s", fieldName);
-        return 0;
-    }
-            
-    if (fieldSize == 0) {
-        LOG_LUA_LINE("Invalid field passed to sync_object_init_field(): %s", fieldName);
-        return 0;
-    }
-
-    sync_object_init_field_with_size(obj, field, fieldSize);
-
-    return 1;
 }
 
 int smlua_func_network_init_object(lua_State* L) {
@@ -1526,7 +1497,6 @@ void smlua_bind_functions(void) {
     smlua_bind_function(L, "table_copy", smlua_func_table_copy);
     smlua_bind_function(L, "table_deepcopy", smlua_func_table_deepcopy);
     smlua_bind_function(L, "init_mario_after_warp", smlua_func_init_mario_after_warp);
-    smlua_bind_function(L, "sync_object_init_field", smlua_func_sync_object_init_field);
     smlua_bind_function(L, "network_init_object", smlua_func_network_init_object);
     smlua_bind_function(L, "network_send_object", smlua_func_network_send_object);
     smlua_bind_function(L, "reset_level", smlua_func_reset_level);

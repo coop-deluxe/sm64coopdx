@@ -102,6 +102,7 @@ void sync_object_forget(u32 syncId) {
 
     if (so->o) {
         so->o->oSyncID = 0;
+        so->o->coopFlags &= (~COOP_OBJ_FLAG_INITIALIZED);
     }
 
     so->forgetting = true;
@@ -255,6 +256,25 @@ void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeByte
     }
     so->syncFields[index] = field;
     so->syncFieldsSizeBytes[index] = sizeBytes;
+}
+
+extern void* get_object_field_from_name(struct Object* obj, const char* name, u8* outSize);
+
+void sync_object_init_field_from_name(struct Object *o, const char *fieldName) {
+    if (!o || o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) {
+        LOG_ERROR("Invalid object passed to sync_object_init_field");
+        return;
+    }
+
+    u8 size;
+    void* field = get_object_field_from_name(o, fieldName, &size);
+
+    if (size == 0) {
+        LOG_ERROR("Invalid field %s passed to sync_object_init_field", fieldName);
+        return;
+    }
+
+    sync_object_init_field_with_size(o, field, size);
 }
 
   /////////////

@@ -36391,6 +36391,27 @@ int smlua_func_sync_object_init_with_distance(lua_State* L) {
     return 1;
 }
 
+int smlua_func_sync_object_init_field(lua_State* L) {
+    if (L == NULL) { return 0; }
+
+    int top = lua_gettop(L);
+    if (top != 2) {
+        LOG_LUA_LINE("Improper param count for 'sync_object_init_field': Expected 2, Received %u", top);
+        return 0;
+    }
+
+    {
+        struct Object* o = (struct Object*)smlua_to_cobject(L, 1, LOT_OBJECT);
+        if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 1, "sync_object_init_field"); return 0; }
+        const char* fieldName = smlua_to_string(L, 2);
+        if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 2, "sync_object_init_field"); return 0; }
+    
+        sync_object_init_field_from_name(o, fieldName);
+    
+        return 0;
+    }
+}
+
 int smlua_func_sync_object_get(lua_State* L) {
     if (L == NULL) { return 0; }
 
@@ -38614,6 +38635,7 @@ void smlua_bind_functions_autogen(void) {
     smlua_bind_function(L, "sync_object_forget", smlua_func_sync_object_forget);
     smlua_bind_function(L, "sync_object_init", smlua_func_sync_object_init);
     smlua_bind_function(L, "sync_object_init_with_distance", smlua_func_sync_object_init_with_distance);
+    smlua_bind_function(L, "sync_object_init_field", smlua_func_sync_object_init_field);
     smlua_bind_function(L, "sync_object_get", smlua_func_sync_object_get);
     smlua_bind_function(L, "sync_object_get_object", smlua_func_sync_object_get_object);
     smlua_bind_function(L, "sync_object_is_initialized", smlua_func_sync_object_is_initialized);

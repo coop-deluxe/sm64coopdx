@@ -2648,7 +2648,7 @@ static struct LuaObjectField sSurfaceFields[LUA_SURFACE_FIELD_COUNT] = {
     { "vertex3",           LVT_COBJECT,   offsetof(struct Surface, vertex3),           true,  LOT_VEC3S  },
 };
 
-#define LUA_SYNC_OBJECT_FIELD_COUNT 9
+#define LUA_SYNC_OBJECT_FIELD_COUNT 10
 static struct LuaObjectField sSyncObjectFields[LUA_SYNC_OBJECT_FIELD_COUNT] = {
     { "fullObjectSync",  LVT_BOOL,      offsetof(struct SyncObject, fullObjectSync),  false, LOT_NONE   },
     { "id",              LVT_U32,       offsetof(struct SyncObject, id),              true,  LOT_NONE   },
@@ -2657,6 +2657,7 @@ static struct LuaObjectField sSyncObjectFields[LUA_SYNC_OBJECT_FIELD_COUNT] = {
     { "minUpdateRate",   LVT_F32,       offsetof(struct SyncObject, minUpdateRate),   false, LOT_NONE   },
     { "o",               LVT_COBJECT_P, offsetof(struct SyncObject, o),               true,  LOT_OBJECT },
     { "owned",           LVT_BOOL,      offsetof(struct SyncObject, owned),           true,  LOT_NONE   },
+    { "randomSeed",      LVT_U16,       offsetof(struct SyncObject, randomSeed),      true,  LOT_NONE   },
     { "syncDeathEvent",  LVT_BOOL,      offsetof(struct SyncObject, syncDeathEvent),  false, LOT_NONE   },
     { "syncMode",        LVT_S32,       offsetof(struct SyncObject, syncMode),        false, LOT_NONE   },
 };

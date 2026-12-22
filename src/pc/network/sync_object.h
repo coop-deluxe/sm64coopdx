@@ -5,6 +5,7 @@
 #define SYNC_ID_BLOCK_SIZE 4096
 
 #include "pc/network/packets/packet.h"
+#include "pc/lua/smlua_autogen.h"
 
 enum SyncMode {
     SYNC_MODE_NONE, // no sync at all
@@ -55,15 +56,18 @@ struct SyncObject {
 void sync_objects_init_system(void);
 void sync_objects_update(void);
 void sync_objects_clear(void);
-/* |description|Removes a sync object locally without deleting its object. For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players|descriptionEnd|*/
+/* |description|Removes a sync object locally without deleting its object.
+For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players|descriptionEnd|*/
 void sync_object_forget(u32 syncId);
 void sync_object_forget_last_reliable_packet(u32 syncId);
-/* |description|Initializes a sync object with the given sync mode. Periodic modes use a distance of 4000. Only `SYNC_MODE_STANDARD` registers standard fields|descriptionEnd| */
+/* |description|Initializes a sync object with the given sync mode.|descriptionEnd| */
 struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode);
-/* |description|Initializes a sync object with a custom max sync distance (0 is unlimited)|descriptionEnd| */
+/* |description|Initializes a sync object with a custom max sync distance|descriptionEnd| */
 struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance);
 void sync_object_init_standard_fields(u32 syncId);
 void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeBytes);
+/* |description|Registers an object field to be synced|descriptionEnd| */
+OVERLOAD(sync_object_init_field) void sync_object_init_field_from_name(struct Object *o, const char *fieldName);
 
 #define sync_object_init_field(o, field) \
     sync_object_init_field_with_size(o, &field, sizeof(field))
