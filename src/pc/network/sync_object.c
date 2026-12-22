@@ -148,10 +148,8 @@ struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode) {
 
 struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance) {
     if (!o) { return NULL; }
-
-    if (o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) {
-        return NULL;
-    }
+    if (syncMode >= SYNC_MODE_MAX) { return NULL; }
+    if (o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) { return NULL; }
 
     bool hadSyncId = (o->oSyncID != 0);
     // generate new sync ID
