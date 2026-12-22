@@ -4914,8 +4914,6 @@
 <br />
 
 ## sync_object.h
-- MAX_SYNC_OBJECT_FIELDS
-- SYNC_ID_BLOCK_SIZE
 
 ### enum SyncMode
 | Identifier | Value |

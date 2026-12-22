@@ -11273,12 +11273,6 @@ TERRAIN_SLIDE = 0x0006
 --- @type integer
 TERRAIN_MASK = 0x0007
 
---- @type integer
-MAX_SYNC_OBJECT_FIELDS = 80
-
---- @type integer
-SYNC_ID_BLOCK_SIZE = 4096
-
 SYNC_MODE_NONE        = 0 --- @type SyncMode
 SYNC_MODE_STANDARD    = 1 --- @type SyncMode
 SYNC_MODE_PERIODIC    = 2 --- @type SyncMode
