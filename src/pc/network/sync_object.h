@@ -7,9 +7,9 @@
 #include "pc/network/packets/packet.h"
 
 enum SyncMode {
-    SYNC_MODE_NONE, // no sync at all (TODO!!)
+    SYNC_MODE_NONE, // no sync at all
     SYNC_MODE_STANDARD, // periodic sync, syncs standard fields by default
-    SYNC_MODE_PERIODIC, // periodic sync, sync fields must be registered manually
+    SYNC_MODE_PERIODIC, // periodic sync, sync fields must be specified manually
     SYNC_MODE_ONLY_DEATH, // only sync on death
     SYNC_MODE_ONLY_EVENTS, // only sync with network_send_object
     SYNC_MODE_MAX
