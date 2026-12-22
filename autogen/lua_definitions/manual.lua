@@ -23,6 +23,21 @@ function define_custom_obj_fields(objFieldTable)
     -- ...
 end
 
+--- @param object Object The object, already set up with `sync_object_init` or `network_init_object`
+--- @param field string Name of the object field to sync
+--- Registers an object field to be synchronized.
+---
+--- Call it once per field, right after initializing the object, in the same order on every client. Only integer and float fields are supported.
+---
+--- ### Lua Example
+--- ```lua
+--- sync_object_init(obj, SYNC_MODE_STANDARD)
+--- sync_object_init_field(obj, 'oOpacity')
+--- ```
+function sync_object_init_field(object, field)
+    -- ...
+end
+
 --- @param object Object Object to sync
 --- @param standardSync boolean Automatically syncs common fields and syncs with distance. If `false`, all syncing must be done with `network_send_object`
 --- @param fieldTable table<string> The fields to sync

@@ -12,6 +12,7 @@ enum SyncMode {
     SYNC_MODE_PERIODIC, // periodic sync, sync fields must be registered manually
     SYNC_MODE_ONLY_DEATH, // only sync on death
     SYNC_MODE_ONLY_EVENTS, // only sync with network_send_object
+    SYNC_MODE_MAX
 };
 
 struct SyncObject {
@@ -54,9 +55,12 @@ struct SyncObject {
 void sync_objects_init_system(void);
 void sync_objects_update(void);
 void sync_objects_clear(void);
+/* |description|Removes a sync object locally without deleting its object. For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players|descriptionEnd|*/
 void sync_object_forget(u32 syncId);
 void sync_object_forget_last_reliable_packet(u32 syncId);
+/* |description|Initializes a sync object with the given sync mode. Periodic modes use a distance of 4000. Only `SYNC_MODE_STANDARD` registers standard fields|descriptionEnd| */
 struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode);
+/* |description|Initializes a sync object with a custom max sync distance (0 is unlimited)|descriptionEnd| */
 struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance);
 void sync_object_init_standard_fields(u32 syncId);
 void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeBytes);
@@ -68,6 +72,7 @@ void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeByte
  // getters //
 /////////////
 
+/* |description|Retrieves a sync object from its sync ID|descriptionEnd| */
 struct SyncObject* sync_object_get(u32 syncId);
 struct SyncObject* sync_object_get_first(void);
 struct SyncObject* sync_object_get_next(void);

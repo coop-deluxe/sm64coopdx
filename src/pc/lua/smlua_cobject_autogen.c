@@ -30,6 +30,7 @@
 #include "src/game/player_palette.h"
 #include "src/engine/graph_node.h"
 #include "include/PR/gbi.h"
+#include "src/pc/network/sync_object.h"
 
 #include "include/object_fields.h"
 
@@ -2647,6 +2648,19 @@ static struct LuaObjectField sSurfaceFields[LUA_SURFACE_FIELD_COUNT] = {
     { "vertex3",           LVT_COBJECT,   offsetof(struct Surface, vertex3),           true,  LOT_VEC3S  },
 };
 
+#define LUA_SYNC_OBJECT_FIELD_COUNT 9
+static struct LuaObjectField sSyncObjectFields[LUA_SYNC_OBJECT_FIELD_COUNT] = {
+    { "fullObjectSync",  LVT_BOOL,      offsetof(struct SyncObject, fullObjectSync),  false, LOT_NONE   },
+    { "id",              LVT_U32,       offsetof(struct SyncObject, id),              true,  LOT_NONE   },
+    { "maxSyncDistance", LVT_F32,       offsetof(struct SyncObject, maxSyncDistance), false, LOT_NONE   },
+    { "maxUpdateRate",   LVT_F32,       offsetof(struct SyncObject, maxUpdateRate),   false, LOT_NONE   },
+    { "minUpdateRate",   LVT_F32,       offsetof(struct SyncObject, minUpdateRate),   false, LOT_NONE   },
+    { "o",               LVT_COBJECT_P, offsetof(struct SyncObject, o),               true,  LOT_OBJECT },
+    { "owned",           LVT_BOOL,      offsetof(struct SyncObject, owned),           true,  LOT_NONE   },
+    { "syncDeathEvent",  LVT_BOOL,      offsetof(struct SyncObject, syncDeathEvent),  false, LOT_NONE   },
+    { "syncMode",        LVT_S32,       offsetof(struct SyncObject, syncMode),        false, LOT_NONE   },
+};
+
 #define LUA_TEXTURE_INFO_FIELD_COUNT 6
 static struct LuaObjectField sTextureInfoFields[LUA_TEXTURE_INFO_FIELD_COUNT] = {
     { "format",  LVT_U8,        offsetof(struct TextureInfo, format),  true, LOT_NONE    },
@@ -2807,6 +2821,7 @@ struct LuaObjectTable sLuaObjectAutogenTable[LOT_AUTOGEN_MAX - LOT_AUTOGEN_MIN] 
     { LOT_STARSNEEDEDFORDIALOG,         sStarsNeededForDialogFields,         LUA_STARS_NEEDED_FOR_DIALOG_FIELD_COUNT         },
     { LOT_STATICOBJECTCOLLISION,        sStaticObjectCollisionFields,        LUA_STATIC_OBJECT_COLLISION_FIELD_COUNT         },
     { LOT_SURFACE,                      sSurfaceFields,                      LUA_SURFACE_FIELD_COUNT                         },
+    { LOT_SYNCOBJECT,                   sSyncObjectFields,                   LUA_SYNC_OBJECT_FIELD_COUNT                     },
     { LOT_TEXTUREINFO,                  sTextureInfoFields,                  LUA_TEXTURE_INFO_FIELD_COUNT                    },
     { LOT_VTX,                          sVtxFields,                          LUA_VTX_FIELD_COUNT                             },
     { LOT_WALLCOLLISIONDATA,            sWallCollisionDataFields,            LUA_WALL_COLLISION_DATA_FIELD_COUNT             },
@@ -2915,6 +2930,7 @@ const char *sLuaLotNames[] = {
     [LOT_STARSNEEDEDFORDIALOG] = "StarsNeededForDialog",
     [LOT_STATICOBJECTCOLLISION] = "StaticObjectCollision",
     [LOT_SURFACE] = "Surface",
+    [LOT_SYNCOBJECT] = "SyncObject",
     [LOT_TEXTUREINFO] = "TextureInfo",
     [LOT_VTX] = "Vtx",
     [LOT_WALLCOLLISIONDATA] = "WallCollisionData",

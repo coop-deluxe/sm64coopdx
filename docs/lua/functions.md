@@ -10,6 +10,7 @@
 
 - manually written functions
    - [define_custom_obj_fields](#define_custom_obj_fields)
+   - [sync_object_init_field](#sync_object_init_field)
    - [network_init_object](#network_init_object)
    - [network_send_object](#network_send_object)
    - [network_send](#network_send)
@@ -2283,7 +2284,7 @@
 <br />
 
 - sync_object.h
-   - [sync_object_get_random_seed](functions-7.md#sync_object_get_random_seed)
+   - [sync_object_init_with_distance](functions-7.md#sync_object_init_with_distance)
    - [sync_object_get_object](functions-7.md#sync_object_get_object)
    - [sync_object_is_initialized](functions-7.md#sync_object_is_initialized)
    - [sync_object_is_owned_locally](functions-7.md#sync_object_is_owned_locally)
@@ -2318,6 +2319,32 @@ define_custom_obj_fields({
 | Field | Type |
 | ----- | ---- |
 | objFieldTable | `table` |
+
+### Returns
+- None
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object_init_field
+
+### Description
+Registers an object field to be synchronized.
+
+Call it once per field, right after initializing the object, in the same order on every client. Only integer and float fields are supported.
+
+### Lua Example
+```lua
+sync_object_init(obj, SYNC_MODE_STANDARD)
+sync_object_init_field(obj, 'oOpacity')
+```
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| object | [Object](./structs.md#Object) |
+| field | `string` |
 
 ### Returns
 - None

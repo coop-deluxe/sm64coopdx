@@ -6734,24 +6734,26 @@ Checks if a surface has force
 <br />
 
 
-## sync_object_get_random_seed
+## sync_object_init_with_distance
 
 ### Description
-Retrieves the random seed of a sync object from its sync ID
+Initializes a sync object with a custom max sync distance (0 is unlimited)
 
 ### Lua Example
-`local integerValue = sync_object_get_random_seed(syncId)`
+`local syncObjectValue = sync_object_init_with_distance(o, syncMode, maxSyncDistance)`
 
 ### Parameters
 | Field | Type |
 | ----- | ---- |
-| syncId | `integer` |
+| o | [Object](structs.md#Object) |
+| syncMode | [enum SyncMode](constants.md#enum-SyncMode) |
+| maxSyncDistance | `number` |
 
 ### Returns
-- `integer`
+- [SyncObject](structs.md#SyncObject)
 
 ### C Prototype
-`u16 sync_object_get_random_seed(u32 syncId);`
+`struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance);`
 
 [:arrow_up_small:](#)
 

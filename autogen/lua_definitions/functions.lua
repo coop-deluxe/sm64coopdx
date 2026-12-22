@@ -13571,10 +13571,12 @@ function surface_has_force(surfaceType)
     -- ...
 end
 
---- @param syncId integer
---- @return integer
---- Retrieves the random seed of a sync object from its sync ID
-function sync_object_get_random_seed(syncId)
+--- @param o Object
+--- @param syncMode SyncMode
+--- @param maxSyncDistance number
+--- @return SyncObject
+--- Initializes a sync object with a custom max sync distance (0 is unlimited)
+function sync_object_init_with_distance(o, syncMode, maxSyncDistance)
     -- ...
 end
 

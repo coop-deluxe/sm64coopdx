@@ -106,7 +106,7 @@ static struct SyncObject* packet_read_object_header(struct Packet* p, u8* fromLo
         return NULL;
     }
 
-    if (so->syncMode == SYNC_MODE_NONE) { return; }
+    if (so->syncMode == SYNC_MODE_NONE) { return NULL; }
 
     // retrieve SyncObject, check if we should update using callback
     extern struct Object* gCurrentObject;

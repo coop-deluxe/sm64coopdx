@@ -112,6 +112,8 @@
 - [sounds.h](#soundsh)
 - [surface_load.h](#surface_loadh)
 - [surface_terrains.h](#surface_terrainsh)
+- [sync_object.h](#sync_objecth)
+    - [enum SyncMode](#enum-SyncMode)
 - [types.h](#typesh)
     - [enum SpTaskState](#enum-SpTaskState)
     - [enum AreaTimerType](#enum-AreaTimerType)
@@ -2373,9 +2375,6 @@
 <br />
 
 ## network.h
-- SYNC_DISTANCE_ONLY_DEATH
-- SYNC_DISTANCE_ONLY_EVENTS
-- SYNC_DISTANCE_INFINITE
 - PACKET_LENGTH
 
 ### enum NetworkSystemType
@@ -4909,6 +4908,23 @@
 - TERRAIN_WATER
 - TERRAIN_SLIDE
 - TERRAIN_MASK
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object.h
+- MAX_SYNC_OBJECT_FIELDS
+- SYNC_ID_BLOCK_SIZE
+
+### enum SyncMode
+| Identifier | Value |
+| :--------- | :---- |
+| SYNC_MODE_NONE | 0 |
+| SYNC_MODE_STANDARD | 1 |
+| SYNC_MODE_PERIODIC | 2 |
+| SYNC_MODE_ONLY_DEATH | 3 |
+| SYNC_MODE_ONLY_EVENTS | 4 |
 
 [:arrow_up_small:](#)
 

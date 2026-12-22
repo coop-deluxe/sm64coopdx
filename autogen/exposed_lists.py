@@ -14,6 +14,7 @@ constants_files = [
     "src/game/characters.h",
     "src/pc/network/network.h",
     "src/pc/network/network_player.h",
+    "src/pc/network/sync_object.h",
     "include/PR/os_cont.h",
     "src/game/interaction.c",
     "src/game/interaction.h",
@@ -121,6 +122,7 @@ constants_blacklist = { "__name__": "constants_blacklist",
     "src/pc/mods/mod_fs.h": [ "INT_TYPE_MAX", "FLOAT_TYPE_MAX", "FILE_SEEK_MAX" ],
     "src/engine/surface_load.h": [ "NUM_CELLS" ],
     "src/pc/network/version.h": [ "VERSION_OFFSET" ],
+    "src/pc/network/sync_object.h": [ "SYNC_MODE_MAX" ],
     "src/pc/lua/utils/smlua_text_utils.h": [ "DIALOG_TYPE_MAX" ],
 }
 
@@ -237,7 +239,7 @@ functions_whitelist = { "__name__": "functions_whitelist",
     "src/engine/level_script.h":            [ "area_create_warp_node" ],
     "src/game/ingame_menu.h":               [ "set_min_dialog_width", "set_dialog_override_pos", "reset_dialog_override_pos", "set_dialog_override_color", "reset_dialog_override_color", "set_menu_mode", "create_dialog_box", "create_dialog_box_with_var", "create_dialog_inverted_box", "create_dialog_box_with_response", "reset_dialog_render_state", "set_dialog_box_state", "handle_special_dialog_text" ],
     "src/audio/seqplayer.h":                [ "sequence_player_set_tempo", "sequence_player_set_tempo_acc", "sequence_player_set_transposition", "sequence_player_get_tempo", "sequence_player_get_tempo_acc", "sequence_player_get_transposition", "sequence_player_get_volume", "sequence_player_get_fade_volume", "sequence_player_get_mute_volume_scale", "sequence_player_set_fade_volume" ],
-    "src/pc/network/sync_object.h":         [ "sync_object_is_initialized", "sync_object_is_owned_locally", "sync_object_get_object", "sync_object_get_random_seed"],
+    "src/pc/network/sync_object.h":         [ "sync_object_is_initialized", "sync_object_is_owned_locally", "sync_object_get_object", "^sync_object_get$", "^sync_object_init$", "sync_object_init_with_distance", "^sync_object_forget$"],
     "src/audio/load.h":                     [ "set_sound_bank_override" ],
     "src/pc/djui/djui_gfx.h":               [ "djui_gfx_get_scale" ],
 }
@@ -339,6 +341,7 @@ structs_files = [
     "src/game/player_palette.h",
     "src/engine/graph_node.h",
     "include/PR/gbi.h",
+    "src/pc/network/sync_object.h"
 ]
 
 # For each file, expose only these structs
@@ -387,6 +390,7 @@ structs_excluded = [
 
 # For each struct, expose only these fields
 structs_fields_whitelist = { "__name__": "structs_fields_whitelist",
+    "SyncObject": [ "^id$", "^o$", "syncMode", "maxSyncDistance", "fullObjectSync", "syncDeathEvent", "minUpdateRate", "maxUpdateRate", "owned" ]
 }
 
 # For each struct, do not expose these fields
@@ -442,6 +446,7 @@ structs_fields_types = {
 # For each struct, specify which fields are mutable (read and write)
 structs_fields_mutable = {
     "NetworkPlayer": [ "overrideModelIndex", "overridePalette", "overridePaletteIndex" ],
+    "SyncObject": [ "syncMode", "maxSyncDistance", "fullObjectSync", "syncDeathEvent", "minUpdateRate", "maxUpdateRate" ]
 }
 
 # For each struct, specify which fields are immutable (read-only)
@@ -485,4 +490,5 @@ structs_fields_immutable = {
     "ModFsFile": [ "*" ],
     "ModFs": [ "*" ],
     "StaticObjectCollision": [ "*" ],
+    "SyncObject": [ "*" ],
 }

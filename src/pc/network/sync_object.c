@@ -235,7 +235,7 @@ void sync_object_init_standard_fields(u32 syncId) {
     sync_object_init_field_with_size(o, &o->oMoveAngleYaw, sizeof(u32));
     sync_object_init_field_with_size(o, &o->oTimer, sizeof(u32));
     sync_object_init_field_with_size(o, &o->activeFlags, sizeof(s16));
-    sync_object_init_field_with_size(o, &o->header.gfx.node.flags, sizeof(s16)); // is this ok?
+    sync_object_init_field_with_size(o, &o->header.gfx.node.flags, sizeof(s16));
     sync_object_init_field_with_size(o, &o->oIntangibleTimer, sizeof(s32));
 }
 

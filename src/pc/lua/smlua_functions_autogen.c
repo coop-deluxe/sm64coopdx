@@ -36334,19 +36334,23 @@ int smlua_func_surface_has_force(lua_State* L) {
  // sync_object.h //
 ///////////////////
 
-int smlua_func_sync_object_get_random_seed(lua_State* L) {
+int smlua_func_sync_object_init_with_distance(lua_State* L) {
     if (L == NULL) { return 0; }
 
     int top = lua_gettop(L);
-    if (top != 1) {
-        LOG_LUA_LINE("Improper param count for '%s': Expected %u, Received %u", "sync_object_get_random_seed", 1, top);
+    if (top != 3) {
+        LOG_LUA_LINE("Improper param count for '%s': Expected %u, Received %u", "sync_object_init_with_distance", 3, top);
         return 0;
     }
 
-    u32 syncId = smlua_to_integer(L, 1);
-    if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 1, "sync_object_get_random_seed"); return 0; }
+    struct Object* o = (struct Object*)smlua_to_cobject(L, 1, LOT_OBJECT);
+    if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 1, "sync_object_init_with_distance"); return 0; }
+    enum SyncMode syncMode = smlua_to_integer(L, 2);
+    if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 2, "sync_object_init_with_distance"); return 0; }
+    float maxSyncDistance = smlua_to_number(L, 3);
+    if (!gSmLuaConvertSuccess) { LOG_LUA("Failed to convert parameter %u for function '%s'", 3, "sync_object_init_with_distance"); return 0; }
 
-    lua_pushinteger(L, sync_object_get_random_seed(syncId));
+    smlua_push_object(L, LOT_SYNCOBJECT, sync_object_init_with_distance(o, syncMode, maxSyncDistance), NULL);
 
     return 1;
 }
@@ -38554,7 +38558,7 @@ void smlua_bind_functions_autogen(void) {
     smlua_bind_function(L, "surface_has_force", smlua_func_surface_has_force);
 
     // sync_object.h
-    smlua_bind_function(L, "sync_object_get_random_seed", smlua_func_sync_object_get_random_seed);
+    smlua_bind_function(L, "sync_object_init_with_distance", smlua_func_sync_object_init_with_distance);
     smlua_bind_function(L, "sync_object_get_object", smlua_func_sync_object_get_object);
     smlua_bind_function(L, "sync_object_is_initialized", smlua_func_sync_object_is_initialized);
     smlua_bind_function(L, "sync_object_is_owned_locally", smlua_func_sync_object_is_owned_locally);

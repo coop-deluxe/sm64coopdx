@@ -232,6 +232,59 @@ int smlua_func_reset_level(lua_State* L) {
     return 1;
 }
 
+static void* get_object_field_from_name(struct Object* obj, const char* name, u8* outSize) {
+    struct LuaObjectField* data = smlua_get_object_field(LOT_OBJECT, name);
+    *outSize = 0;
+
+    if (data == NULL) {
+        data = smlua_get_custom_field(obj, name, gLuaActiveMod);
+        
+        if (data == NULL) { return NULL;}
+    }
+
+    switch (data->valueType) {
+        case LVT_U8: *outSize = sizeof(u8); break;
+        case LVT_U16: *outSize = sizeof(u16); break;
+        case LVT_U32: *outSize = sizeof(u32); break;
+        case LVT_S8: *outSize = sizeof(s8); break;
+        case LVT_S16: *outSize = sizeof(s16); break;
+        case LVT_S32: *outSize = sizeof(s32); break;
+        case LVT_F32: *outSize = sizeof(f32); break;
+        default: break;
+    }
+
+    return ((u8*)(intptr_t)obj) + data->valueOffset;
+}
+
+int smlua_func_sync_object_init_field(lua_State* L) {
+    if (!smlua_functions_valid_param_count(L, 2)) { return 0; }
+
+    struct Object* obj = smlua_to_cobject(L, 1, LOT_OBJECT);
+    if (!gSmLuaConvertSuccess || obj == NULL) { LOG_LUA("sync_object_init_field: Failed to convert parameter 1"); return 0; }
+
+    if (obj->coopFlags & COOP_OBJ_FLAG_NON_SYNC) { LOG_LUA("Invalid object passed to sync_object_init_field()"); return 0; }
+
+    const char* fieldName = smlua_to_string(L, 2);
+    if (!gSmLuaConvertSuccess) { LOG_LUA("sync_object_init_field: Failed to convert parameter 2"); return 0; }
+
+    u8 fieldSize;
+    void* field = get_object_field_from_name(obj, fieldName, &fieldSize);
+
+    if (field == NULL) {
+        LOG_LUA_LINE("Unknown field passed to sync_object_init_field(): %s", fieldName);
+        return 0;
+    }
+            
+    if (fieldSize == 0) {
+        LOG_LUA_LINE("Invalid field passed to sync_object_init_field(): %s", fieldName);
+        return 0;
+    }
+
+    sync_object_init_field_with_size(obj, field, fieldSize);
+
+    return 1;
+}
+
 int smlua_func_network_init_object(lua_State* L) {
     if (!smlua_functions_valid_param_count(L, 3)) { return 0; }
 
@@ -262,43 +315,29 @@ int smlua_func_network_init_object(lua_State* L) {
                 lua_pop(L, 1); // pop value
                 continue;
             }
-            const char* fieldIdentifier = smlua_to_string(L, -1);
+            const char* fieldName = smlua_to_string(L, -1);
             if (!gSmLuaConvertSuccess) {
                 LOG_LUA_LINE("Invalid field passed to network_init_object()");
                 lua_pop(L, 1); // pop value
                 continue;
             }
 
-            struct LuaObjectField* data = smlua_get_object_field(LOT_OBJECT, fieldIdentifier);
-            if (data == NULL) {
-                data = smlua_get_custom_field(obj, fieldIdentifier, gLuaActiveMod);
-                if (data == NULL) {
-                    LOG_LUA_LINE("Unknown field passed to network_init_object(): %s", fieldIdentifier);
-                    lua_pop(L, 1); // pop value
-                    continue;
-                }
+            u8 fieldSize;
+            void* field = get_object_field_from_name(obj, fieldName, &fieldSize);
+
+            if (field == NULL) {
+                LOG_LUA_LINE("Unknown field passed to network_init_object(): %s", fieldName);
+                lua_pop(L, 1); // pop value
+                continue;
+            }
+            
+            if (fieldSize == 0) {
+                LOG_LUA_LINE("Invalid field passed to network_init_object(): %s", fieldName);
+                lua_pop(L, 1); // pop value
+                continue;
             }
 
-            // These types are the only ones allowed for `network_init_object`
-            u8 lvtSizeBytes = 0;
-            switch (data->valueType) {
-                case LVT_U8: lvtSizeBytes = sizeof(u8); break;
-                case LVT_U16: lvtSizeBytes = sizeof(u16); break;
-                case LVT_U32: lvtSizeBytes = sizeof(u32); break;
-                case LVT_S8: lvtSizeBytes = sizeof(s8); break;
-                case LVT_S16: lvtSizeBytes = sizeof(s16); break;
-                case LVT_S32: lvtSizeBytes = sizeof(s32); break;
-                case LVT_F32: lvtSizeBytes = sizeof(f32); break;
-                default: {
-                    LOG_LUA_LINE("Invalid field passed to network_init_object(): %s", fieldIdentifier);
-                    lua_pop(L, 1); // pop value
-                    continue;
-                }
-            }
-
-            u8* field = ((u8*)(intptr_t)obj) + data->valueOffset;
-            sync_object_init_field_with_size(obj, field, lvtSizeBytes);
-
+            sync_object_init_field_with_size(obj, field, fieldSize);
             lua_pop(L, 1); // pop value
         }
         lua_pop(L, 1); // pop key
@@ -1487,6 +1526,7 @@ void smlua_bind_functions(void) {
     smlua_bind_function(L, "table_copy", smlua_func_table_copy);
     smlua_bind_function(L, "table_deepcopy", smlua_func_table_deepcopy);
     smlua_bind_function(L, "init_mario_after_warp", smlua_func_init_mario_after_warp);
+    smlua_bind_function(L, "sync_object_init_field", smlua_func_sync_object_init_field);
     smlua_bind_function(L, "network_init_object", smlua_func_network_init_object);
     smlua_bind_function(L, "network_send_object", smlua_func_network_send_object);
     smlua_bind_function(L, "reset_level", smlua_func_reset_level);
