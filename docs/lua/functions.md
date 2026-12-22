@@ -2284,7 +2284,10 @@
 <br />
 
 - sync_object.h
+   - [sync_object_forget](functions-7.md#sync_object_forget)
+   - [sync_object_init](functions-7.md#sync_object_init)
    - [sync_object_init_with_distance](functions-7.md#sync_object_init_with_distance)
+   - [sync_object_get](functions-7.md#sync_object_get)
    - [sync_object_get_object](functions-7.md#sync_object_get_object)
    - [sync_object_is_initialized](functions-7.md#sync_object_is_initialized)
    - [sync_object_is_owned_locally](functions-7.md#sync_object_is_owned_locally)

@@ -23,7 +23,7 @@ function define_custom_obj_fields(objFieldTable)
     -- ...
 end
 
---- @param object Object Object that owns the field
+--- @param object Object Object that owns the field, after being initialized with `network_init_object` or `sync_object_init`
 --- @param field string Name of the field to sync
 --- Registers an object field to be synchronized.
 ---

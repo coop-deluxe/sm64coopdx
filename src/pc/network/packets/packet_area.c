@@ -98,6 +98,7 @@ void network_send_area(struct NetworkPlayer* toNp) {
         for (struct SyncObject* so = sync_object_get_first(); so != NULL; so = sync_object_get_next()) {
             if (so == NULL || so->o == NULL || so->o->oSyncID != so->id) { continue; }
             if (so->o->behavior == smlua_override_behavior(bhvRespawner)) { continue; }
+            if (so->syncMode == SYNC_MODE_NONE) { continue; }
 
             // static objects have deterministic sync ids based on spawn order,
             // so we send an update packet rather than a spawn packet

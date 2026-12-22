@@ -6734,6 +6734,53 @@ Checks if a surface has force
 <br />
 
 
+## sync_object_forget
+
+### Description
+Removes a sync object locally without deleting its object. For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players
+
+### Lua Example
+`sync_object_forget(syncId)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| syncId | `integer` |
+
+### Returns
+- None
+
+### C Prototype
+`void sync_object_forget(u32 syncId);`
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object_init
+
+### Description
+Initializes a sync object with the given sync mode. Periodic modes use a distance of 4000. Only `SYNC_MODE_STANDARD` registers standard fields
+
+### Lua Example
+`local syncObjectValue = sync_object_init(o, syncMode)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| o | [Object](structs.md#Object) |
+| syncMode | [enum SyncMode](constants.md#enum-SyncMode) |
+
+### Returns
+- [SyncObject](structs.md#SyncObject)
+
+### C Prototype
+`struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode);`
+
+[:arrow_up_small:](#)
+
+<br />
+
 ## sync_object_init_with_distance
 
 ### Description
@@ -6754,6 +6801,29 @@ Initializes a sync object with a custom max sync distance (0 is unlimited)
 
 ### C Prototype
 `struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance);`
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object_get
+
+### Description
+Retrieves a sync object from its sync ID
+
+### Lua Example
+`local syncObjectValue = sync_object_get(syncId)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| syncId | `integer` |
+
+### Returns
+- [SyncObject](structs.md#SyncObject)
+
+### C Prototype
+`struct SyncObject* sync_object_get(u32 syncId);`
 
 [:arrow_up_small:](#)
 

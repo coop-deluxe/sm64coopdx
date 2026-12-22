@@ -12,6 +12,7 @@
 #include "pc/utils/misc.h"
 #include "data/dynos_cmap.cpp.h"
 #include "pc/debug_context.h"
+#include "pc/lua/smlua_utils.h"
 
 static void* sSoMap = NULL;
 
@@ -53,7 +54,7 @@ void sync_objects_update(void) {
                 sForgetList = next;
             }
             //LOG_INFO("Freeing sync object %u : %s\n", entry->so->id, get_behavior_name_from_id(get_id_from_behavior(entry->so->behavior)));
-            free(entry->so);
+            smlua_free(entry->so, LOT_SYNCOBJECT);
             free(entry);
 
         } else {

@@ -13571,12 +13571,33 @@ function surface_has_force(surfaceType)
     -- ...
 end
 
+--- @param syncId integer
+--- Removes a sync object locally without deleting its object. For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players
+function sync_object_forget(syncId)
+    -- ...
+end
+
+--- @param o Object
+--- @param syncMode SyncMode
+--- @return SyncObject
+--- Initializes a sync object with the given sync mode. Periodic modes use a distance of 4000. Only `SYNC_MODE_STANDARD` registers standard fields
+function sync_object_init(o, syncMode)
+    -- ...
+end
+
 --- @param o Object
 --- @param syncMode SyncMode
 --- @param maxSyncDistance number
 --- @return SyncObject
 --- Initializes a sync object with a custom max sync distance (0 is unlimited)
 function sync_object_init_with_distance(o, syncMode, maxSyncDistance)
+    -- ...
+end
+
+--- @param syncId integer
+--- @return SyncObject
+--- Retrieves a sync object from its sync ID
+function sync_object_get(syncId)
     -- ...
 end
 
