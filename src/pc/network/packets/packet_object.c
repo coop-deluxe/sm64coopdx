@@ -99,6 +99,11 @@ static struct SyncObject* packet_read_object_header(struct Packet* p, u8* fromLo
         return NULL;
     }
 
+    if (so->forgetting) {
+        LOG_INFO("ignored packet for forgotten sync object %u", syncId);
+        return NULL;
+    }
+
     // extract object, sanity check
     struct Object* o = so->o;
     if (o == NULL) {

@@ -102,7 +102,6 @@ void sync_object_forget(u32 syncId) {
 
     if (so->o) {
         so->o->oSyncID = 0;
-        so->o->coopFlags &= (~COOP_OBJ_FLAG_INITIALIZED);
     }
 
     so->forgetting = true;
