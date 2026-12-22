@@ -2659,7 +2659,7 @@ static struct LuaObjectField sSyncObjectFields[LUA_SYNC_OBJECT_FIELD_COUNT] = {
     { "owned",           LVT_BOOL,      offsetof(struct SyncObject, owned),           true,  LOT_NONE   },
     { "randomSeed",      LVT_U16,       offsetof(struct SyncObject, randomSeed),      true,  LOT_NONE   },
     { "syncDeathEvent",  LVT_BOOL,      offsetof(struct SyncObject, syncDeathEvent),  false, LOT_NONE   },
-    { "syncMode",        LVT_S32,       offsetof(struct SyncObject, syncMode),        false, LOT_NONE   },
+    { "syncMode",        LVT_S32,       offsetof(struct SyncObject, syncMode),        true,  LOT_NONE   },
 };
 
 #define LUA_TEXTURE_INFO_FIELD_COUNT 6

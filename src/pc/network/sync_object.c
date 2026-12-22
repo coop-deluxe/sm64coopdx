@@ -143,6 +143,13 @@ u16 sync_object_get_random_seed(u32 syncId) {
     return (u16)h;
 }
 
+void sync_object_set_mode(u32 syncId, enum SyncMode syncMode) {
+    struct SyncObject* so = sync_object_get(syncId);
+    if (so == NULL || (u32)syncMode >= SYNC_MODE_MAX) { return; }
+
+    so->syncMode = syncMode;
+}
+
 struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode) {
     bool periodic = (syncMode == SYNC_MODE_STANDARD || syncMode == SYNC_MODE_PERIODIC);
     return sync_object_init_with_distance(o, syncMode, periodic ? 4000.0f : 0);
@@ -150,7 +157,7 @@ struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode) {
 
 struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance) {
     if (!o) { return NULL; }
-    if (syncMode >= SYNC_MODE_MAX) { return NULL; }
+    if ((u32)syncMode >= SYNC_MODE_MAX) { return NULL; }
     if (o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) { return NULL; }
 
     bool hadSyncId = (o->oSyncID != 0);

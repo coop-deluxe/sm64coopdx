@@ -6758,6 +6758,30 @@ For example, call it before `obj_mark_for_deletion` to delete a sync object loca
 
 <br />
 
+## sync_object_set_mode
+
+### Description
+Changes the sync mode of a sync object
+
+### Lua Example
+`sync_object_set_mode(syncId, syncMode)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| syncId | `integer` |
+| syncMode | [enum SyncMode](constants.md#enum-SyncMode) |
+
+### Returns
+- None
+
+### C Prototype
+`void sync_object_set_mode(u32 syncId, enum SyncMode syncMode);`
+
+[:arrow_up_small:](#)
+
+<br />
+
 ## sync_object_init
 
 ### Description

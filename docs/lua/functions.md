@@ -2284,6 +2284,7 @@
 
 - sync_object.h
    - [sync_object_forget](functions-7.md#sync_object_forget)
+   - [sync_object_set_mode](functions-7.md#sync_object_set_mode)
    - [sync_object_init](functions-7.md#sync_object_init)
    - [sync_object_init_with_distance](functions-7.md#sync_object_init_with_distance)
    - [sync_object_init_field](functions-7.md#sync_object_init_field)

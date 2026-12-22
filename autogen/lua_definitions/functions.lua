@@ -13578,6 +13578,13 @@ function sync_object_forget(syncId)
     -- ...
 end
 
+--- @param syncId integer
+--- @param syncMode SyncMode
+--- Changes the sync mode of a sync object
+function sync_object_set_mode(syncId, syncMode)
+    -- ...
+end
+
 --- @param o Object
 --- @param syncMode SyncMode
 --- @return SyncObject

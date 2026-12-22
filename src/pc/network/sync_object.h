@@ -60,6 +60,8 @@ void sync_objects_clear(void);
 For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players|descriptionEnd|*/
 void sync_object_forget(u32 syncId);
 void sync_object_forget_last_reliable_packet(u32 syncId);
+/* |description|Changes the sync mode of a sync object|descriptionEnd|*/
+void sync_object_set_mode(u32 syncId, enum SyncMode syncMode);
 /* |description|Initializes a sync object with the given sync mode.|descriptionEnd| */
 struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode);
 /* |description|Initializes a sync object with a custom max sync distance|descriptionEnd| */

@@ -3032,7 +3032,7 @@
 | ----- | ---- | ------ |
 | id | `integer` | read-only |
 | o | [Object](structs.md#Object) | read-only |
-| syncMode | [enum SyncMode](constants.md#enum-SyncMode) |  |
+| syncMode | [enum SyncMode](constants.md#enum-SyncMode) | read-only |
 | maxSyncDistance | `number` |  |
 | owned | `boolean` | read-only |
 | randomSeed | `integer` | read-only |
