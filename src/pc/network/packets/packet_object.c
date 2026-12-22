@@ -204,7 +204,13 @@ static void packet_read_object_sync_fields(struct Packet* p, struct Object* o) {
     packet_read(p, &syncFieldCount, sizeof(u8));
     if (syncFieldCount != so->syncFieldCount) {
         LOG_ERROR("mismatching sync fields count");
-        return;
+
+        // still read the standard fields, if possible
+        if (so->syncMode == SYNC_MODE_STANDARD && syncFieldCount >= STANDARD_SYNC_FIELD_COUNT) {
+            syncFieldCount = STANDARD_SYNC_FIELD_COUNT;
+        } else {
+            return;
+        }
     }
 
     // read the fields

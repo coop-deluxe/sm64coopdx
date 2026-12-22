@@ -2,6 +2,10 @@
 #define SYNC_OBJECT_H
 
 #define MAX_SYNC_OBJECT_FIELDS 80
+
+// there are 17 standard fields, but oPosX through oForwardVel (7 fields)
+// are grouped into one big sync field
+#define STANDARD_SYNC_FIELD_COUNT 11 
 #define SYNC_ID_BLOCK_SIZE 4096
 
 #include "pc/network/packets/packet.h"
@@ -55,8 +59,7 @@ struct SyncObject {
 void sync_objects_init_system(void);
 void sync_objects_update(void);
 void sync_objects_clear(void);
-/* |description|Removes a sync object locally without deleting its object.
-For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players|descriptionEnd|*/
+/* |description|Stops syncing an object locally by removing its sync object|descriptionEnd|*/
 void sync_object_forget(u32 syncId);
 void sync_object_forget_last_reliable_packet(u32 syncId);
 /* |description|Initializes a sync object with the given sync mode.|descriptionEnd| */
