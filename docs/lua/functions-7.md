@@ -6737,8 +6737,7 @@ Checks if a surface has force
 ## sync_object_forget
 
 ### Description
-Removes a sync object locally without deleting its object.
-For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players
+Stops syncing an object locally by removing its sync object
 
 ### Lua Example
 `sync_object_forget(syncId)`

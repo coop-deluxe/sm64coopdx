@@ -13572,8 +13572,7 @@ function surface_has_force(surfaceType)
 end
 
 --- @param syncId integer
---- Removes a sync object locally without deleting its object.<br>
---- For example, call it before `obj_mark_for_deletion` to delete a sync object locally without telling other players
+--- Stops syncing an object locally by removing its sync object
 function sync_object_forget(syncId)
     -- ...
 end

@@ -122,7 +122,7 @@ constants_blacklist = { "__name__": "constants_blacklist",
     "src/pc/mods/mod_fs.h": [ "INT_TYPE_MAX", "FLOAT_TYPE_MAX", "FILE_SEEK_MAX" ],
     "src/engine/surface_load.h": [ "NUM_CELLS" ],
     "src/pc/network/version.h": [ "VERSION_OFFSET" ],
-    "src/pc/network/sync_object.h": [ "SYNC_MODE_MAX", "MAX_SYNC_OBJECT_FIELDS", "SYNC_ID_BLOCK_SIZE" ],
+    "src/pc/network/sync_object.h": [ "SYNC_MODE_MAX", "MAX_SYNC_OBJECT_FIELDS", "SYNC_ID_BLOCK_SIZE", "STANDARD_SYNC_FIELD_COUNT" ],
     "src/pc/lua/utils/smlua_text_utils.h": [ "DIALOG_TYPE_MAX" ],
 }
 
