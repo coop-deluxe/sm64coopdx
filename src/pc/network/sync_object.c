@@ -88,9 +88,7 @@ void sync_object_forget(u32 syncId) {
             so->lastReliablePacket.error = true;
         }
 
-        if (so->syncMode != SYNC_MODE_NONE) {
-            area_remove_sync_ids_add(syncId2);
-        }
+        area_remove_sync_ids_add(syncId2);
     }
 
     if (so->on_forget != NULL && so->o) {

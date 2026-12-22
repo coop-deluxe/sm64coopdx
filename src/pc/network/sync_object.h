@@ -8,7 +8,6 @@
 #include "pc/lua/smlua_autogen.h"
 
 enum SyncMode {
-    SYNC_MODE_NONE, // no sync at all
     SYNC_MODE_STANDARD, // periodic sync, syncs standard fields by default
     SYNC_MODE_PERIODIC, // periodic sync, sync fields must be specified manually
     SYNC_MODE_ONLY_DEATH, // only sync on death

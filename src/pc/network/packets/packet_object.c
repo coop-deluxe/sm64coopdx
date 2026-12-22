@@ -111,8 +111,6 @@ static struct SyncObject* packet_read_object_header(struct Packet* p, u8* fromLo
         return NULL;
     }
 
-    if (so->syncMode == SYNC_MODE_NONE) { return NULL; }
-
     // retrieve SyncObject, check if we should update using callback
     extern struct Object* gCurrentObject;
     struct Object* tmp = gCurrentObject;
@@ -303,8 +301,6 @@ void network_send_object_reliability_to(u8 sendToLocalIndex, struct Object* o, b
         LOG_ERROR("tried to send null sync obj");
         return;
     }
-
-    if (so->syncMode == SYNC_MODE_NONE) { return; }
 
     if (o != so->o) {
         LOG_ERROR("object mismatch for %d", syncId);

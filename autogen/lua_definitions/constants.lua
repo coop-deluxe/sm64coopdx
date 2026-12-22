@@ -11273,14 +11273,12 @@ TERRAIN_SLIDE = 0x0006
 --- @type integer
 TERRAIN_MASK = 0x0007
 
-SYNC_MODE_NONE        = 0 --- @type SyncMode
-SYNC_MODE_STANDARD    = 1 --- @type SyncMode
-SYNC_MODE_PERIODIC    = 2 --- @type SyncMode
-SYNC_MODE_ONLY_DEATH  = 3 --- @type SyncMode
-SYNC_MODE_ONLY_EVENTS = 4 --- @type SyncMode
+SYNC_MODE_STANDARD    = 0 --- @type SyncMode
+SYNC_MODE_PERIODIC    = 1 --- @type SyncMode
+SYNC_MODE_ONLY_DEATH  = 2 --- @type SyncMode
+SYNC_MODE_ONLY_EVENTS = 3 --- @type SyncMode
 
 --- @alias SyncMode
---- | `SYNC_MODE_NONE`
 --- | `SYNC_MODE_STANDARD`
 --- | `SYNC_MODE_PERIODIC`
 --- | `SYNC_MODE_ONLY_DEATH`

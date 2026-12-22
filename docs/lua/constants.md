@@ -4918,11 +4918,10 @@
 ### enum SyncMode
 | Identifier | Value |
 | :--------- | :---- |
-| SYNC_MODE_NONE | 0 |
-| SYNC_MODE_STANDARD | 1 |
-| SYNC_MODE_PERIODIC | 2 |
-| SYNC_MODE_ONLY_DEATH | 3 |
-| SYNC_MODE_ONLY_EVENTS | 4 |
+| SYNC_MODE_STANDARD | 0 |
+| SYNC_MODE_PERIODIC | 1 |
+| SYNC_MODE_ONLY_DEATH | 2 |
+| SYNC_MODE_ONLY_EVENTS | 3 |
 
 [:arrow_up_small:](#)
 
