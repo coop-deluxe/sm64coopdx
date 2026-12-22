@@ -140,7 +140,7 @@ void (*sTweesterActions[])(void) = { tweester_act_idle, tweester_act_chase, twee
  */
 void bhv_tweester_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->oForwardVel);
         sync_object_init_field(o, o->oTweesterScaleTimer);
         sync_object_init_field(o, o->header.gfx.scale[0]);

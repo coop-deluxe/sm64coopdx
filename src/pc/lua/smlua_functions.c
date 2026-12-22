@@ -246,7 +246,7 @@ int smlua_func_network_init_object(lua_State* L) {
         return 0;
     }
 
-    struct SyncObject* so = sync_object_init(obj, standardSync ? 4000.0f : SYNC_DISTANCE_ONLY_EVENTS);
+    struct SyncObject* so = sync_object_init(obj, standardSync ? SYNC_MODE_STANDARD : SYNC_MODE_ONLY_EVENTS);
     if (so == NULL) {
         LOG_LUA_LINE("network_init_object: Failed to allocate sync object.");
         return 0;

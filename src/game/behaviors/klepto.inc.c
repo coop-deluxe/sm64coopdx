@@ -104,7 +104,7 @@ void bhv_klepto_init(void) {
         }
     }
 
-    struct SyncObject* so = sync_object_init(o, 4000.0f);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (so) {
         so->on_received_pre = bhv_klepto_on_received_pre;
         so->on_received_post = bhv_klepto_on_received_post;

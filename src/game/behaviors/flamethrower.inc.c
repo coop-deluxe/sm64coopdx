@@ -35,7 +35,7 @@ void bhv_flamethrower_flame_loop(void) {
 
 void bhv_flamethrower_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oAction);
         sync_object_init_field(o, o->oTimer);
         sync_object_init_field(o, o->oFlameThowerUnk110);

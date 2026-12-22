@@ -26,7 +26,7 @@ s32 update_angle_from_move_flags(INOUT s32 *angle) {
 
 void bhv_scuttlebug_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, 4000.0f);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             sync_object_init_field(o, o->oFlags);
             sync_object_init_field(o, o->oForwardVel);
@@ -139,7 +139,7 @@ void bhv_scuttlebug_loop(void) {
 
 void bhv_scuttlebug_spawn_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             sync_object_init_field(o, o->oAction);
             sync_object_init_field(o, o->oTimer);

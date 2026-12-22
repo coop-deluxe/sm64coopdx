@@ -45,7 +45,7 @@ void bhv_fire_piranha_plant_init(void) {
     }
     sNumActiveFirePiranhaPlants = sNumKilledFirePiranhaPlants = 0;
 
-    sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+    sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     sync_object_init_field(o, sNumActiveFirePiranhaPlants);
     sync_object_init_field(o, sNumKilledFirePiranhaPlants);
 }

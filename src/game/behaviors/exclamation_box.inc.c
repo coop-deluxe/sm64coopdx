@@ -184,7 +184,7 @@ void (*sExclamationBoxActions[])(void) = { exclamation_box_act_0, exclamation_bo
                                            exclamation_box_act_6 };
 
 void bhv_exclamation_box_init(void) {
-    struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     if (so) {
         so->syncDeathEvent = FALSE;
         sync_object_init_field(o, o->oExclamationBoxForce);

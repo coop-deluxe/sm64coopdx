@@ -38,7 +38,7 @@ void bhv_sl_walking_penguin_loop(void) {
     f32 perpendicularOffset = 100.0f;
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, 4000.0f);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             sync_object_init_field(o, o->oTimer);
             sync_object_init_field(o, o->oAction);

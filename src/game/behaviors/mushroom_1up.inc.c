@@ -230,7 +230,7 @@ void bhv_1up_jump_on_approach_loop(void) {
 
 void bhv_1up_hidden_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oPosX);
         sync_object_init_field(o, o->oPosY);
         sync_object_init_field(o, o->oPosZ);
@@ -293,7 +293,7 @@ void bhv_1up_hidden_loop(void) {
 
 void bhv_1up_hidden_trigger_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->activeFlags);
     }
 
@@ -311,7 +311,7 @@ void bhv_1up_hidden_trigger_loop(void) {
 
 void bhv_1up_hidden_in_pole_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oVelX);
         sync_object_init_field(o, o->oVelY);
         sync_object_init_field(o, o->oVelZ);
@@ -364,7 +364,7 @@ void bhv_1up_hidden_in_pole_loop(void) {
 
 void bhv_1up_hidden_in_pole_trigger_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->activeFlags);
     }
 
@@ -382,7 +382,7 @@ void bhv_1up_hidden_in_pole_trigger_loop(void) {
 
 void bhv_1up_hidden_in_pole_spawner_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->activeFlags);
     }
 

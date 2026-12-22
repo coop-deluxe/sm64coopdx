@@ -172,7 +172,7 @@ void bhv_monty_mole_init(void) {
     o->oMontyMoleHoleY = 0;
     o->oMontyMoleHoleZ = 0;
 
-    struct SyncObject* so = sync_object_init(o, 4000.0f);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (so) {
         so->on_received_post = bhv_monty_mole_on_received_post;
         sync_object_init_field(o, o->oMontyMoleHeightRelativeToFloor);

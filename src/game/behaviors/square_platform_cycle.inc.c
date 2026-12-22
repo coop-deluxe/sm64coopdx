@@ -8,9 +8,8 @@ void bhv_squarish_path_parent_init(void) {
     o->oPosX += radius;
     o->oPosZ += radius;
 
-    struct SyncObject* so = sync_object_init(o, 2000.0f);
+    struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_PERIODIC, 2000.0f);
     if (so) {
-        so->hasStandardFields = FALSE;
         so->maxUpdateRate = 5.0f;
     }
 

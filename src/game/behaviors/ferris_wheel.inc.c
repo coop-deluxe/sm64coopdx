@@ -48,18 +48,16 @@ void bhv_ferris_wheel_axle_init(void) {
         }
     }
 
-    struct SyncObject* so = sync_object_init(o, 2000.0f);
+    struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_PERIODIC, 2000.0f);
     if (so) {
-        so->hasStandardFields = FALSE;
         so->maxUpdateRate = 5.0f;
         sync_object_init_field(o, o->oFaceAngleRoll);
     }
 }
 
 void bhv_ferris_wheel_platform_init(void) {
-    struct SyncObject* so = sync_object_init(o, 2000.0f);
+    struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_PERIODIC, 2000.0f);
     if (so) {
-        so->hasStandardFields = FALSE;
         so->maxUpdateRate = 5.0f;
         sync_object_init_field(o, o->oPosX);
         sync_object_init_field(o, o->oPosY);

@@ -66,7 +66,7 @@ void bhv_water_level_pillar_init(void) {
     if (save_file_get_flags() & SAVE_FLAG_MOAT_DRAINED)
         o->oWaterLevelPillarDrained = 1;
 
-    struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     if (so) {
         so->ignore_if_true = bhv_water_level_pillar_ignore_if_true;
         sync_object_init_field(o, o->oAction);

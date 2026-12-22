@@ -86,7 +86,10 @@ void sync_object_forget(u32 syncId) {
         if (so == so2) {
             so->lastReliablePacket.error = true;
         }
-        area_remove_sync_ids_add(syncId2);
+
+        if (so->syncMode != SYNC_MODE_NONE) {
+            area_remove_sync_ids_add(syncId2);
+        }
     }
 
     if (so->on_forget != NULL && so->o) {
@@ -138,7 +141,12 @@ u16 sync_object_get_random_seed(u32 syncId) {
     return (u16)h;
 }
 
-struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
+struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode) {
+    bool periodic = (syncMode == SYNC_MODE_STANDARD || syncMode == SYNC_MODE_PERIODIC);
+    return sync_object_init_with_distance(o, syncMode, periodic ? 4000.0f : 0);
+}
+
+struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance) {
     if (!o) { return NULL; }
 
     if (o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) {
@@ -167,10 +175,11 @@ struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
 
     so->id = id;
     so->o = o;
+    so->syncMode = syncMode;
     so->maxSyncDistance = maxSyncDistance;
     so->owned = false;
     so->clockSinceUpdate = clock_elapsed();
-    so->extraFieldCount = 0;
+    so->syncFieldCount = 0;
     so->lastReliablePacketIsStale = false;
     so->rememberLastReliablePacket = true;
     so->behavior = (BehaviorScript*)o->behavior;
@@ -179,7 +188,6 @@ struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
     }
     so->txEventId = 0;
     so->fullObjectSync = false;
-    so->hasStandardFields = (maxSyncDistance >= 0);
     so->minUpdateRate = 0.33f;
     so->maxUpdateRate = 0.00f;
     so->ignore_if_true = NULL;
@@ -197,13 +205,38 @@ struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
         so->randomSeed = sync_object_get_random_seed(o->oSyncID);
     }
 
-    memset(so->extraFields, 0, sizeof(so->extraFields));
-    memset(so->extraFieldsSizeBytes, 0, sizeof(so->extraFieldsSizeBytes));
+    memset(so->syncFields, 0, sizeof(so->syncFields));
+    memset(so->syncFieldsSizeBytes, 0, sizeof(so->syncFieldsSizeBytes));
 
     so->lastReliablePacket.error = true;
+
+    if (syncMode == SYNC_MODE_STANDARD) {
+       sync_object_init_standard_fields(id);
+    }
+
     o->coopFlags |= COOP_OBJ_FLAG_INITIALIZED;
 
     return so;
+}
+
+void sync_object_init_standard_fields(u32 syncId) {
+    struct SyncObject* so = sync_object_get(syncId);
+
+    if (!so || !so->o) { return; }
+
+    struct Object* o = so->o;
+
+    sync_object_init_field_with_size(o, &o->oPosX, sizeof(f32) * 7);
+    sync_object_init_field_with_size(o, &o->oAction, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oPrevAction, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oSubAction, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oInteractStatus, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oHeldState, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oMoveAngleYaw, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oTimer, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->activeFlags, sizeof(s16));
+    sync_object_init_field_with_size(o, &o->header.gfx.node.flags, sizeof(s16)); // is this ok?
+    sync_object_init_field_with_size(o, &o->oIntangibleTimer, sizeof(s32));
 }
 
 void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeBytes) {
@@ -215,14 +248,14 @@ void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeByte
     // remember to synchronize this extra field
     struct SyncObject* so = sync_object_get(o->oSyncID);
     if (!so) { return; }
-    u32 index = so->extraFieldCount++;
-    if (so->extraFieldCount >= MAX_SYNC_OBJECT_FIELDS) {
-        so->extraFieldCount = MAX_SYNC_OBJECT_FIELDS - 1;
-        LOG_ERROR("Sync Object %u tried to set too many extra fields!", o->oSyncID);
+    u32 index = so->syncFieldCount++;
+    if (so->syncFieldCount >= MAX_SYNC_OBJECT_FIELDS) {
+        so->syncFieldCount = MAX_SYNC_OBJECT_FIELDS - 1;
+        LOG_ERROR("Sync Object %u tried to set too many sync fields!", o->oSyncID);
         return;
     }
-    so->extraFields[index] = field;
-    so->extraFieldsSizeBytes[index] = sizeBytes;
+    so->syncFields[index] = field;
+    so->syncFieldsSizeBytes[index] = sizeBytes;
 }
 
   /////////////

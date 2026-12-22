@@ -142,7 +142,7 @@ static void skeeter_act_walk(void) {
 
 void bhv_skeeter_update(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->oSkeeterTargetAngle);
         sync_object_init_field(o, o->oSkeeterUnkF8);
         sync_object_init_field(o, o->oSkeeterUnkFC);

@@ -80,7 +80,7 @@ void (*sToxBoxActions[])(void) = { tox_box_act_0, tox_box_act_1, tox_box_act_2, 
 
 void bhv_tox_box_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 3000.0f);
+        struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 3000.0f);
         if (so) {
             so->maxUpdateRate = 10.0f;
             sync_object_init_field(o, o->oForwardVel);

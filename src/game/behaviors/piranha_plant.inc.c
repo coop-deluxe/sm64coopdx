@@ -362,7 +362,7 @@ void (*TablePiranhaPlantActions[])(void) = {
  */
 void bhv_piranha_plant_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 2000.0f);
+        sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 2000.0f);
         sync_object_init_field(o, o->oAction);
         sync_object_init_field(o, o->oInteractStatus);
         sync_object_init_field(o, o->oInteractType);

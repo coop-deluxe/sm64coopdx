@@ -71,7 +71,7 @@ static void bhv_platform_track_on_sent_pre(void) {
  */
 void bhv_platform_on_track_init(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 1000.0f);
+        struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 1000.0f);
         if (so != NULL) {
             so->on_sent_pre = bhv_platform_track_on_sent_pre;
             so->on_received_post = bhv_platform_track_on_received_post;

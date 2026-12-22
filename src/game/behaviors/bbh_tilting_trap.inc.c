@@ -11,7 +11,7 @@ void bhv_bbh_tilting_trap_platform_loop(void) {
     UNUSED s32 unused;
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 1000.0f);
+        sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 1000.0f);
         sync_object_init_field(o, o->oAngleVelPitch);
         sync_object_init_field(o, o->oFaceAnglePitch);
     }

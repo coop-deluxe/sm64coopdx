@@ -2,7 +2,7 @@
 void bhv_horizontal_grindel_init(void) {
     o->oHorizontalGrindelTargetYaw = o->oMoveAngleYaw;
 
-    sync_object_init(o, 4000.0f);
+    sync_object_init(o, SYNC_MODE_STANDARD);
     sync_object_init_field(o, o->oHorizontalGrindelOnGround);
     sync_object_init_field(o, o->oHorizontalGrindelTargetYaw);
     sync_object_init_field(o, o->oHorizontalGrindelDistToHome);

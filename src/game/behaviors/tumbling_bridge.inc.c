@@ -15,7 +15,7 @@ struct Struct8032F34C sTumblingBridgeParams[] = {
 void bhv_tumbling_bridge_platform_loop(void) {
     u8 isLLL = obj_has_behavior(o->parentObj, bhvLllTumblingBridge);
     if (isLLL && !sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             sync_object_init_field(o, o->activeFlags);
             sync_object_init_field(o, o->oAction);
@@ -159,7 +159,7 @@ s16 D_8032F38C[] = { -51, 0,     0, -461, 0,   0, -512, 0,   0,    -2611, 0,
 
 void bhv_tumbling_bridge_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             sync_object_init_field(o, o->oIntangibleTimer);
         }

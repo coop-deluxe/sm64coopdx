@@ -17,7 +17,7 @@ void bhv_hoot_init(void) {
     cur_obj_become_intangible();
     localTalkToHoot = 0;
 
-    struct SyncObject* so = sync_object_init(o, 4000.0f);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (so) {
         so->ignore_if_true = bhv_hoot_ignore_if_true;
         sync_object_init_field(o, o->oHootAvailability);

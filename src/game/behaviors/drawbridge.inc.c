@@ -18,7 +18,7 @@ void bhv_lll_drawbridge_spawner_init(void) {
     }
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 3000.0f);
+        sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 3000.0f);
         for (s32 i = 0; i < 2; i++) {
             if (drawbridge[i] == NULL) { continue; }
             sync_object_init_field(o, drawbridge[i]->oFaceAngleRoll);

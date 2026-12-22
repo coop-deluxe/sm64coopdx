@@ -4,7 +4,7 @@ u8 bhv_sl_snowman_wind_loop_continue_dialog(void) { return o->oSubAction == SL_S
 
 void bhv_sl_snowman_wind_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             sync_object_init_field(o, o->oAction);
             sync_object_init_field(o, o->oPrevAction);

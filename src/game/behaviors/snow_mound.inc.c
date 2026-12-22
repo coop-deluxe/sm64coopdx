@@ -34,7 +34,7 @@ void bhv_snow_mound_spawn_loop(void) {
     struct Object *sp1C = NULL;
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->override_ownership = bhv_snow_mound_spawn_override_ownership;
             sync_object_init_field(o, o->oTimer);

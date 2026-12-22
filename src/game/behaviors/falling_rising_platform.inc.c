@@ -2,7 +2,7 @@
 
 void bhv_squishable_platform_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->minUpdateRate = 5.0f;
             sync_object_init_field(o, o->oPlatformTimer);
@@ -20,7 +20,7 @@ void bhv_squishable_platform_loop(void) {
 
 void bhv_bitfs_sinking_platform_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->minUpdateRate = 5.0f;
             sync_object_init_field(o, o->oPlatformTimer);
@@ -40,7 +40,7 @@ void bhv_ddd_moving_pole_loop(void) {
 
 void bhv_bitfs_sinking_cage_platform_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->minUpdateRate = 5.0f;
             sync_object_init_field(o, o->oPlatformTimer);
