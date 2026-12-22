@@ -36,17 +36,13 @@ void func_sh_802f51d4(struct AudioBankSound *sound, struct AudioBank *memBase, s
 
 struct Note *gNotes = NULL;
 
-#if defined(VERSION_EU) || defined(VERSION_SH)
-static u8 pad[4];
-#endif
-
 struct SequencePlayer gSequencePlayers[SEQUENCE_PLAYERS] = { 0 };
 struct SequenceChannel gSequenceChannels[SEQUENCE_CHANNELS] = { 0 };
 struct SequenceChannelLayer gSequenceLayers[SEQUENCE_LAYERS] = { 0 };
 
-struct SequenceChannel gSequenceChannelNone;
-struct AudioListItem gLayerFreeList;
-struct NotePool gNoteFreeLists;
+struct SequenceChannel gSequenceChannelNone = { 0 };
+struct AudioListItem gLayerFreeList = { 0 };
+struct NotePool gNoteFreeLists = { 0 };
 
 #ifdef VERSION_SH
 struct AudioBankSample *D_SH_8034EA88[0x80];
@@ -77,13 +73,13 @@ OSMesgQueue gUnkQueue2;
 OSMesg gUnkMesgBufs2[0x10];
 #endif
 
-OSMesgQueue gCurrAudioFrameDmaQueue;
+OSMesgQueue gCurrAudioFrameDmaQueue = { 0 };
 OSMesg gCurrAudioFrameDmaMesgBufs[AUDIO_FRAME_DMA_QUEUE_SIZE] = { 0 };
 OSIoMesg gCurrAudioFrameDmaIoMesgBufs[AUDIO_FRAME_DMA_QUEUE_SIZE] = { 0 };
 
-OSMesgQueue gAudioDmaMesgQueue;
-OSMesg gAudioDmaMesg;
-OSIoMesg gAudioDmaIoMesg;
+OSMesgQueue gAudioDmaMesgQueue = { 0 };
+OSMesg gAudioDmaMesg = { 0 };
+OSIoMesg gAudioDmaIoMesg = { 0 };
 
 // increased from defaults to allow more sounds to play
 #define SAMPLE_DMA_COUNT 0x100

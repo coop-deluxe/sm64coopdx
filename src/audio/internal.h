@@ -251,9 +251,6 @@ struct AudioBank
 
 struct CtlEntry
 {
-#ifndef VERSION_SH
-    u8 unused;
-#endif
     u8 numInstruments;
     u8 numDrums;
 #ifdef VERSION_SH

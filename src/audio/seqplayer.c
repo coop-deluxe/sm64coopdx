@@ -203,14 +203,9 @@ void sequence_channel_disable(struct SequenceChannel *seqChannel) {
 }
 
 struct SequenceChannel *allocate_sequence_channel(void) {
-    for (u32 i = 0; i < ARRAY_COUNT(gSequenceChannels); i++) {
-        if (gSequenceChannels[i].seqPlayer == NULL) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-            return &gSequenceChannels[i];
-#else
-            return gSequenceChannels + i;
-#endif
-        }
+    for (u32 i = 0; i < SEQUENCE_CHANNELS; i++) {
+        if (gSequenceChannels[i].seqPlayer != NULL) { continue; }
+        return &gSequenceChannels[i];
     }
 
     LOG_ERROR("RAN OUT OF SEQUENCE CHANNELS FOR ALLOCATION!");
@@ -277,74 +272,71 @@ void sequence_player_disable_channels(struct SequencePlayer *seqPlayer, u16 chan
     }
 }
 
-void sequence_player_init_channels_extended(struct SequencePlayer* seqPlayer, u64 channelBitsUpper, u64 channelBitsLower) {
+void sequence_player_init_channels_extended(struct SequencePlayer* seqPlayer, u16 set, u64 channelBits) {
     if (!seqPlayer) { return; }
-    u64 channelBits = channelBitsLower;
-    LOG_DEBUG("Enabling channels (extended) with corresponding bits %llX", channelBits);
-
-    for (u32 i = 0; i < CHANNELS_MAX; i++) {
-        if (i == sizeof(u64) * 8) {
-            channelBits = channelBitsUpper;
+    
+    u32 i = set * 64;
+    if (i >= CHANNELS_MAX) {
+        LOG_WARN("Unable to initialize any channels, The start point of %x is past the max amount of channels %x. [Set %x]", i, CHANNELS_MAX, set);
+        return;
+    }
+    
+    for (; i < CHANNELS_MAX; i++) {
+        if (!(channelBits & 1)) { goto initialize_continue; }
+        
+        struct SequenceChannel* seqChannel = seqPlayer->channels[i];
+        if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == TRUE && seqChannel->seqPlayer == seqPlayer) {
+            sequence_channel_disable(seqChannel);
+            seqChannel->seqPlayer = NULL;
         }
-
-        if (channelBits & 1) {
-            struct SequenceChannel* seqChannel = seqPlayer->channels[i];
-            if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == TRUE && seqChannel->seqPlayer == seqPlayer) {
-                sequence_channel_disable(seqChannel);
-                seqChannel->seqPlayer = NULL;
-            }
-            seqChannel = allocate_sequence_channel();
-            if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == FALSE) {
-                eu_stubbed_printf_0("Audio:Track:Warning: No Free Notetrack\n");
-                gAudioErrorFlags = i + 0x10000;
-                seqPlayer->channels[i] = seqChannel;
-            } else {
-                sequence_channel_init(seqChannel);
-                seqPlayer->channels[i] = seqChannel;
-                seqChannel->seqPlayer = seqPlayer;
-                seqChannel->bankId = seqPlayer->defaultBank[0];
-                seqChannel->muteBehavior = seqPlayer->muteBehavior;
-                seqChannel->noteAllocPolicy = seqPlayer->noteAllocPolicy;
-            }
-
-            LOG_DEBUG("Tried to enable channel (extended) %i with result of validity %u.", i, IS_SEQUENCE_CHANNEL_VALID(seqChannel));
+        seqChannel = allocate_sequence_channel();
+        if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == FALSE) {
+            // Nintendo seems to refer to what we refer to what we call channels as notetracks.
+            // I wonder if they saw channels as tracks in general then?
+            LOG_WARN("No free channels available, Unable to initialize channel %x", i);
+            gAudioErrorFlags = i + 0x10000;
+            seqPlayer->channels[i] = seqChannel;
+            goto initialize_continue;
         }
+        
+        sequence_channel_init(seqChannel);
+        seqPlayer->channels[i] = seqChannel;
+        seqChannel->seqPlayer = seqPlayer;
+        seqChannel->bankId = seqPlayer->defaultBank[0];
+        seqChannel->muteBehavior = seqPlayer->muteBehavior;
+        seqChannel->noteAllocPolicy = seqPlayer->noteAllocPolicy;
+        LOG_DEBUG("Initialized channel %x.", i);
 
-        LOG_DEBUG("Checked channel (extended) %i for enable with bit %llu.", i, channelBits & 1);
-
-#ifdef VERSION_EU
-        channelBits = channelBits >> 1;
-#else
+initialize_continue:
         channelBits >>= 1;
-#endif
     }
 }
 
-void sequence_player_disable_channels_extended(struct SequencePlayer* seqPlayer, u64 channelBitsUpper, u64 channelBitsLower) {
+void sequence_player_disable_channels_extended(struct SequencePlayer* seqPlayer, u16 set, u64 channelBits) {
     if (!seqPlayer) { return; }
-    u64 channelBits = channelBitsLower;
-    LOG_DEBUG("Disabling channels (extended) with corresponding bits %llX", channelBits);
+    
+    u32 i = set * 64;
+    if (i >= CHANNELS_MAX) {
+        LOG_WARN("Unable to disable any channels, The start point of %x is past the max amount of channels %x. [Set %x]", i, CHANNELS_MAX, set);
+        return;
+    }
 
-    for (u32 i = 0; i < CHANNELS_MAX; i++) {
-        if (i == sizeof(u64) * 8) {
-            channelBits = channelBitsUpper;
+    for (; i < CHANNELS_MAX; i++) {
+        if (!(channelBits & 1)) { goto disable_continue; }
+        
+        struct SequenceChannel* seqChannel = seqPlayer->channels[i];
+        if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == FALSE) { goto disable_continue; }
+        
+        if (seqChannel->seqPlayer == seqPlayer) {
+            sequence_channel_disable(seqChannel);
+            seqChannel->seqPlayer = NULL;
         }
+        seqPlayer->channels[i] = &gSequenceChannelNone;
 
-        if (channelBits & 1) {
-            struct SequenceChannel* seqChannel = seqPlayer->channels[i];
-            if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == TRUE) {
-                if (seqChannel->seqPlayer == seqPlayer) {
-                    sequence_channel_disable(seqChannel);
-                    seqChannel->seqPlayer = NULL;
-                }
-                seqPlayer->channels[i] = &gSequenceChannelNone;
-            }
-        }
-#ifdef VERSION_EU
-        channelBits = channelBits >> 1;
-#else
+        LOG_DEBUG("Disabled channel %x.", i);
+        
+disable_continue:
         channelBits >>= 1;
-#endif
     }
 }
 
@@ -538,6 +530,16 @@ s16 m64_read_s16(struct M64ScriptState *state) {
     return ret;
 }
 
+u16 m64_read_u16(struct M64ScriptState *state) {
+#ifdef DEVELOPMENT
+    assert(state != NULL);
+    assert(state->pc != NULL);
+#endif
+    u16 ret = *(state->pc++) << 8;
+    ret = *(state->pc++) | ret;
+    return ret;
+}
+
 u16 m64_read_compressed_u16(struct M64ScriptState *state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
@@ -564,6 +566,19 @@ s32 m64_read_s32(struct M64ScriptState* state) {
     return ret;
 }
 
+u32 m64_read_u32(struct M64ScriptState* state) {
+#ifdef DEVELOPMENT
+    assert(state != NULL);
+    assert(state->pc != NULL);
+#endif
+    u32 ret = 0;
+    ret = ((*(state->pc++) << 24)) | ret;
+    ret = ((*(state->pc++) << 16)) | ret;
+    ret = ((*(state->pc++) <<  8)) | ret;
+    ret = ((*(state->pc++) <<  0)) | ret;
+    return ret;
+}
+
 s64 m64_read_s64(struct M64ScriptState* state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
@@ -578,6 +593,23 @@ s64 m64_read_s64(struct M64ScriptState* state) {
     ret = (((u64)*(state->pc++)) << 16) | ret;
     ret = (((u64)*(state->pc++)) <<  8) | ret;
     ret = (((u64)*(state->pc++)) <<  0) | ret;
+    return ret;
+}
+
+u64 m64_read_u64(struct M64ScriptState* state) {
+#ifdef DEVELOPMENT
+    assert(state != NULL);
+    assert(state->pc != NULL);
+#endif
+    u64 ret = 0;
+    ret = ((*(state->pc++)) << 56) | ret;
+    ret = ((*(state->pc++)) << 48) | ret;
+    ret = ((*(state->pc++)) << 40) | ret;
+    ret = ((*(state->pc++)) << 32) | ret;
+    ret = ((*(state->pc++)) << 24) | ret;
+    ret = ((*(state->pc++)) << 16) | ret;
+    ret = ((*(state->pc++)) <<  8) | ret;
+    ret = ((*(state->pc++)) <<  0) | ret;
     return ret;
 }
 
@@ -1818,7 +1850,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
                         
                     case 0xee:
-                        cmd = m64_read_u8(state) + 0x80;
+                        cmd = m64_read_u8(state) + 128;
                         seqChannel->freqScale = unk_sh_data_1[cmd];
                         seqChannel->changes.as_bitfields.freqScale = TRUE;
                         break;
@@ -1837,12 +1869,14 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         seqChannel->vibratoRateStart = 0;
                         seqChannel->vibratoRateChangeDelay = 0;
                         seqChannel->freqScale = 1.0f;
+                        seqChannel->changes.as_bitfields.freqScale = TRUE; // Bugfix: This a fix to a bug pointed out by CodeRabbit. It's not normally fixed in the original game.
                         break;
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
                     case 0xeb: // chan_setbankandinstr
                         cmd = m64_read_u8(state);
+                        temp = m64_read_u8(state); // Instrument ID
                         // Switch to the cmd's (0-indexed) bank in this sequence's
                         // bank set. Note that in the binary format (not in the JSON!)
                         // the banks are listed backwards, so we counts from the back.
@@ -1861,7 +1895,8 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         } else {
                             eu_stubbed_printf_1("SUB:ERR:BANK %d NOT CACHED.\n", cmd);
                         }
-                        // fallthrough
+                        set_instrument(seqChannel, (u8)temp);
+                        break;
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
@@ -1887,7 +1922,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 #endif
                         break;
                         
-                    case 0xe8:
+                    case 0xe8: // chan_setsettings
                         seqChannel->muteBehavior = m64_read_u8(state);
                         seqChannel->noteAllocPolicy = m64_read_u8(state);
                         seqChannel->notePriority = m64_read_u8(state);
@@ -1899,7 +1934,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         seqChannel->changes.as_bitfields.pan = TRUE;
                         break;
                         
-                    case 0xe7:
+                    case 0xe7: // chan_setsettings_embedded
                         temp16 = m64_read_s16(state);
                         seqData = seqPlayer->seqData + temp16;
                         seqChannel->muteBehavior = *seqData++;
@@ -2074,9 +2109,14 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
                         
 #ifdef VERSION_SH
-                    case 0xcf:
-                        temp16 = m64_read_s16(state);
-                        seqData = seqPlayer->seqData + temp16;
+                    case 0xcf: // ???
+                        // This takes a offset and then writes two bytes into 
+                        // the sequence data at the offset from seqChannel->unkC8.
+                        // seqChannel->unkC8 is written in a couple of different spots. 
+                        // But also from 0xce which is right below this. 
+                        // Is this just chan_writeseq16?
+                        temp16 = m64_read_s16(state); // Offset
+                        seqData = &seqPlayer->seqData[temp16];
                         seqData[0] = (seqChannel->unkC8 >> 8) & 0xffff;
                         seqData[1] = (seqChannel->unkC8) & 0xffff;
                         break;
@@ -2116,9 +2156,9 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
                         
                     case 0xc7: // chan_writeseq; write to sequence data (!)
-                        cmd = m64_read_u8(state);
-                        seqData = seqPlayer->seqData + m64_read_s16(state);
-                        *seqData = (u8)value + cmd;
+                        cmd = m64_read_u8(state); // Value
+                        temp16 = m64_read_s16(state); // Offset
+                        seqPlayer->seqData[temp16] = (u8)(value + cmd);
                         break;
                         
                     case 0xc6: // chan_setbank; switch bank within set
@@ -2217,7 +2257,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         
                     case 0xb0:
                         temp16 = m64_read_s16(state);
-                        seqData = seqPlayer->seqData + temp16;
+                        seqData = &seqPlayer->seqData[temp16];
                         seqChannel->filter = (s16 *) (seqData);
                         break;
 #endif
@@ -2227,7 +2267,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                 if (cmd >= 0x80) {
                     loBits = cmd & 7;
                     switch (cmd & 0xf8) {
-                        case 0x80:
+                        case 0x80: // chan_testlayerfinished
                             if (loBits >= LAYERS_MAX) break;
                             if (seqChannel->layers[loBits] != NULL) {
                                 value = seqChannel->layers[loBits]->finished;
@@ -2236,7 +2276,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                             }
                             break;
 
-                        case 0x88:
+                        case 0x88: // chan_setlayer
                             temp16 = m64_read_s16(state);
                             if (seq_channel_set_layer(seqChannel, loBits) == 0) {
                                 if (1) {}
@@ -2244,11 +2284,11 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                             }
                             break;
 
-                        case 0x90:
+                        case 0x90: // chan_freelayer
                             seq_channel_layer_free(seqChannel, loBits);
                             break;
 
-                        case 0x98:
+                        case 0x98: // chan_dynsetlayer
                             if (value != -1 && seq_channel_set_layer(seqChannel, loBits) != -1) {
                                 seqData = (*seqChannel->dynTable)[value];
                                 temp16 = ((seqData[0] << 8) + seqData[1]);
@@ -2262,7 +2302,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 
                 switch (cmd & 0xf0) {
 #ifdef VERSION_SH
-                    case 0x00:
+                    case 0x00: // chan_delayshort
                         seqChannel->delay = loBits;
                         goto out;
 
@@ -2317,9 +2357,6 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                     case 0x90: // chan_setlayer
                         temp16 = m64_read_s16(state);
                         if (seq_channel_set_layer(seqChannel, loBits) == 0) {
-#ifdef VERSION_EU
-                            if (1) {}
-#endif
                             if (loBits < LAYERS_MAX) {
                                 seqChannel->layers[loBits]->scriptState.pc = seqPlayer->seqData + temp16;
                             }
@@ -2566,6 +2603,27 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
 #endif
                         state->pc = seqPlayer->seqData + u16v;
                         break;
+                        
+                    case 0xfb: // seq_jump
+                        u16v = m64_read_s16(state);
+                        state->pc = seqPlayer->seqData + u16v;
+                        break;
+                        
+                    case 0xfa: // seq_beqz; jump if == 0
+                        u16v = m64_read_s16(state);
+                        if (value != 0) {
+                            break;
+                        }
+                        state->pc = seqPlayer->seqData + u16v;
+                        break;
+                        
+                    case 0xf9: // seq_bltz; jump if < 0
+                        u16v = m64_read_s16(state);
+                        if (value >= 0) {
+                            break;
+                        }
+                        state->pc = seqPlayer->seqData + u16v;
+                        break;
 
                     case 0xf8: // seq_loop; loop start, N iterations (or 256 if N = 0)
                         if (state->depth >= 4) {
@@ -2579,7 +2637,7 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                         state->depth++, state->stack[state->depth - 1] = state->pc;
 #endif
                         break;
-
+                        
                     case 0xf7: // seq_loopend
                         state->remLoopIters[state->depth - 1]--;
                         if (state->remLoopIters[state->depth - 1] != 0) {
@@ -2588,33 +2646,32 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                             state->depth--;
                         }
                         break;
-
-                    case 0xfb: // seq_jump
-                    case 0xfa: // seq_beqz; jump if == 0
-                    case 0xf9: // seq_bltz; jump if < 0
+                        
                     case 0xf5: // seq_bgez; jump if >= 0
                         u16v = m64_read_s16(state);
-                        if (cmd == 0xfa && value != 0) {
-                            break;
-                        }
-                        if (cmd == 0xf9 && value >= 0) {
-                            break;
-                        }
-                        if (cmd == 0xf5 && value < 0) {
+                        if (value < 0) {
                             break;
                         }
                         state->pc = seqPlayer->seqData + u16v;
                         break;
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
-                    case 0xf4:
-                    case 0xf3:
-                    case 0xf2:
+                    case 0xf4: // seq_jump_rel
                         temp = m64_read_u8(state);
-                        if (cmd == 0xf3 && value != 0) {
+                        state->pc += (s8) temp;
+                        break;
+                        
+                    case 0xf3: // seq_beqz_rel; jump if == 0
+                        temp = m64_read_u8(state);
+                        if (value != 0) {
                             break;
                         }
-                        if (cmd == 0xf2 && value >= 0) {
+                        state->pc += (s8) temp;
+                        break;
+                        
+                    case 0xf2: // seq_bltz_rel; jump if < 0
+                        temp = m64_read_u8(state);
+                        if (value >= 0) {
                             break;
                         }
                         state->pc += (s8) temp;
@@ -2664,8 +2721,6 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                         if (seqPlayer->tempo > gTempoInternalToExternal) {
                             seqPlayer->tempo = gTempoInternalToExternal;
                         }
-
-                        //if (cmd){}
 
                         if ((s16) seqPlayer->tempo <= 0) {
                             seqPlayer->tempo = 1;
@@ -2747,7 +2802,7 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
-                    case 0xd9:
+                    case 0xd9: // seq_changevolscale
                         temp = m64_read_u8(state);
                         seqPlayer->fadeVolumeScale = (s8) temp / 127.0f;
                         break;
@@ -2761,25 +2816,6 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                     case 0xd6: // seq_disablechannels
                         u16v = m64_read_s16(state);
                         sequence_player_disable_channels(seqPlayer, u16v);
-                        break;
-
-                    case 0xc1: // seq_initchannels_extended
-                        u64v = m64_read_s64(state);
-#ifdef BITS_32
-                        if (u64v == 0xb33f) {
-                            m64_read_s64(state);
-                            sequence_player_init_channels_extended(seqPlayer, u64v, 0xffffffffffffffff);
-                        } else {
-                            sequence_player_init_channels_extended(seqPlayer, 0x0, m64_read_s64(state));
-                        }
-#else
-                        sequence_player_init_channels_extended(seqPlayer, u64v, m64_read_s64(state));
-#endif
-                        break;
-
-                    case 0xc0: // seq_disablechannels_extended
-                        u64v = m64_read_s64(state);
-                        sequence_player_disable_channels_extended(seqPlayer, u64v, m64_read_s64(state));
                         break;
 
                     case 0xd5: // seq_setmutescale
@@ -2796,14 +2832,15 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                         break;
 
                     case 0xd2: // seq_setshortnotevelocitytable
+                        u16v = m64_read_s16(state); // Offset
+                        tempPtr = &seqPlayer->seqData[u16v]; // Pointer to Table
+                        seqPlayer->shortNoteVelocityTable = tempPtr;
+                        break;
+                        
                     case 0xd1: // seq_setshortnotedurationtable
-                        u16v = m64_read_s16(state);
-                        tempPtr = seqPlayer->seqData + u16v;
-                        if (cmd == 0xd2) {
-                            seqPlayer->shortNoteVelocityTable = tempPtr;
-                        } else {
-                            seqPlayer->shortNoteDurationTable = tempPtr;
-                        }
+                        u16v = m64_read_s16(state); // Offset
+                        tempPtr = &seqPlayer->seqData[u16v]; // Pointer to Table
+                        seqPlayer->shortNoteDurationTable = tempPtr;
                         break;
 
                     case 0xd0: // seq_setnoteallocationpolicy
@@ -2815,11 +2852,7 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                         break;
 
                     case 0xc9: // seq_bitand
-#if defined(VERSION_EU) || defined(VERSION_SH)
                         value &= m64_read_u8(state);
-#else
-                        value = m64_read_u8(state) & value;
-#endif
                         break;
 
                     case 0xc8: // seq_subtract
@@ -2827,16 +2860,29 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                         break;
 
 #ifdef VERSION_SH
-                    case 0xc7:
-                        temp = m64_read_u8(state);
-                        u16v = m64_read_s16(state);
-                        seqPlayer->seqData[u16v] = (u8) value + temp;
+                    case 0xc7: // seq_write; write to sequence data (!)
+                        // This matches chan_writeseq and even matches the command code.
+                        temp = m64_read_u8(state); // Value
+                        u16v = m64_read_s16(state); // Offset
+                        seqPlayer->seqData[u16v] = (u8)(value + temp);
                         break;
 
                     case 0xc6:
                         seqPlayer->unkSh = TRUE;
                         break;
 #endif
+
+                    case 0xc1: // seq_initchannels_extended
+                        u16v = m64_read_u16(state);
+                        u64v = m64_read_u64(state);
+                        sequence_player_init_channels_extended(seqPlayer, u16v, u64v);
+                        break;
+
+                    case 0xc0: // seq_disablechannels_extended
+                        u16v = m64_read_u16(state);
+                        u64v = m64_read_u64(state);
+                        sequence_player_disable_channels_extended(seqPlayer, u16v, u64v);
+                        break;
 
                     default:
                         eu_stubbed_printf_1("Group:Undefine upper C0h command (%x)\n", cmd);
@@ -2885,14 +2931,14 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                         break;
                     case 0x90: // seq_startchannel
                         u16v = m64_read_s16(state);
-                        sequence_channel_enable(seqPlayer, loBits, seqPlayer->seqData + u16v);
+                        sequence_channel_enable(seqPlayer, loBits, &seqPlayer->seqData[u16v]);
                         break;
                     case 0xa0:
                         break;
                     case 0xb0: // seq_startchannel_extended
                         u8v = m64_read_u8(state);
                         u16v = m64_read_s16(state);
-                        sequence_channel_enable(seqPlayer, u8v, seqPlayer->seqData + u16v);
+                        sequence_channel_enable(seqPlayer, u8v, &seqPlayer->seqData[u16v]);
                         break;
 #if !defined(VERSION_EU) && !defined(VERSION_SH)
                     case 0xd8: // (this makes no sense)
@@ -2987,16 +3033,11 @@ void init_sequence_player(u32 player) {
 
 void init_sequence_players(void) {
     // Initialization function, called from audio_init
-    s32 i, j;
 
-    for (i = 0; i < ARRAY_COUNT(gSequenceChannels); i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(gSequenceChannels); i++) {
         gSequenceChannels[i].seqPlayer = NULL;
         gSequenceChannels[i].enabled = FALSE;
-#if defined(VERSION_JP) || defined(VERSION_US)
-    }
-
-    for (i = 0; i < ARRAY_COUNT(gSequenceChannels); i++) {
-#endif
+        
         // @bug Size of wrong array. Zeroes out second half of gSequenceChannels[0],
         // all of gSequenceChannels[1..31], and part of gSequenceLayers[0].
         // However, this is only called at startup, so it's harmless.
@@ -3005,20 +3046,20 @@ void init_sequence_players(void) {
 #else
 #define LAYERS_SIZE ARRAY_COUNT(gSequenceLayers)
 #endif
-        for (j = 0; j < LAYERS_SIZE; j++) {
+        for (s32 j = 0; j < LAYERS_SIZE; j++) {
             gSequenceChannels[i].layers[j] = NULL;
         }
     }
 
     init_layer_freelist();
 
-    for (i = 0; i < ARRAY_COUNT(gSequenceLayers); i++) {
+    for (s32 i = 0; i < ARRAY_COUNT(gSequenceLayers); i++) {
         gSequenceLayers[i].seqChannel = NULL;
         gSequenceLayers[i].enabled = FALSE;
     }
 
-    for (i = 0; i < SEQUENCE_PLAYERS; i++) {
-        for (j = 0; j < CHANNELS_MAX; j++) {
+    for (s32 i = 0; i < SEQUENCE_PLAYERS; i++) {
+        for (s32 j = 0; j < CHANNELS_MAX; j++) {
             gSequencePlayers[i].channels[j] = &gSequenceChannelNone;
         }
 

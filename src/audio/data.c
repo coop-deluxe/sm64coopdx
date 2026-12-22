@@ -424,10 +424,10 @@ f32 gPitchBendFrequencyScale[256] = {
     1.873209f, 1.883461f, 1.893768f, 1.904132f, 1.914553f, 1.925031f, 1.935567f, 1.946159f, 1.956810f,
     1.967520f, 1.978287f, 1.989114f, 2.0f
 };
-#endif
 
-#ifdef VERSION_SH
-f32 unk_sh_data_1[] = {
+// This has something to do with frequency scale, See 0xee for sequence channels in seqplayer.c.
+// I'm just not sure WHAT it does.
+f32 unk_sh_data_1[256] = {
   0.890899f,  0.890899f,  0.89171f,   0.892521f,  0.893333f,  0.894146f,  0.89496f,   0.895774f,
   0.89659f,   0.897406f,  0.898222f,  0.89904f,   0.899858f,  0.900677f,  0.901496f,  0.902317f,
   0.903138f,  0.90396f,   0.904783f,  0.905606f,  0.90643f,   0.907255f,  0.908081f,  0.908907f,

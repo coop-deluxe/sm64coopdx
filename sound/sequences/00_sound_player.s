@@ -1,4 +1,5 @@
 .include "seq_macros.inc"
+
 .section .rodata
 .align 0
 sequence_start:
@@ -19,11 +20,8 @@ seq_setmutescale 0
 .endif
 seq_settempo 120
 
-.ifdef BITS_32
-  seq_initchannels_extended 0xb33f, 0x0
-.else
-  seq_initchannels_extended 0xffffffffffffffff, 0xffffffffffffffff
-.endif
+seq_initchannels_extended 0, 0xffffffffffffffff
+seq_initchannels_extended 1, 0xffffffffffffffff
 
 # SOUND_BANK_ACTION
 seq_startchannel_extended 0, .channel0

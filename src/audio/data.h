@@ -129,7 +129,7 @@ extern u32 gAudioRandom;
 #define AUDIO_HEAP_SIZE (AUDIO_HEAP_BASE + EXT_AUDIO_HEAP_SIZE)
 
 #ifdef VERSION_SH
-extern f32 unk_sh_data_1[];
+extern f32 unk_sh_data_1[256];
 
 extern volatile u32 gAudioLoadLockSH;
 
