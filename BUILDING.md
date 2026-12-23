@@ -59,7 +59,7 @@ sudo pacman -S base-devel glibc linux-api-headers python glew zlib libglvnd curl
 ### macOS
 
 ```sh
-brew install make gcc pkg-config sdl3 glew coreutils
+brew install make pkg-config sdl3 glew
 ```
 
 ## Compilation
@@ -75,7 +75,7 @@ make -j$(nproc)
 ### macOS
 
 ```sh
-gmake -j$(nproc)
+gmake -j$(sysctl -n hw.ncpu)
 ```
 
 ---
