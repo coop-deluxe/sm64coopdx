@@ -249,12 +249,14 @@ void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeByte
     // remember to synchronize this extra field
     struct SyncObject* so = sync_object_get(o->oSyncID);
     if (!so) { return; }
-    u32 index = so->syncFieldCount++;
+
     if (so->syncFieldCount >= MAX_SYNC_OBJECT_FIELDS) {
-        so->syncFieldCount = MAX_SYNC_OBJECT_FIELDS - 1;
         LOG_ERROR("Sync Object %u tried to set too many sync fields!", o->oSyncID);
         return;
     }
+
+    u32 index = so->syncFieldCount++;
+
     so->syncFields[index] = field;
     so->syncFieldsSizeBytes[index] = sizeBytes;
 }
