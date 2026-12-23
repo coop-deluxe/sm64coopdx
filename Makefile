@@ -656,12 +656,7 @@ ifeq ($(WINDOWS_BUILD),1) # fixes compilation in MXE on Linux and WSL
   OBJCOPY := objcopy
   OBJDUMP := $(CROSS)objdump
 else ifeq ($(OSX_BUILD),1)
-  OSX_GCC_VER = $(shell find $(BREW_PREFIX)/bin/gcc* | grep -oE '[[:digit:]]+' | sort -n | uniq | tail -1)
-  # if we couldn't find a gcc ver, default to 9
-  ifeq ($(OSX_GCC_VER),)
-    OSX_GCC_VER = 9
-  endif
-  CPP := cpp-$(OSX_GCC_VER) -P
+  CPP := clang -E -P -x c
   OBJDUMP := i686-w64-mingw32-objdump
   OBJCOPY := i686-w64-mingw32-objcopy
 else ifeq ($(TARGET_N64),0) # Linux & other builds
