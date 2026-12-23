@@ -3036,7 +3036,6 @@
 | maxSyncDistance | `number` |  |
 | owned | `boolean` | read-only |
 | randomSeed | `integer` | read-only |
-| fullObjectSync | `boolean` |  |
 | syncDeathEvent | `boolean` |  |
 | minUpdateRate | `number` |  |
 | maxUpdateRate | `number` |  |

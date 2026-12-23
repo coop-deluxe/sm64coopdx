@@ -390,7 +390,7 @@ structs_excluded = [
 
 # For each struct, expose only these fields
 structs_fields_whitelist = { "__name__": "structs_fields_whitelist",
-    "SyncObject": [ "^id$", "^o$", "syncMode", "maxSyncDistance", "owned", "randomSeed", "fullObjectSync", "syncDeathEvent", "minUpdateRate", "maxUpdateRate" ]
+    "SyncObject": [ "^id$", "^o$", "syncMode", "maxSyncDistance", "owned", "randomSeed", "syncDeathEvent", "minUpdateRate", "maxUpdateRate" ]
 }
 
 # For each struct, do not expose these fields
@@ -446,7 +446,7 @@ structs_fields_types = {
 # For each struct, specify which fields are mutable (read and write)
 structs_fields_mutable = {
     "NetworkPlayer": [ "overrideModelIndex", "overridePalette", "overridePaletteIndex" ],
-    "SyncObject": [ "maxSyncDistance", "fullObjectSync", "syncDeathEvent", "minUpdateRate", "maxUpdateRate" ]
+    "SyncObject": [ "maxSyncDistance", "syncDeathEvent", "minUpdateRate", "maxUpdateRate" ]
 }
 
 # For each struct, specify which fields are immutable (read-only)

@@ -2288,7 +2288,6 @@
 --- @field public maxSyncDistance number
 --- @field public owned boolean
 --- @field public randomSeed integer
---- @field public fullObjectSync boolean
 --- @field public syncDeathEvent boolean
 --- @field public minUpdateRate number
 --- @field public maxUpdateRate number

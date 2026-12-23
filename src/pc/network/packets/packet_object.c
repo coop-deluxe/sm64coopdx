@@ -163,28 +163,18 @@ static struct SyncObject* packet_read_object_header(struct Packet* p, u8* fromLo
 
 static void packet_write_object_full_sync(struct Packet* p, struct Object* o) {
     struct SyncObject* so = sync_object_get(o->oSyncID);
-    if (!so) { return; }
+    if (!so || !so->fullObjectSync) { return; }
 
-    u8 fullSync = so->fullObjectSync;
-    packet_write(p, &fullSync, sizeof(u8));
-
-    if (fullSync) {
-        // write all of raw data
-        packet_write(p, o->rawData.asU32, sizeof(u32) * OBJECT_NUM_FIELDS);
-    }
+    // write all of raw data
+    packet_write(p, o->rawData.asU32, sizeof(u32) * OBJECT_NUM_FIELDS);
 }
 
 static void packet_read_object_full_sync(struct Packet* p, struct Object* o) {
     struct SyncObject* so = sync_object_get(o->oSyncID);
-    if (!so) { return; }
+    if (!so || !so->fullObjectSync) { return; }
 
-    u8 fullSync = 0;
-    packet_read(p, &fullSync, sizeof(u8));
-
-    if (fullSync) {
-        // read all of raw data
-        packet_read(p, o->rawData.asU32, sizeof(u32) * OBJECT_NUM_FIELDS);
-    }
+    // read all of raw data
+    packet_read(p, o->rawData.asU32, sizeof(u32) * OBJECT_NUM_FIELDS);
 }
 
 // ----- sync fields ----- //

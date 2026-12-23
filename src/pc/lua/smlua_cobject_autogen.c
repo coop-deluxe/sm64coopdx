@@ -2648,9 +2648,8 @@ static struct LuaObjectField sSurfaceFields[LUA_SURFACE_FIELD_COUNT] = {
     { "vertex3",           LVT_COBJECT,   offsetof(struct Surface, vertex3),           true,  LOT_VEC3S  },
 };
 
-#define LUA_SYNC_OBJECT_FIELD_COUNT 10
+#define LUA_SYNC_OBJECT_FIELD_COUNT 9
 static struct LuaObjectField sSyncObjectFields[LUA_SYNC_OBJECT_FIELD_COUNT] = {
-    { "fullObjectSync",  LVT_BOOL,      offsetof(struct SyncObject, fullObjectSync),  false, LOT_NONE   },
     { "id",              LVT_U32,       offsetof(struct SyncObject, id),              true,  LOT_NONE   },
     { "maxSyncDistance", LVT_F32,       offsetof(struct SyncObject, maxSyncDistance), false, LOT_NONE   },
     { "maxUpdateRate",   LVT_F32,       offsetof(struct SyncObject, maxUpdateRate),   false, LOT_NONE   },
