@@ -99,6 +99,11 @@ static struct SyncObject* packet_read_object_header(struct Packet* p, u8* fromLo
         return NULL;
     }
 
+    if (so->forgetting) {
+        LOG_INFO("ignored packet for forgotten sync object %u", syncId);
+        return NULL;
+    }
+
     // extract object, sanity check
     struct Object* o = so->o;
     if (o == NULL) {
@@ -172,86 +177,46 @@ static void packet_read_object_full_sync(struct Packet* p, struct Object* o) {
     packet_read(p, o->rawData.asU32, sizeof(u32) * OBJECT_NUM_FIELDS);
 }
 
-// ----- standard fields ----- //
+// ----- sync fields ----- //
 
-static void packet_write_object_standard_fields(struct Packet* p, struct Object* o) {
+static void packet_write_object_sync_fields(struct Packet* p, struct Object* o) {
     struct SyncObject* so = sync_object_get(o->oSyncID);
     if (!so) { return; }
-    if (so->fullObjectSync) { return; }
-    if (so->maxSyncDistance == SYNC_DISTANCE_ONLY_DEATH) { return; }
-    if (so->maxSyncDistance == SYNC_DISTANCE_ONLY_EVENTS) { return; }
-    if (!so->hasStandardFields) { return; }
-
-    // write the standard fields
-    packet_write(p, &o->oPosX, sizeof(u32) * 7);
-    packet_write(p, &o->oAction, sizeof(u32));
-    packet_write(p, &o->oPrevAction, sizeof(u32));
-    packet_write(p, &o->oSubAction, sizeof(u32));
-    packet_write(p, &o->oInteractStatus, sizeof(u32));
-    packet_write(p, &o->oHeldState, sizeof(u32));
-    packet_write(p, &o->oMoveAngleYaw, sizeof(u32));
-    packet_write(p, &o->oTimer, sizeof(u32));
-    packet_write(p, &o->activeFlags, sizeof(s16));
-    packet_write(p, &o->header.gfx.node.flags, sizeof(s16));
-    packet_write(p, &o->oIntangibleTimer, sizeof(s32));
-}
-
-static void packet_read_object_standard_fields(struct Packet* p, struct Object* o) {
-    struct SyncObject* so = sync_object_get(o->oSyncID);
-    if (!so) { return; }
-    if (so->fullObjectSync) { return; }
-    if (so->maxSyncDistance == SYNC_DISTANCE_ONLY_DEATH) { return; }
-    if (so->maxSyncDistance == SYNC_DISTANCE_ONLY_EVENTS) { return; }
-    if (!so->hasStandardFields) { return; }
-
-    // read the standard fields
-    packet_read(p, &o->oPosX, sizeof(u32) * 7);
-    packet_read(p, &o->oAction, sizeof(u32));
-    packet_read(p, &o->oPrevAction, sizeof(u32));
-    packet_read(p, &o->oSubAction, sizeof(u32));
-    packet_read(p, &o->oInteractStatus, sizeof(u32));
-    packet_read(p, &o->oHeldState, sizeof(u32));
-    packet_read(p, &o->oMoveAngleYaw, sizeof(u32));
-    packet_read(p, &o->oTimer, sizeof(u32));
-    packet_read(p, &o->activeFlags, sizeof(u16));
-    packet_read(p, &o->header.gfx.node.flags, sizeof(s16));
-    packet_read(p, &o->oIntangibleTimer, sizeof(s32));
-}
-
-// ----- extra fields ----- //
-
-static void packet_write_object_extra_fields(struct Packet* p, struct Object* o) {
-    struct SyncObject* so = sync_object_get(o->oSyncID);
-    if (!so) { return; }
-    if (so->maxSyncDistance == SYNC_DISTANCE_ONLY_DEATH) { return; }
+    if (so->syncMode == SYNC_MODE_ONLY_DEATH) { return; }
 
     // write the count
-    packet_write(p, &so->extraFieldCount, sizeof(u8));
+    packet_write(p, &so->syncFieldCount, sizeof(u8));
 
     // write the extra field
-    for (u8 i = 0; i < so->extraFieldCount; i++) {
-        SOFT_ASSERT(so->extraFields[i] != NULL);
-        packet_write(p, so->extraFields[i], so->extraFieldsSizeBytes[i]);
+    for (u8 i = 0; i < so->syncFieldCount; i++) {
+        SOFT_ASSERT(so->syncFields[i] != NULL);
+        packet_write(p, so->syncFields[i], so->syncFieldsSizeBytes[i]);
     }
 }
 
-static void packet_read_object_extra_fields(struct Packet* p, struct Object* o) {
+static void packet_read_object_sync_fields(struct Packet* p, struct Object* o) {
     struct SyncObject* so = sync_object_get(o->oSyncID);
     if (!so) { return; }
-    if (so->maxSyncDistance == SYNC_DISTANCE_ONLY_DEATH) { return; }
+    if (so->syncMode == SYNC_MODE_ONLY_DEATH) { return; }
 
     // read the count and sanity check
-    u8 extraFieldsCount = 0;
-    packet_read(p, &extraFieldsCount, sizeof(u8));
-    if (extraFieldsCount != so->extraFieldCount) {
-        LOG_ERROR("mismatching extra fields count");
-        return;
+    u8 syncFieldCount = 0;
+    packet_read(p, &syncFieldCount, sizeof(u8));
+    if (syncFieldCount != so->syncFieldCount) {
+        LOG_ERROR("mismatching sync fields count");
+
+        // still read the standard fields, if possible
+        if (so->syncMode == SYNC_MODE_STANDARD && syncFieldCount >= STANDARD_SYNC_FIELD_COUNT) {
+            syncFieldCount = STANDARD_SYNC_FIELD_COUNT;
+        } else {
+            return;
+        }
     }
 
-    // read the extra fields
-    for (u8 i = 0; i < extraFieldsCount; i++) {
-        SOFT_ASSERT(so->extraFields[i] != NULL);
-        packet_read(p, so->extraFields[i], so->extraFieldsSizeBytes[i]);
+    // read the fields
+    for (u8 i = 0; i < syncFieldCount; i++) {
+        SOFT_ASSERT(so->syncFields[i] != NULL);
+        packet_read(p, so->syncFields[i], so->syncFieldsSizeBytes[i]);
     }
 }
 
@@ -260,14 +225,14 @@ static void packet_read_object_extra_fields(struct Packet* p, struct Object* o) 
 static void packet_write_object_only_death(struct Packet* p, struct Object* o) {
     struct SyncObject* so = sync_object_get(o->oSyncID);
     if (!so) { return; }
-    if (so->maxSyncDistance != SYNC_DISTANCE_ONLY_DEATH) { return; }
+    if (so->syncMode != SYNC_MODE_ONLY_DEATH) { return; }
     packet_write(p, &o->activeFlags, sizeof(s16));
 }
 
 static void packet_read_object_only_death(struct Packet* p, struct Object* o) {
     struct SyncObject* so = sync_object_get(o->oSyncID);
     if (!so) { return; }
-    if (so->maxSyncDistance != SYNC_DISTANCE_ONLY_DEATH) { return; }
+    if (so->syncMode != SYNC_MODE_ONLY_DEATH) { return; }
     s16 activeFlags;
     packet_read(p, &activeFlags, sizeof(u16));
     if (activeFlags == ACTIVE_FLAG_DEACTIVATED) {
@@ -314,7 +279,7 @@ void network_send_object_to(u8 sendToLocalIndex, struct Object* o) {
         return;
     }
 
-    bool reliable = (o->activeFlags == ACTIVE_FLAG_DEACTIVATED || so->maxSyncDistance == SYNC_DISTANCE_ONLY_EVENTS);
+    bool reliable = (o->activeFlags == ACTIVE_FLAG_DEACTIVATED || so->syncMode == SYNC_MODE_ONLY_EVENTS);
     network_send_object_reliability_to(sendToLocalIndex, o, reliable);
 }
 
@@ -342,6 +307,7 @@ void network_send_object_reliability_to(u8 sendToLocalIndex, struct Object* o, b
         LOG_ERROR("tried to send null sync obj");
         return;
     }
+
     if (o != so->o) {
         LOG_ERROR("object mismatch for %d", syncId);
         return;
@@ -376,8 +342,7 @@ void network_send_object_reliability_to(u8 sendToLocalIndex, struct Object* o, b
     packet_init(&p, PACKET_OBJECT, reliable, PLMT_AREA);
     packet_write_object_header(&p, o);
     packet_write_object_full_sync(&p, o);
-    packet_write_object_standard_fields(&p, o);
-    packet_write_object_extra_fields(&p, o);
+    packet_write_object_sync_fields(&p, o);
     packet_write_object_only_death(&p, o);
 
     // check for object death
@@ -448,8 +413,7 @@ void network_receive_object(struct Packet* p) {
 
     // read the rest of the packet data
     packet_read_object_full_sync(p, o);
-    packet_read_object_standard_fields(p, o);
-    packet_read_object_extra_fields(p, o);
+    packet_read_object_sync_fields(p, o);
     packet_read_object_only_death(p, o);
 
     // deactivated
@@ -520,15 +484,18 @@ void network_update_objects(void) {
         if (!so->owned) { continue; }
 
         // check for 'only death' event
-        if (so->maxSyncDistance == SYNC_DISTANCE_ONLY_DEATH) {
+        if (so->syncMode == SYNC_MODE_ONLY_DEATH) {
             if (so->o->activeFlags != ACTIVE_FLAG_DEACTIVATED) { continue; }
             network_send_object(so->o);
             continue;
         }
 
+        // events-only objects are never synced periodically
+        if (so->syncMode == SYNC_MODE_ONLY_EVENTS) { continue; }
+
         // calculate the update rate
         float dist = player_distance(&gMarioStates[0], so->o);
-        if (so->maxSyncDistance != SYNC_DISTANCE_INFINITE && dist > so->maxSyncDistance) { continue; }
+        if (so->maxSyncDistance != 0 && dist > so->maxSyncDistance) { continue; }
         float updateRate = dist / 1000.0f;
         if (gMarioStates[0].heldObj == so->o) { updateRate = 0.33f; }
 

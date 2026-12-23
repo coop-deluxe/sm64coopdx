@@ -46,7 +46,7 @@ void jumping_box_free_update(void) {
 
 void bhv_jumping_box_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 500.0f);
+        sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 500.0f);
         sync_object_init_field(o, o->oJumpingBoxUnkF4);
     }
 

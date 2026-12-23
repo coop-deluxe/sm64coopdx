@@ -2281,6 +2281,17 @@
 --- @field public socId integer
 --- @field public object Object
 
+--- @class SyncObject
+--- @field public id integer
+--- @field public o Object
+--- @field public syncMode SyncMode
+--- @field public maxSyncDistance number
+--- @field public owned boolean
+--- @field public randomSeed integer
+--- @field public syncDeathEvent boolean
+--- @field public minUpdateRate number
+--- @field public maxUpdateRate number
+
 --- @class TextureInfo
 --- @field public texture Pointer_Texture
 --- @field public name string

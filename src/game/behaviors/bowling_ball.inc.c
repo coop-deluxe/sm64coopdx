@@ -179,7 +179,7 @@ void bhv_generic_bowling_ball_spawner_init(void) {
 
 void bhv_generic_bowling_ball_spawner_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     }
 
     struct Object *bowlingBall;
@@ -218,7 +218,7 @@ void bhv_generic_bowling_ball_spawner_loop(void) {
 
 void bhv_thi_bowling_ball_spawner_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     }
 
     struct Object *bowlingBall;
@@ -255,7 +255,7 @@ void bhv_bob_pit_bowling_ball_init(void) {
     o->oFriction = 1.0f;
     o->oBuoyancy = 2.0f;
 
-    struct SyncObject* so = sync_object_init(o, 5000.0f);
+    struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 5000.0f);
     if (so) {
         so->maxUpdateRate = 5.0f;
     }

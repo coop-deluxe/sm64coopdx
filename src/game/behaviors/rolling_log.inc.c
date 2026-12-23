@@ -8,7 +8,7 @@
 
 static void bhv_rolling_log_network_init(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, 4000.0f);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             sync_object_init_field(o, o->oAngleVelPitch);
             sync_object_init_field(o, o->oFaceAnglePitch);
@@ -147,7 +147,7 @@ void volcano_act_3(void) {
 
 void bhv_volcano_trap_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, 2000.0f);
+        struct SyncObject *so = sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 2000.0f);
         if (so) {
             sync_object_init_field(o, o->oRollingLogUnkF4);
             sync_object_init_field(o, o->oAngleVelPitch);

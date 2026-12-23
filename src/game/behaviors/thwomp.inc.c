@@ -56,7 +56,7 @@ void (*sGrindelThwompActions[])(void) = { grindel_thwomp_act_0, grindel_thwomp_a
 
 void bhv_grindel_thwomp_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oAction);
         sync_object_init_field(o, o->oPosY);
         sync_object_init_field(o, o->oThwompRandomTimer);

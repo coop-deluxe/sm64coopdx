@@ -24,7 +24,7 @@ static u8 boo_ignore_update(void) {
 }
 
 struct SyncObject* boo_sync_object_init(void) {
-    struct SyncObject *so = sync_object_init(o, 4000.0f);
+    struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (so == NULL) { return NULL; }
     so->ignore_if_true = boo_ignore_update;
     sync_object_init_field(o, o->oBooBaseScale);
@@ -855,7 +855,7 @@ void bhv_boo_with_cage_loop(void) {
 
 void bhv_merry_go_round_boo_manager_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oAction);
         sync_object_init_field(o, o->oMerryGoRoundBooManagerNumBoosSpawned);
     }

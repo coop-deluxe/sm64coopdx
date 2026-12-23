@@ -6734,13 +6734,13 @@ Checks if a surface has force
 <br />
 
 
-## sync_object_get_random_seed
+## sync_object_forget
 
 ### Description
-Retrieves the random seed of a sync object from its sync ID
+Stops syncing an object locally by removing its sync object
 
 ### Lua Example
-`local integerValue = sync_object_get_random_seed(syncId)`
+`sync_object_forget(syncId)`
 
 ### Parameters
 | Field | Type |
@@ -6748,10 +6748,106 @@ Retrieves the random seed of a sync object from its sync ID
 | syncId | `integer` |
 
 ### Returns
-- `integer`
+- None
 
 ### C Prototype
-`u16 sync_object_get_random_seed(u32 syncId);`
+`void sync_object_forget(u32 syncId);`
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object_init
+
+### Description
+Initializes a sync object with the given sync mode.
+
+### Lua Example
+`local syncObjectValue = sync_object_init(o, syncMode)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| o | [Object](structs.md#Object) |
+| syncMode | [enum SyncMode](constants.md#enum-SyncMode) |
+
+### Returns
+- [SyncObject](structs.md#SyncObject)
+
+### C Prototype
+`struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode);`
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object_init_with_distance
+
+### Description
+Initializes a sync object with a custom max sync distance
+
+### Lua Example
+`local syncObjectValue = sync_object_init_with_distance(o, syncMode, maxSyncDistance)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| o | [Object](structs.md#Object) |
+| syncMode | [enum SyncMode](constants.md#enum-SyncMode) |
+| maxSyncDistance | `number` |
+
+### Returns
+- [SyncObject](structs.md#SyncObject)
+
+### C Prototype
+`struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance);`
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object_init_field
+
+### Description
+Registers an object field to be synced
+
+### Lua Example
+`sync_object_init_field(o, fieldName)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| o | [Object](structs.md#Object) |
+| fieldName | `string` |
+
+### Returns
+- None
+
+### C Prototype
+`void sync_object_init_field_from_name(struct Object *o, const char *fieldName);`
+
+[:arrow_up_small:](#)
+
+<br />
+
+## sync_object_get
+
+### Description
+Retrieves a sync object from its sync ID
+
+### Lua Example
+`local syncObjectValue = sync_object_get(syncId)`
+
+### Parameters
+| Field | Type |
+| ----- | ---- |
+| syncId | `integer` |
+
+### Returns
+- [SyncObject](structs.md#SyncObject)
+
+### C Prototype
+`struct SyncObject* sync_object_get(u32 syncId);`
 
 [:arrow_up_small:](#)
 

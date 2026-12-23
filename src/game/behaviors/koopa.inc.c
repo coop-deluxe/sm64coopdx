@@ -121,7 +121,7 @@ void bhv_koopa_init(void) {
             obj_mark_for_deletion(o);
             return;
         }
-        struct SyncObject* so  = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so  = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->on_received_post   = bhv_koopa_the_quick_on_received_post;
             so->on_sent_pre        = bhv_koopa_the_quick_on_sent_pre;
@@ -155,7 +155,7 @@ void bhv_koopa_init(void) {
         o->areaTimerRunOnceCallback = bhv_koopa_the_quick_run_once;
     } else {
         // normal koopa
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->oKoopaTargetYaw);
         sync_object_init_field(o, o->oKoopaCountdown);
         sync_object_init_field(o, o->oKoopaMovementType);

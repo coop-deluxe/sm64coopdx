@@ -15,7 +15,7 @@ static void bhv_init_changing_water_level_on_received_post(UNUSED u8 fromLocalIn
 void bhv_init_changing_water_level_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
         sWaterDiamondPicked = 0;
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so != NULL) {
             so->on_received_post = bhv_init_changing_water_level_on_received_post;
             sync_object_init_field(o, sWaterDiamondPicked);
@@ -45,7 +45,7 @@ void bhv_water_level_diamond_loop(void) {
     struct Object* manager = cur_obj_nearest_object_with_behavior(bhvInitializeChangingWaterLevel);
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     }
 
     if (gEnvironmentRegions != NULL) {

@@ -110,7 +110,7 @@ void bubba_act_1(void) {
 
 void bhv_bubba_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->oBubbaUnkF4);
         sync_object_init_field(o, o->oBubbaUnkF8);
         sync_object_init_field(o, o->oBubbaUnkFC);

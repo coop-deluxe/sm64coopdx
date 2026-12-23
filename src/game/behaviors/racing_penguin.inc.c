@@ -51,7 +51,7 @@ void bhv_racing_penguin_init(void) {
     struct Object* objShortcutCheck = cur_obj_nearest_object_with_behavior(bhvPenguinRaceShortcutCheck);
     if (objShortcutCheck) { objShortcutCheck->parentObj = o; }
 
-    struct SyncObject* so  = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+    struct SyncObject* so  = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     if (so) {
         so->on_received_post   = bhv_racing_penguin_the_quick_on_received_post;
         so->on_sent_pre        = bhv_racing_penguin_the_quick_on_sent_pre;

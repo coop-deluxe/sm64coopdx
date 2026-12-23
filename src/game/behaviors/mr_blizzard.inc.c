@@ -48,7 +48,7 @@ void bhv_mr_blizzard_init(void) {
         o->oMrBlizzardGraphYOffset = 24.0f;
         o->oMrBlizzardTargetMoveYaw = o->oMoveAngleYaw;
 
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oMrBlizzardTargetMoveYaw);
         sync_object_init_field(o, o->oMrBlizzardTimer);
         sync_object_init_field(o, o->oMrBlizzardDistFromHome);
@@ -69,7 +69,7 @@ void bhv_mr_blizzard_init(void) {
         o->oMrBlizzardGraphYOffset = -200.0f;
         o->oMrBlizzardHeldObj = NULL;
 
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oMrBlizzardTargetMoveYaw);
         sync_object_init_field(o, o->oAction);
         sync_object_init_field(o, o->oMrBlizzardGraphYOffset);

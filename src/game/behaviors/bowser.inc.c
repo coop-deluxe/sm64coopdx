@@ -71,7 +71,7 @@ void bhv_bowser_tail_anchor_loop(void) {
 
 void bhv_bowser_flame_spawn_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     }
     struct Object *bowser = o->parentObj;
     if (!bowser) { return; }
@@ -1076,7 +1076,7 @@ void bowser_act_dead(void) {
 }
 
 void bhv_tilting_bowser_lava_platform_init(void) {
-    sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+    sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     sync_object_init_field(o, o->oAngleVelPitch);
     sync_object_init_field(o, o->oAngleVelRoll);
     sync_object_init_field(o, o->oFaceAnglePitch);
@@ -1439,7 +1439,7 @@ void bhv_bowser_init(void) {
     }
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 8000.0f);
+        struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_PERIODIC, 8000.0f);
         if (so) {
             so->override_ownership = bhv_bowser_override_ownership;
             so->ignore_if_true = bhv_bowser_ignore_if_true;
@@ -1689,7 +1689,7 @@ u8 bhv_falling_bowser_platform_ignore_if_true(void) {
 
 void bhv_falling_bowser_platform_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->ignore_if_true = bhv_falling_bowser_platform_ignore_if_true;
             sync_object_init_field(o, o->oAction);

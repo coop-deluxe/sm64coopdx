@@ -23,7 +23,7 @@ void bhv_haunted_chair_init(void) {
         o->oHauntedChairUnkF4 = 1;
     }
 
-    sync_object_init(o, 4000.0f);
+    sync_object_init(o, SYNC_MODE_STANDARD);
     sync_object_init_field(o, o->oFaceAnglePitch);
     sync_object_init_field(o, o->oFaceAngleRoll);
     sync_object_init_field(o, o->oFaceAngleYaw);

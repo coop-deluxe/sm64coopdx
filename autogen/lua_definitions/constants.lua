@@ -4773,15 +4773,6 @@ MAX_KEYS = 4096
 MAX_KEY_VALUE_LENGTH = 1024
 
 --- @type integer
-SYNC_DISTANCE_ONLY_DEATH = -1
-
---- @type integer
-SYNC_DISTANCE_ONLY_EVENTS = -2
-
---- @type integer
-SYNC_DISTANCE_INFINITE = 0
-
---- @type integer
 PACKET_LENGTH = 3000
 
 NS_SOCKET  = 0 --- @type NetworkSystemType
@@ -11281,6 +11272,17 @@ TERRAIN_SLIDE = 0x0006
 
 --- @type integer
 TERRAIN_MASK = 0x0007
+
+SYNC_MODE_STANDARD    = 0 --- @type SyncMode
+SYNC_MODE_PERIODIC    = 1 --- @type SyncMode
+SYNC_MODE_ONLY_DEATH  = 2 --- @type SyncMode
+SYNC_MODE_ONLY_EVENTS = 3 --- @type SyncMode
+
+--- @alias SyncMode
+--- | `SYNC_MODE_STANDARD`
+--- | `SYNC_MODE_PERIODIC`
+--- | `SYNC_MODE_ONLY_DEATH`
+--- | `SYNC_MODE_ONLY_EVENTS`
 
 SPTASK_STATE_NOT_STARTED = 0 --- @type SpTaskState
 SPTASK_STATE_RUNNING     = 1 --- @type SpTaskState

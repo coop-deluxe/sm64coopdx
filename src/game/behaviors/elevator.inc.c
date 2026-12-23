@@ -135,7 +135,7 @@ void bhv_elevator_init(void) {
         o->oElevatorUnk100 = 2;
     }
 
-    sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+    sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     sync_object_init_field(o, o->oAction);
     sync_object_init_field(o, o->oPosY);
     sync_object_init_field(o, o->oVelY);

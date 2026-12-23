@@ -12,6 +12,7 @@
 #include "pc/utils/misc.h"
 #include "data/dynos_cmap.cpp.h"
 #include "pc/debug_context.h"
+#include "pc/lua/smlua_utils.h"
 
 static void* sSoMap = NULL;
 
@@ -53,7 +54,7 @@ void sync_objects_update(void) {
                 sForgetList = next;
             }
             //LOG_INFO("Freeing sync object %u : %s\n", entry->so->id, get_behavior_name_from_id(get_id_from_behavior(entry->so->behavior)));
-            free(entry->so);
+            smlua_free(entry->so, LOT_SYNCOBJECT);
             free(entry);
 
         } else {
@@ -86,6 +87,7 @@ void sync_object_forget(u32 syncId) {
         if (so == so2) {
             so->lastReliablePacket.error = true;
         }
+
         area_remove_sync_ids_add(syncId2);
     }
 
@@ -138,11 +140,18 @@ u16 sync_object_get_random_seed(u32 syncId) {
     return (u16)h;
 }
 
-struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
-    if (!o) { return NULL; }
+struct SyncObject* sync_object_init(struct Object* o, enum SyncMode syncMode) {
+    bool periodic = (syncMode == SYNC_MODE_STANDARD || syncMode == SYNC_MODE_PERIODIC);
+    return sync_object_init_with_distance(o, syncMode, periodic ? 4000.0f : 0);
+}
 
-    if (o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) {
-        return NULL;
+struct SyncObject* sync_object_init_with_distance(struct Object *o, enum SyncMode syncMode, float maxSyncDistance) {
+    if (!o) { return NULL; }
+    if ((u32)syncMode >= SYNC_MODE_MAX) { return NULL; }
+    if (o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) { return NULL; }
+
+    if (o->coopFlags & COOP_OBJ_FLAG_INITIALIZED) { 
+        return sync_object_get(o->oSyncID); 
     }
 
     bool hadSyncId = (o->oSyncID != 0);
@@ -167,10 +176,11 @@ struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
 
     so->id = id;
     so->o = o;
+    so->syncMode = syncMode;
     so->maxSyncDistance = maxSyncDistance;
     so->owned = false;
     so->clockSinceUpdate = clock_elapsed();
-    so->extraFieldCount = 0;
+    so->syncFieldCount = 0;
     so->lastReliablePacketIsStale = false;
     so->rememberLastReliablePacket = true;
     so->behavior = (BehaviorScript*)o->behavior;
@@ -179,7 +189,6 @@ struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
     }
     so->txEventId = 0;
     so->fullObjectSync = false;
-    so->hasStandardFields = (maxSyncDistance >= 0);
     so->minUpdateRate = 0.33f;
     so->maxUpdateRate = 0.00f;
     so->ignore_if_true = NULL;
@@ -197,13 +206,38 @@ struct SyncObject* sync_object_init(struct Object *o, float maxSyncDistance) {
         so->randomSeed = sync_object_get_random_seed(o->oSyncID);
     }
 
-    memset(so->extraFields, 0, sizeof(so->extraFields));
-    memset(so->extraFieldsSizeBytes, 0, sizeof(so->extraFieldsSizeBytes));
+    memset(so->syncFields, 0, sizeof(so->syncFields));
+    memset(so->syncFieldsSizeBytes, 0, sizeof(so->syncFieldsSizeBytes));
 
     so->lastReliablePacket.error = true;
+
+    if (syncMode == SYNC_MODE_STANDARD) {
+       sync_object_init_standard_fields(id);
+    }
+
     o->coopFlags |= COOP_OBJ_FLAG_INITIALIZED;
 
     return so;
+}
+
+void sync_object_init_standard_fields(u32 syncId) {
+    struct SyncObject* so = sync_object_get(syncId);
+
+    if (!so || !so->o) { return; }
+
+    struct Object* o = so->o;
+
+    sync_object_init_field_with_size(o, &o->oPosX, sizeof(f32) * 7);
+    sync_object_init_field_with_size(o, &o->oAction, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oPrevAction, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oSubAction, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oInteractStatus, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oHeldState, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oMoveAngleYaw, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->oTimer, sizeof(u32));
+    sync_object_init_field_with_size(o, &o->activeFlags, sizeof(s16));
+    sync_object_init_field_with_size(o, &o->header.gfx.node.flags, sizeof(s16));
+    sync_object_init_field_with_size(o, &o->oIntangibleTimer, sizeof(s32));
 }
 
 void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeBytes) {
@@ -215,14 +249,35 @@ void sync_object_init_field_with_size(struct Object *o, void *field, u8 sizeByte
     // remember to synchronize this extra field
     struct SyncObject* so = sync_object_get(o->oSyncID);
     if (!so) { return; }
-    u32 index = so->extraFieldCount++;
-    if (so->extraFieldCount >= MAX_SYNC_OBJECT_FIELDS) {
-        so->extraFieldCount = MAX_SYNC_OBJECT_FIELDS - 1;
-        LOG_ERROR("Sync Object %u tried to set too many extra fields!", o->oSyncID);
+
+    if (so->syncFieldCount >= MAX_SYNC_OBJECT_FIELDS) {
+        LOG_ERROR("Sync Object %u tried to set too many sync fields!", o->oSyncID);
         return;
     }
-    so->extraFields[index] = field;
-    so->extraFieldsSizeBytes[index] = sizeBytes;
+
+    u32 index = so->syncFieldCount++;
+
+    so->syncFields[index] = field;
+    so->syncFieldsSizeBytes[index] = sizeBytes;
+}
+
+extern void* get_object_field_from_name(struct Object* obj, const char* name, u8* outSize);
+
+void sync_object_init_field_from_name(struct Object *o, const char *fieldName) {
+    if (!o || o->coopFlags & COOP_OBJ_FLAG_NON_SYNC) {
+        LOG_ERROR("Invalid object passed to sync_object_init_field");
+        return;
+    }
+
+    u8 size;
+    void* field = get_object_field_from_name(o, fieldName, &size);
+
+    if (size == 0) {
+        LOG_ERROR("Invalid field %s passed to sync_object_init_field", fieldName);
+        return;
+    }
+
+    sync_object_init_field_with_size(o, field, size);
 }
 
   /////////////
