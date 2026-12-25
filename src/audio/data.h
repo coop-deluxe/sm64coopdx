@@ -112,7 +112,7 @@ extern u16 gUnused80226E98[0x10];
 
 extern u32 gAudioRandom;
 
-#define EXT_AUDIO_HEAP_SIZE      0x27400
+#define EXT_AUDIO_HEAP_SIZE      0x125130
 #define EXT_AUDIO_INIT_POOL_SIZE 0x02000
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
@@ -129,7 +129,7 @@ extern u32 gAudioRandom;
 #define AUDIO_HEAP_SIZE (AUDIO_HEAP_BASE + EXT_AUDIO_HEAP_SIZE)
 
 #ifdef VERSION_SH
-extern f32 unk_sh_data_1[];
+extern f32 unk_sh_data_1[256];
 
 extern volatile u32 gAudioLoadLockSH;
 

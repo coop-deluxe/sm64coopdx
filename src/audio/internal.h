@@ -21,6 +21,7 @@
 
 #define LAYERS_MAX       8
 #define CHANNELS_MAX     72
+#define DEPTH_MAX        4
 
 #define NO_LAYER ((struct SequenceChannelLayer *)(-1))
 
@@ -251,9 +252,6 @@ struct AudioBank
 
 struct CtlEntry
 {
-#ifndef VERSION_SH
-    u8 unused;
-#endif
     u8 numInstruments;
     u8 numDrums;
 #ifdef VERSION_SH
@@ -266,8 +264,8 @@ struct CtlEntry
 
 struct M64ScriptState {
     u8 *pc;
-    u8 *stack[4];
-    u8 remLoopIters[4];
+    u8 *stack[DEPTH_MAX];
+    u8 remLoopIters[DEPTH_MAX];
     u8 depth;
 }; // size = 0x1C
 

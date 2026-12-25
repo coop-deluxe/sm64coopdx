@@ -71,7 +71,7 @@ commands['chan'] = {
     0xd9: ['setdecayrelease', 'u8'],
     0xd8: ['setvibratoextent', 'u8'],
     0xd7: ['setvibratorate', 'u8'],
-    0xd6: ['setupdatesperframe_unimplemented', 'u8'],
+    0xd6: ['setupdatesperframe', 'u8'],
     0xd4: ['setreverb', 'u8'],
     0xd3: ['pitchbend', 's8'],
     0xd2: ['setsustain', 'u8'],

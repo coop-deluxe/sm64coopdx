@@ -202,9 +202,7 @@ void reset_bank_and_seq_load_status(void) {
 }
 
 void discard_bank(s32 bankId) {
-    s32 i;
-
-    for (i = 0; i < gMaxSimultaneousNotes; i++) {
+    for (s32 i = 0; i < gMaxSimultaneousNotes; i++) {
         struct Note *note = &gNotes[i];
 
 #if defined(VERSION_EU)
@@ -242,15 +240,9 @@ void discard_bank(s32 bankId) {
 }
 
 void discard_sequence(s32 seqId) {
-    s32 i;
-
-    for (i = 0; i < SEQUENCE_PLAYERS; i++) {
+    for (s32 i = 0; i < SEQUENCE_PLAYERS; i++) {
         if (gSequencePlayers[i].enabled && gSequencePlayers[i].seqId == seqId) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
             sequence_player_disable(&gSequencePlayers[i]);
-#else
-            sequence_player_disable(gSequencePlayers + i);
-#endif
         }
     }
 }
@@ -1321,14 +1313,14 @@ void audio_reset_session(void) {
 #endif
 
 #if defined(VERSION_SH)
-    persistentMem = DOUBLE_SIZE_ON_64_BIT(preset->persistentSeqMem + preset->persistentBankMem + preset->unk18 + preset->unkMem28 + 0x10);
-    temporaryMem = DOUBLE_SIZE_ON_64_BIT(preset->temporarySeqMem + preset->temporaryBankMem + preset->unk24 + preset->unkMem2C + 0x10);
+    persistentMem = preset->persistentSeqMem + preset->persistentBankMem + preset->unk18 + preset->unkMem28 + 0x10;
+    temporaryMem = preset->temporarySeqMem + preset->temporaryBankMem + preset->unk24 + preset->unkMem2C + 0x10;
 #elif defined(VERSION_EU)
-    persistentMem = DOUBLE_SIZE_ON_64_BIT(preset->persistentSeqMem + preset->persistentBankMem);
-    temporaryMem = DOUBLE_SIZE_ON_64_BIT(preset->temporarySeqMem + preset->temporaryBankMem);
+    persistentMem = preset->persistentSeqMem + preset->persistentBankMem;
+    temporaryMem = preset->temporarySeqMem + preset->temporaryBankMem;
 #else
-    persistentMem = DOUBLE_SIZE_ON_64_BIT(preset->persistentBankMem + preset->persistentSeqMem);
-    temporaryMem = DOUBLE_SIZE_ON_64_BIT(preset->temporaryBankMem + preset->temporarySeqMem);
+    persistentMem = preset->persistentBankMem + preset->persistentSeqMem;
+    temporaryMem = preset->temporaryBankMem + preset->temporarySeqMem;
 #endif
     totalMem = persistentMem + temporaryMem;
     wantMisc = gAudioSessionPool.size - totalMem - 0x100;
@@ -1338,16 +1330,16 @@ void audio_reset_session(void) {
     sSeqAndBankPoolSplit.wantPersistent = persistentMem;
     sSeqAndBankPoolSplit.wantTemporary = temporaryMem;
     seq_and_bank_pool_init(&sSeqAndBankPoolSplit);
-    sPersistentCommonPoolSplit.wantSeq = DOUBLE_SIZE_ON_64_BIT(preset->persistentSeqMem);
-    sPersistentCommonPoolSplit.wantBank = DOUBLE_SIZE_ON_64_BIT(preset->persistentBankMem);
+    sPersistentCommonPoolSplit.wantSeq = preset->persistentSeqMem;
+    sPersistentCommonPoolSplit.wantBank = preset->persistentBankMem;
 #ifdef VERSION_SH
     sPersistentCommonPoolSplit.wantUnused = preset->unk18;
 #else
     sPersistentCommonPoolSplit.wantUnused = 0;
 #endif
     persistent_pools_init(&sPersistentCommonPoolSplit);
-    sTemporaryCommonPoolSplit.wantSeq = DOUBLE_SIZE_ON_64_BIT(preset->temporarySeqMem);
-    sTemporaryCommonPoolSplit.wantBank = DOUBLE_SIZE_ON_64_BIT(preset->temporaryBankMem);
+    sTemporaryCommonPoolSplit.wantSeq = preset->temporarySeqMem;
+    sTemporaryCommonPoolSplit.wantBank = preset->temporaryBankMem;
 #ifdef VERSION_SH
     sTemporaryCommonPoolSplit.wantUnused = preset->unk24;
 #else
