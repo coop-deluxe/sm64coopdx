@@ -103,18 +103,12 @@ void sequence_channel_init(struct SequenceChannel *seqChannel) {
 
 s32 seq_channel_set_layer(struct SequenceChannel *seqChannel, s32 layerIndex) {
     if (layerIndex >= LAYERS_MAX) { return 0; }
-    struct SequenceChannelLayer *layer;
+    struct SequenceChannelLayer *layer = NULL;
 
     if (seqChannel->layers[layerIndex] == NULL) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-        struct SequenceChannelLayer *layer;
-#endif
         layer = audio_list_pop_back(&gLayerFreeList);
+        if (layer == NULL) { return -1; }
         seqChannel->layers[layerIndex] = layer;
-        if (layer == NULL) {
-            seqChannel->layers[layerIndex] = NULL;
-            return -1;
-        }
     } else {
         seq_channel_layer_note_decay(seqChannel->layers[layerIndex]);
     }
@@ -161,34 +155,21 @@ s32 seq_channel_set_layer(struct SequenceChannel *seqChannel, s32 layerIndex) {
 }
 
 void seq_channel_layer_disable(struct SequenceChannelLayer *layer) {
-    if (layer != NULL) {
-        seq_channel_layer_note_decay(layer);
-        layer->enabled = FALSE;
-        layer->finished = TRUE;
-    }
+    if (layer == NULL) { return; }
+    
+    seq_channel_layer_note_decay(layer);
+    layer->enabled = FALSE;
+    layer->finished = TRUE;
 }
 
 void seq_channel_layer_free(struct SequenceChannel *seqChannel, s32 layerIndex) {
     if (layerIndex >= LAYERS_MAX) { return; }
     struct SequenceChannelLayer *layer = seqChannel->layers[layerIndex];
-
-    if (layer != NULL) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-        audio_list_push_back(&gLayerFreeList, &layer->listItem);
-#else
-        struct AudioListItem *item = &layer->listItem;
-        if (item->prev == NULL) {
-            gLayerFreeList.prev->next = item;
-            item->prev = gLayerFreeList.prev;
-            item->next = &gLayerFreeList;
-            gLayerFreeList.prev = item;
-            gLayerFreeList.u.count++;
-            item->pool = gLayerFreeList.pool;
-        }
-#endif
-        seq_channel_layer_disable(layer);
-        seqChannel->layers[layerIndex] = NULL;
-    }
+    if (layer == NULL) { return; }
+    
+    audio_list_push_back(&gLayerFreeList, &layer->listItem);
+    seq_channel_layer_disable(layer);
+    seqChannel->layers[layerIndex] = NULL;
 }
 
 void sequence_channel_disable(struct SequenceChannel *seqChannel) {
@@ -277,7 +258,7 @@ void sequence_player_init_channels_extended(struct SequencePlayer* seqPlayer, u1
     
     u32 i = set * 64;
     if (i >= CHANNELS_MAX) {
-        LOG_WARN("Unable to initialize any channels, The start point of %x is past the max amount of channels %x. [Set %x]", i, CHANNELS_MAX, set);
+        LOG_ERROR("Unable to initialize any channels, The start point of %x is past the max amount of channels %x. [Set %x]", i, CHANNELS_MAX, set);
         return;
     }
     
@@ -293,7 +274,7 @@ void sequence_player_init_channels_extended(struct SequencePlayer* seqPlayer, u1
         if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == FALSE) {
             // Nintendo seems to refer to what we refer to what we call channels as notetracks.
             // I wonder if they saw channels as tracks in general then?
-            LOG_WARN("No free channels available, Unable to initialize channel %x", i);
+            LOG_ERROR("No free channels available, Unable to initialize channel %x", i);
             gAudioErrorFlags = i + 0x10000;
             seqPlayer->channels[i] = seqChannel;
             goto initialize_continue;
@@ -317,7 +298,7 @@ void sequence_player_disable_channels_extended(struct SequencePlayer* seqPlayer,
     
     u32 i = set * 64;
     if (i >= CHANNELS_MAX) {
-        LOG_WARN("Unable to disable any channels, The start point of %x is past the max amount of channels %x. [Set %x]", i, CHANNELS_MAX, set);
+        LOG_ERROR("Unable to disable any channels, The start point of %x is past the max amount of channels %x. [Set %x]", i, CHANNELS_MAX, set);
         return;
     }
 
@@ -367,14 +348,13 @@ void sequence_player_disable_all_channels(struct SequencePlayer *seqPlayer) {
     MUTEX_UNLOCK(gAudioThread);
 }
 
-void sequence_channel_enable(struct SequencePlayer *seqPlayer, u8 channelIndex, void *script) {
+OPTIMIZE_O3 void sequence_channel_enable(struct SequencePlayer *seqPlayer, u8 channelIndex, void *script) {
     if (!seqPlayer) { return; }
     if (channelIndex >= CHANNELS_MAX) { return; }
 
     MUTEX_LOCK(gAudioThread);
 
     struct SequenceChannel *seqChannel = seqPlayer->channels[channelIndex];
-    s32 i;
     if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == FALSE) {
 #ifdef VERSION_EU
         struct SequencePlayer *bgMusic = &gSequencePlayers[0];
@@ -396,7 +376,7 @@ void sequence_channel_enable(struct SequencePlayer *seqPlayer, u8 channelIndex, 
         seqChannel->scriptState.depth = 0;
         seqChannel->scriptState.pc = script;
         seqChannel->delay = 0;
-        for (i = 0; i < LAYERS_MAX; i++) {
+        for (s32 i = 0; i < LAYERS_MAX; i++) {
             if (seqChannel->layers[i] != NULL) {
                 seq_channel_layer_free(seqChannel, i);
             }
@@ -408,7 +388,7 @@ void sequence_channel_enable(struct SequencePlayer *seqPlayer, u8 channelIndex, 
     MUTEX_UNLOCK(gAudioThread);
 }
 
-void sequence_player_disable(struct SequencePlayer *seqPlayer) {
+OPTIMIZE_O3 void sequence_player_disable(struct SequencePlayer *seqPlayer) {
     if (!seqPlayer) { return; }
     MUTEX_LOCK(gAudioThread);
 
@@ -462,25 +442,30 @@ void sequence_player_disable(struct SequencePlayer *seqPlayer) {
 /**
  * Add an item to the end of a list, if it's not already in any list.
  */
-void audio_list_push_back(struct AudioListItem *list, struct AudioListItem *item) {
-    if (!list || !item) { return; }
+OPTIMIZE_O3 void audio_list_push_back(struct AudioListItem *list, struct AudioListItem *item) {
+    if (!list || !item) { 
+        return; 
+    }
     if (item->prev != NULL) {
         eu_stubbed_printf_0("Error:Same List Add\n");
-    } else {
-        list->prev->next = item;
-        item->prev = list->prev;
-        item->next = list;
-        list->prev = item;
-        list->u.count++;
-        item->pool = list->pool;
+        return;
     }
+    
+    list->prev->next = item;
+    item->prev = list->prev;
+    item->next = list;
+    list->prev = item;
+    list->u.count++;
+    item->pool = list->pool;
 }
 
 /**
  * Remove the last item from a list, and return it (or NULL if empty).
  */
-void *audio_list_pop_back(struct AudioListItem *list) {
-    if (!list) { return NULL; }
+OPTIMIZE_O3 void *audio_list_pop_back(struct AudioListItem *list) {
+    if (!list) {
+        return NULL; 
+    }
     struct AudioListItem *item = list->prev;
     if (item == list) {
         return NULL;
@@ -493,34 +478,35 @@ void *audio_list_pop_back(struct AudioListItem *list) {
 }
 
 void init_layer_freelist(void) {
-    s32 i;
-
     gLayerFreeList.prev = &gLayerFreeList;
     gLayerFreeList.next = &gLayerFreeList;
     gLayerFreeList.u.count = 0;
     gLayerFreeList.pool = NULL;
 
-    for (i = 0; i < ARRAY_COUNT(gSequenceLayers); i++) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
+    for (s32 i = 0; i < ARRAY_COUNT(gSequenceLayers); i++) {
         gSequenceLayers[i].listItem.u.value = &gSequenceLayers[i];
-#else
-        gSequenceLayers[i].listItem.u.value = gSequenceLayers + i;
-#endif
         gSequenceLayers[i].listItem.prev = NULL;
         audio_list_push_back(&gLayerFreeList, &gSequenceLayers[i].listItem);
     }
 }
 
-u8 m64_read_u8(struct M64ScriptState *state) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-    return *(state->pc++);
-#else
-    u8 *midiArg = state->pc++;
-    return *midiArg;
+INLINE OPTIMIZE_O3 s8 m64_read_s8(struct M64ScriptState *state) {
+#ifdef DEVELOPMENT
+    assert(state != NULL);
+    assert(state->pc != NULL);
 #endif
+    return (s8)(*(state->pc++));
 }
 
-s16 m64_read_s16(struct M64ScriptState *state) {
+INLINE OPTIMIZE_O3 u8 m64_read_u8(struct M64ScriptState *state) {
+#ifdef DEVELOPMENT
+    assert(state != NULL);
+    assert(state->pc != NULL);
+#endif
+    return *(state->pc++);
+}
+
+INLINE OPTIMIZE_O3 s16 m64_read_s16(struct M64ScriptState *state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
     assert(state->pc != NULL);
@@ -530,7 +516,7 @@ s16 m64_read_s16(struct M64ScriptState *state) {
     return ret;
 }
 
-u16 m64_read_u16(struct M64ScriptState *state) {
+INLINE OPTIMIZE_O3 u16 m64_read_u16(struct M64ScriptState *state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
     assert(state->pc != NULL);
@@ -540,7 +526,7 @@ u16 m64_read_u16(struct M64ScriptState *state) {
     return ret;
 }
 
-u16 m64_read_compressed_u16(struct M64ScriptState *state) {
+INLINE OPTIMIZE_O3 u16 m64_read_compressed_u16(struct M64ScriptState *state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
     assert(state->pc != NULL);
@@ -553,7 +539,7 @@ u16 m64_read_compressed_u16(struct M64ScriptState *state) {
     return ret;
 }
 
-s32 m64_read_s32(struct M64ScriptState* state) {
+INLINE OPTIMIZE_O3 s32 m64_read_s32(struct M64ScriptState* state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
     assert(state->pc != NULL);
@@ -566,20 +552,20 @@ s32 m64_read_s32(struct M64ScriptState* state) {
     return ret;
 }
 
-u32 m64_read_u32(struct M64ScriptState* state) {
+INLINE OPTIMIZE_O3 u32 m64_read_u32(struct M64ScriptState* state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
     assert(state->pc != NULL);
 #endif
     u32 ret = 0;
-    ret = ((*(state->pc++) << 24)) | ret;
-    ret = ((*(state->pc++) << 16)) | ret;
-    ret = ((*(state->pc++) <<  8)) | ret;
-    ret = ((*(state->pc++) <<  0)) | ret;
+    ret = (((u32)*(state->pc++) << 24)) | ret;
+    ret = (((u32)*(state->pc++) << 16)) | ret;
+    ret = (((u32)*(state->pc++) <<  8)) | ret;
+    ret = (((u32)*(state->pc++) <<  0)) | ret;
     return ret;
 }
 
-s64 m64_read_s64(struct M64ScriptState* state) {
+INLINE OPTIMIZE_O3 s64 m64_read_s64(struct M64ScriptState* state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
     assert(state->pc != NULL);
@@ -596,20 +582,20 @@ s64 m64_read_s64(struct M64ScriptState* state) {
     return ret;
 }
 
-u64 m64_read_u64(struct M64ScriptState* state) {
+INLINE OPTIMIZE_O3 u64 m64_read_u64(struct M64ScriptState* state) {
 #ifdef DEVELOPMENT
     assert(state != NULL);
     assert(state->pc != NULL);
 #endif
     u64 ret = 0;
-    ret = ((*(state->pc++)) << 56) | ret;
-    ret = ((*(state->pc++)) << 48) | ret;
-    ret = ((*(state->pc++)) << 40) | ret;
-    ret = ((*(state->pc++)) << 32) | ret;
-    ret = ((*(state->pc++)) << 24) | ret;
-    ret = ((*(state->pc++)) << 16) | ret;
-    ret = ((*(state->pc++)) <<  8) | ret;
-    ret = ((*(state->pc++)) <<  0) | ret;
+    ret = (((u64)*(state->pc++)) << 56) | ret;
+    ret = (((u64)*(state->pc++)) << 48) | ret;
+    ret = (((u64)*(state->pc++)) << 40) | ret;
+    ret = (((u64)*(state->pc++)) << 32) | ret;
+    ret = (((u64)*(state->pc++)) << 24) | ret;
+    ret = (((u64)*(state->pc++)) << 16) | ret;
+    ret = (((u64)*(state->pc++)) <<  8) | ret;
+    ret = (((u64)*(state->pc++)) <<  0) | ret;
     return ret;
 }
 
@@ -650,39 +636,26 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
 }
 #elif defined(VERSION_EU)
 void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
-    struct SequencePlayer *seqPlayer;
-    struct SequenceChannel *seqChannel;
-#ifdef VERSION_EU
-    UNUSED u32 pad0;
-#endif
-    struct M64ScriptState *state;
     struct Portamento *portamento;
     struct AudioBankSound *sound;
     struct Instrument *instrument;
     struct Drum *drum;
-    s32 temp_a0_5;
-#ifdef VERSION_EU
-    u16 sp3A;
-    s32 sameSound;
-#endif
-    UNUSED u32 pad1;
-#ifndef VERSION_EU
-    u8 sameSound;
-#endif
-    u8 cmd;
-    UNUSED u8 cmdSemitone;
-#ifndef VERSION_EU
-    u16 sp3A;
-#endif
-    f32 tuning;
+    
     s32 vel;
-    UNUSED s32 usedSemitone;
-    f32 freqScale;
-#ifndef VERSION_EU
-    UNUSED f32 sp24;
-#endif
+    u8 temp;
+    u16 sp3A;
+    s32 temp_a0_5;
     f32 temp_f12;
     f32 temp_f2;
+    f32 tuning;
+    f32 freqScale;
+    
+#ifdef VERSION_EU
+    s32 sameSound;
+#else
+    u8 sameSound;
+    UNUSED f32 sp24;
+#endif
 
     sameSound = TRUE;
     if (layer->enabled == FALSE) {
@@ -707,15 +680,18 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
         layer->portamento.mode = 0;
     }
 
-    seqChannel = layer->seqChannel;
-    seqPlayer = seqChannel->seqPlayer;
+    struct SequenceChannel *seqChannel = layer->seqChannel;
+    struct SequencePlayer *seqPlayer = seqChannel->seqPlayer;
+    u8 *seqData = seqPlayer->seqData;
+    s64 seqLen = gSeqFileHeader->seqArray[seqPlayer->seqId].len;
+    
 #if defined(VERSION_EU) || defined(VERSION_SH)
     layer->notePropertiesNeedInit = TRUE;
 #endif
 
     for (;;) {
-        state = &layer->scriptState;
-        cmd = m64_read_u8(state);
+        struct M64ScriptState *state = &layer->scriptState;
+        u8 cmd = m64_read_u8(state);
 
         if (cmd <= 0xc0) {
             break;
@@ -733,19 +709,34 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
                 break;
 
             case 0xfc: // layer_call
-                if (0 && state->depth >= 4) {
-                    eu_stubbed_printf_0("Macro Level Over Error!\n");
+                sp3A = m64_read_u16(state);
+                if (sp3A >= seqLen) {
+                    LOG_ERROR("LAYER|CALL: Undefined function in sequence %x; seqId %d, layer %x, address %x", sp3A, seqPlayer->seqId, layer, state->pc);
+                    break;
+                } else if (state->depth >= DEPTH_MAX) {
+                    LOG_ERROR("LAYER|CALL: Depth %d is over the limit! seqId %d, layer %x, address %x", state->depth, seqPlayer->seqId, layer, state->pc);
+                    break;
                 }
-                sp3A = m64_read_s16(state);
                 state->stack[state->depth++] = state->pc;
-                state->pc = seqPlayer->seqData + sp3A;
+                state->pc = &seqData[sp3A];
+                break;
+                
+            case 0xfb: // layer_jump
+                sp3A = m64_read_u16(state);
+                if (sp3A >= seqLen) {
+                    LOG_ERROR("LAYER|JUMP: Undefined location in sequence %x; seqId %d, layer %x, address %x", sp3A, seqPlayer->seqId, layer, state->pc);
+                    break;
+                }
+                state->pc = &seqData[sp3A];
                 break;
 
             case 0xf8: // layer_loop; loop start, N iterations (or 256 if N = 0)
-                if (0 && state->depth >= 4) {
-                    eu_stubbed_printf_0("Macro Level Over Error!\n");
+                temp = m64_read_u8(state);
+                if (state->depth >= DEPTH_MAX) {
+                    LOG_ERROR("LAYER|LOOP: Depth %d is over the limit! seqId %d, layer %x, address %x", state->depth, seqPlayer->seqId, layer, state->pc);
+                    break;
                 }
-                state->remLoopIters[state->depth] = m64_read_u8(state);
+                state->remLoopIters[state->depth] = temp;
                 state->stack[state->depth++] = state->pc;
                 break;
 
@@ -757,87 +748,53 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
                 }
                 break;
 
-            case 0xfb: // layer_jump
-                sp3A = m64_read_s16(state);
-                state->pc = seqPlayer->seqData + sp3A;
-                break;
-
 #if defined(VERSION_EU) || defined(VERSION_SH)
-            case 0xf4:
-                state->pc += (s8)m64_read_u8(state);
-                break;
-#endif
-
-            case 0xc1: // layer_setshortnotevelocity
-            case 0xca: // layer_setpan
-                temp_a0_5 = *(state->pc++);
-                if (cmd == 0xc1) {
-                    layer->velocitySquare = (f32)(temp_a0_5 * temp_a0_5);
-                } else {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-                    layer->pan = temp_a0_5;
-#else
-                    layer->pan = (f32) temp_a0_5 / US_FLOAT(128.0);
-#endif
-                }
-                break;
-
-            case 0xc2: // layer_transpose; set transposition in semitones
-            case 0xc9: // layer_setshortnoteduration
-                temp_a0_5 = *(state->pc++);
-                if (cmd == 0xc9) {
-                    layer->noteDuration = temp_a0_5;
-                } else {
-                    layer->transposition = temp_a0_5;
-                }
-                break;
-
-            case 0xc4: // layer_somethingon
-            case 0xc5: // layer_somethingoff
-                if (cmd == 0xc4) {
-                    layer->continuousNotes = TRUE;
-                } else {
-                    layer->continuousNotes = FALSE;
-                }
-                seq_channel_layer_note_decay(layer);
-                break;
-
-            case 0xc3: // layer_setshortnotedefaultplaypercentage
-                sp3A = m64_read_compressed_u16(state);
-                layer->shortNoteDefaultPlayPercentage = sp3A;
-                break;
-
-            case 0xc6: // layer_setinstr
-                cmd = m64_read_u8(state);
-#if defined(VERSION_JP) || defined(VERSION_US)
-                if (cmd < 127) {
-                    cmd = get_instrument(seqChannel, cmd, &layer->instrument, &layer->adsr);
-                }
-#else
-                if (cmd >= 0x7f) {
-                    if (cmd == 0x7f) {
-                        layer->instOrWave = 0;
-                    } else {
-                        layer->instOrWave = cmd;
-                        layer->instrument = NULL;
-                    }
-
-                    if (1) {
-                    }
-
-                    if (cmd == 0xff) {
-                        layer->adsr.releaseRate = 0;
-                    }
+            case 0xf4: // layer_jump_rel
+                // ! This is a dangerous command, It can easily go out of bounds and allow for potential RCE.
+                // But it has been fixed for our codebase. YAY!
+                temp = m64_read_u8(state);
+                if ((s64)(state->pc - seqData) + temp >= seqLen) {
+                    LOG_ERROR("LAYER|RELATIVEJUMP: Undefined location in sequence %x; seqId %d, layer %x, address %x", state->pc + temp, seqPlayer->seqId, layer, state->pc);
                     break;
                 }
-
-                if ((layer->instOrWave = get_instrument(seqChannel, cmd, &layer->instrument, &layer->adsr)) == 0) {
-                    eu_stubbed_printf_1("WARNING: NPRG: cannot change %d\n", cmd);
-                    layer->instOrWave = 0xff;
-                }
+                state->pc += temp;
+                break;
 #endif
+
+#if defined(VERSION_EU) || defined(VERSION_SH)
+            case 0xcc: // layer_disabledrumpan
+                layer->ignoreDrumPan = TRUE;
                 break;
 
+            case 0xcb: // layer_setenvelope
+                sp3A = m64_read_u16(state);
+                if (sp3A >= seqLen) {
+                    LOG_ERROR("LAYER|SETENVELOPE: Undefined location in sequence %x; seqId %d, layer %x, address %x", sp3A, seqPlayer->seqId, layer, state->pc);
+                    break;
+                }
+                layer->adsr.envelope = (struct AdsrEnvelope *)&seqData[sp3A];
+                layer->adsr.releaseRate = m64_read_u8(state);
+                break;
+#endif
+
+            case 0xca: // layer_setpan
+                temp_a0_5 = *(state->pc++);
+#if defined(VERSION_EU) || defined(VERSION_SH)
+                layer->pan = temp_a0_5;
+#else
+                layer->pan = (f32) temp_a0_5 / US_FLOAT(128.0);
+#endif
+                break;
+                
+            case 0xc9: // layer_setshortnoteduration
+                temp_a0_5 = *(state->pc++);
+                layer->noteDuration = temp_a0_5;
+                break;
+                
+            case 0xc8: // layer_disableportamento
+                layer->portamento.mode = 0;
+                break;
+                
             case 0xc7: // layer_portamento
                 layer->portamento.mode = m64_read_u8(state);
 
@@ -860,22 +817,59 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
                 sp3A = m64_read_compressed_u16(state);
                 layer->portamentoTime = sp3A;
                 break;
+                
+            case 0xc6: // layer_setinstr
+                cmd = m64_read_u8(state);
+#if defined(VERSION_JP) || defined(VERSION_US)
+                if (cmd < 127) {
+                    cmd = get_instrument(seqChannel, cmd, &layer->instrument, &layer->adsr);
+                }
+#else
+                if (cmd >= 127) {
+                    if (cmd == 127) {
+                        layer->instOrWave = 0;
+                    } else {
+                        layer->instOrWave = cmd;
+                        layer->instrument = NULL;
+                    }
 
-            case 0xc8: // layer_disableportamento
-                layer->portamento.mode = 0;
-                break;
+                    if (cmd == 0xff) {
+                        layer->adsr.releaseRate = 0;
+                    }
+                    break;
+                }
 
-#if defined(VERSION_EU) || defined(VERSION_SH)
-            case 0xcb:
-                sp3A = m64_read_s16(state);
-                layer->adsr.envelope = (struct AdsrEnvelope *) (seqPlayer->seqData + sp3A);
-                layer->adsr.releaseRate = m64_read_u8(state);
-                break;
-
-            case 0xcc:
-                layer->ignoreDrumPan = TRUE;
-                break;
+                if ((layer->instOrWave = get_instrument(seqChannel, cmd, &layer->instrument, &layer->adsr)) == 0) {
+                    eu_stubbed_printf_1("WARNING: NPRG: cannot change %d\n", cmd);
+                    layer->instOrWave = 0xff;
+                }
 #endif
+                break;
+                
+            case 0xc5: // layer_somethingoff
+                layer->continuousNotes = FALSE;
+                seq_channel_layer_note_decay(layer);
+                break;
+
+            case 0xc4: // layer_somethingon
+                layer->continuousNotes = TRUE;
+                seq_channel_layer_note_decay(layer);
+                break;
+
+            case 0xc3: // layer_setshortnotedefaultplaypercentage
+                sp3A = m64_read_compressed_u16(state);
+                layer->shortNoteDefaultPlayPercentage = sp3A;
+                break;
+                
+            case 0xc2: // layer_transpose; set transposition in semitones
+                temp_a0_5 = *(state->pc++);
+                layer->transposition = temp_a0_5;
+                break;
+
+            case 0xc1: // layer_setshortnotevelocity
+                temp_a0_5 = *(state->pc++);
+                layer->velocitySquare = (f32)(temp_a0_5 * temp_a0_5);
+                break;
 
             default:
                 switch (cmd & 0xf0) {
@@ -1148,10 +1142,6 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
     if (layer->note != NULL && layer->note->parentLayer == layer) {
         note_vibrato_init(layer->note);
     }
-#if defined(VERSION_EU) || defined(VERSION_SH)
-    if (seqChannel) {
-    }
-#endif
 }
 
 #ifdef VERSION_EU
@@ -1702,13 +1692,17 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
         seqChannel->delay--;
     }
     
-    u8 *seqData = NULL;
+    u8 *seqData = seqPlayer->seqData;
+    // Store the length of the currently loaded sequence for sanity checks.
+    s64 seqLen = gSeqFileHeader->seqArray[seqPlayer->seqId].len;
+    
     struct M64ScriptState *state = &seqChannel->scriptState;
     
     s32 i = 0;
     u8 cmd = 0;
     u8 loBits = 0;
     s8 value = 0;
+    u8 *data = NULL;
     s8 temp = 0;
     u16 temp16 = 0; // Type bug? Shouldn't this be a s16?
     s32 temp32 = 0;
@@ -1741,49 +1735,62 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         goto out;
 
                     case 0xfc: // chan_call
-                        if (0 && state->depth >= 4) {
-                            eu_stubbed_printf_0("Audio:Track :Call Macro Level Over Error!\n");
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|CALL: Undefined function in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        } else if (state->depth >= DEPTH_MAX) {
+                            LOG_ERROR("CHANNEL|CALL: Depth %d is over the limit! seqId %d, channel %x, address %x", state->depth, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
                         }
-                        temp16 = m64_read_s16(state);
-#if defined(VERSION_EU) || defined(VERSION_SH)
                         state->stack[state->depth++] = state->pc;
-#else
-                        state->depth++, state->stack[state->depth - 1] = state->pc;
-#endif
-                        state->pc = seqPlayer->seqData + temp16;
+                        state->pc = &seqData[temp32];
                         break;
                         
                     case 0xfb: // chan_jump
-                        state->pc = seqPlayer->seqData + m64_read_s16(state);
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|JUMP: Undefined location in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
+                        state->pc = &seqData[temp32];
                         break;
                         
                     case 0xfa: // chan_beqz
-                        temp16 = m64_read_s16(state);
+                        // BEQZ is shorthand for 'Branch if equal to zero'.
+                        // If the value is not equal to zero, We break instead of branching.
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|BEQZ: Undefined location in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
                         if (value != 0) {
                             break;
                         }
-                        state->pc = seqPlayer->seqData + temp16;
+                        state->pc = &seqData[temp32];
                         break;
                         
                     case 0xf9: // chan_bltz
-                        temp16 = m64_read_s16(state);
+                        // BLTZ is shorthand for 'Branch if less then zero'.
+                        // If the value is above or equal to zero, We break instead of branching.
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|BLTZ: Undefined location in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
                         if (value >= 0) {
                             break;
                         }
-                        state->pc = seqPlayer->seqData + temp16;
+                        state->pc = &seqData[temp32];
                         break;
 
                     case 0xf8: // chan_loop; loop start, N iterations (or 256 if N = 0)
-                        if (state->depth >= 4) {
-                            eu_stubbed_printf_0("Audio:Track :Loops Macro Level Over Error!\n");
+                        if (state->depth >= DEPTH_MAX) {
+                            LOG_ERROR("CHANNEL|LOOP: Depth %d is over the limit! seqId %d, channel %x, address %x", state->depth, seqPlayer->seqId, seqChannel, state->pc);
                             break;
                         }
                         state->remLoopIters[state->depth] = m64_read_u8(state);
-#if defined(VERSION_EU) || defined(VERSION_SH)
                         state->stack[state->depth++] = state->pc;
-#else
-                        state->depth++, state->stack[state->depth - 1] = state->pc;
-#endif
                         break;
 
                     case 0xf7: // chan_loopend
@@ -1800,11 +1807,17 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
                         
                     case 0xf5: // chan_bgez
-                        temp16 = m64_read_s16(state);
+                        // BGEZ is shorthand for 'Branch if greater or equal to zero'.
+                        // If the value is under zero, We break instead of branching.
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|BGEZ: Undefined location in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
                         if (value < 0) {
                             break;
                         }
-                        state->pc = seqPlayer->seqData + temp16;
+                        state->pc = &seqData[temp32];
                         break;
                         
 #if !defined(VERSION_EU) && !defined(VERSION_SH)
@@ -1815,12 +1828,20 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
                     case 0xf4: // chan_jump_rel
+                        temp = m64_read_u8(state);
+                        state->pc += temp;
+                        break;
+                        
                     case 0xf3: // chan_beqz_rel
+                        temp = m64_read_u8(state);
+                        if (value != 0)
+                            break;
+                        state->pc += temp;
+                        break;
+                        
                     case 0xf2: // chan_bltz_rel
                         temp = m64_read_u8(state);
-                        if (cmd == 0xf3 && value != 0)
-                            break;
-                        if (cmd == 0xf2 && value >= 0)
+                        if (value >= 0)
                             break;
                         state->pc += temp;
                         break;
@@ -1936,15 +1957,19 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         
                     case 0xe7: // chan_setsettings_embedded
                         temp16 = m64_read_s16(state);
-                        seqData = seqPlayer->seqData + temp16;
-                        seqChannel->muteBehavior = *seqData++;
-                        seqChannel->noteAllocPolicy = *seqData++;
-                        seqChannel->notePriority = *seqData++;
-                        seqChannel->transposition = (s8) *seqData++;
-                        seqChannel->newPan = *seqData++;
-                        seqChannel->panChannelWeight = *seqData++;
-                        seqChannel->reverb = *seqData++;
-                        seqChannel->reverbIndex = *seqData++; // reverb index?
+                        if (temp16 < 0 || temp16 >= seqLen) {
+                            LOG_ERROR("CHANNEL|SETSETTINGS: Undefined settings in sequence %x; seqId %d, channel %x, address %x", temp16, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
+                        data = &seqData[temp16];
+                        seqChannel->muteBehavior = *data++;
+                        seqChannel->noteAllocPolicy = *data++;
+                        seqChannel->notePriority = *data++;
+                        seqChannel->transposition = (s8) *data++;
+                        seqChannel->newPan = *data++;
+                        seqChannel->panChannelWeight = *data++;
+                        seqChannel->reverb = *data++;
+                        seqChannel->reverbIndex = *data++; // reverb index?
                         seqChannel->changes.as_bitfields.pan = TRUE;
                         break;
                         
@@ -1960,27 +1985,21 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 #endif
 
                     case 0xe4: // chan_dyncall
-                        if (value != -1) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-                            if (state->depth >= 4) {
-                                eu_stubbed_printf_0("Audio:Track: CTBLCALL Macro Level Over Error!\n");
-                            }
-#endif
-                            seqData = (*seqChannel->dynTable)[value];
-#if defined(VERSION_EU) || defined(VERSION_SH)
-                            state->stack[state->depth++] = state->pc;
-                            temp32 = (u16)((seqData[0] << 8) + seqData[1]);
-                            state->pc = seqPlayer->seqData + temp32;
+                        if (value == -1) { continue; }
 
-                            if (0 && temp32 >= gSeqFileHeader->seqArray[seqPlayer->seqId].len) {
-                                eu_stubbed_printf_3("Err :Sub %x ,address %x:Undefined SubTrack Function %x", seqChannel, state->pc, temp32);
-                            }
-#else
-                            state->depth++, state->stack[state->depth - 1] = state->pc;
-                            temp16 = ((seqData[0] << 8) + seqData[1]);
-                            state->pc = seqPlayer->seqData + temp16;
-#endif
+                        if (state->depth >= DEPTH_MAX) {
+                            LOG_ERROR("CHANNEL|CALL [DYNAMIC]: Depth %d is over the limit! seqId %d, channel %x, address %x", state->depth, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
                         }
+                        
+                        data = (*seqChannel->dynTable)[value];
+                        state->stack[state->depth++] = state->pc;
+                        temp32 = (u16)((data[0] << 8) + data[1]);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|CALL [DYNAMIC]: Undefined function in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
+                        state->pc = &seqData[temp32];
                         break;
 
                     case 0xe3: // chan_setvibratodelay
@@ -2046,7 +2065,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 
                     case 0xda: // chan_setenvelope
                         temp16 = m64_read_s16(state);
-                        seqChannel->adsr.envelope = (struct AdsrEnvelope *) (seqPlayer->seqData + temp16);
+                        seqChannel->adsr.envelope = (struct AdsrEnvelope *) (&seqData[temp16]);
                         break;
 
                     case 0xd9: // chan_setdecayrelease
@@ -2115,10 +2134,14 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         // seqChannel->unkC8 is written in a couple of different spots. 
                         // But also from 0xce which is right below this. 
                         // Is this just chan_writeseq16?
-                        temp16 = m64_read_s16(state); // Offset
-                        seqData = &seqPlayer->seqData[temp16];
-                        seqData[0] = (seqChannel->unkC8 >> 8) & 0xffff;
-                        seqData[1] = (seqChannel->unkC8) & 0xffff;
+                        temp32 = m64_read_u16(state); // Offset
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|???: Invalid sequence location %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
+                        data = &seqData[temp32];
+                        data[0] = (seqChannel->unkC8 >> 8) & 0xffff;
+                        data[1] = (seqChannel->unkC8) & 0xffff;
                         break;
                         
                     case 0xce:
@@ -2136,7 +2159,12 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         
                     case 0xcb: // chan_readseq; read from sequence data (!)
                         temp32 = (u16)m64_read_s16(state) + value;
-                        value = seqPlayer->seqData[temp32];
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|READSEQUENCE: Invalid sequence location %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            value = 0;
+                            break;
+                        }
+                        value = seqData[temp32];
                         break;
                         
                     case 0xca: // chan_setmutebhv
@@ -2157,8 +2185,13 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         
                     case 0xc7: // chan_writeseq; write to sequence data (!)
                         cmd = m64_read_u8(state); // Value
-                        temp16 = m64_read_s16(state); // Offset
-                        seqPlayer->seqData[temp16] = (u8)(value + cmd);
+                        temp32 = m64_read_u16(state); // Offset
+                        
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|WRITESEQUENCE: Invalid sequence location %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
+                        seqData[temp32] = (u8)(value + cmd);
                         break;
                         
                     case 0xc6: // chan_setbank; switch bank within set
@@ -2189,16 +2222,15 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
                         
                     case 0xc5: // chan_dynsetdyntable
-                        if (value != -1) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-                            seqData = (*seqChannel->dynTable)[value];
-                            temp32 = (u16)((seqData[0] << 8) + seqData[1]);
-                            seqChannel->dynTable = (void *) (seqPlayer->seqData + temp32);
-#else
-                            temp16 = (u16)((((*seqChannel->dynTable)[value])[0] << 8) + (((*seqChannel->dynTable)[value])[1]));
-                            seqChannel->dynTable = (void *) (seqPlayer->seqData + temp16);
-#endif
+                        if (value == -1) { break; }
+                        
+                        data = (*seqChannel->dynTable)[value];
+                        temp32 = (u16)((data[0] << 8) + data[1]);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|SETDYNAMICTABLE [DYNAMIC]: Invalid sequence location %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
                         }
+                        seqChannel->dynTable = (void *)(&seqData[temp32]);
                         break;
                         
                     case 0xc4: // chan_largenoteson
@@ -2210,8 +2242,12 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
 
                     case 0xc2: // chan_setdyntable
-                        temp16 = m64_read_s16(state);
-                        seqChannel->dynTable = (void *) (seqPlayer->seqData + temp16);
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|SETDYNAMICTABLE: Invalid sequence location %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
+                        seqChannel->dynTable = (void *)(&seqData[temp32]);
                         break;
 
                     case 0xc1: // chan_setinstr ("set program"?)
@@ -2224,11 +2260,11 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
                         
                     case 0xb5:
-                        seqChannel->unkC8 = *(u16 *) (*seqChannel->dynTable)[value];
+                        seqChannel->unkC8 = *(u16 *)(*seqChannel->dynTable)[value];
                         break;
                         
                     case 0xb4:
-                        seqChannel->dynTable = (void *) (seqPlayer->seqData + seqChannel->unkC8);
+                        seqChannel->dynTable = (void *)(&seqData[seqChannel->unkC8]);
                         break;
                         
                     case 0xb3:
@@ -2248,7 +2284,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         i = (value * 2);
                         temp16 = m64_read_s16(state);
                         temp32 = temp16 + i;
-                        seqChannel->unkC8 = *(u16 *) (seqPlayer->seqData + temp32);
+                        seqChannel->unkC8 = *(u16 *)(&seqData[temp32]);
                         break;
                         
                     case 0xb1:
@@ -2257,8 +2293,8 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         
                     case 0xb0:
                         temp16 = m64_read_s16(state);
-                        seqData = &seqPlayer->seqData[temp16];
-                        seqChannel->filter = (s16 *) (seqData);
+                        data = &seqData[temp16];
+                        seqChannel->filter = (s16 *) (data);
                         break;
 #endif
                 }
@@ -2278,10 +2314,14 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 
                         case 0x88: // chan_setlayer
                             temp16 = m64_read_s16(state);
-                            if (seq_channel_set_layer(seqChannel, loBits) == 0) {
-                                if (1) {}
-                                seqChannel->layers[loBits]->scriptState.pc = seqPlayer->seqData + temp16;
+                            if (temp16 < 0 || temp16 >= seqLen) {
+                                LOG_ERROR("CHANNEL|SETLAYER: Undefined layer in sequence %x; seqId %d, channel %x, address %x", temp16, seqPlayer->seqId, seqChannel, state->pc);
+                                break;
+                            } else if (seq_channel_set_layer(seqChannel, loBits) != 0) {
+                                break; 
                             }
+                            
+                            seqChannel->layers[loBits]->scriptState.pc = &seqData[temp16];
                             break;
 
                         case 0x90: // chan_freelayer
@@ -2289,11 +2329,18 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                             break;
 
                         case 0x98: // chan_dynsetlayer
-                            if (value != -1 && seq_channel_set_layer(seqChannel, loBits) != -1) {
-                                seqData = (*seqChannel->dynTable)[value];
-                                temp16 = ((seqData[0] << 8) + seqData[1]);
-                                seqChannel->layers[loBits]->scriptState.pc = seqPlayer->seqData + temp16;
+                            if (value == -1 || seq_channel_set_layer(seqChannel, loBits) != 0) {
+                                break;
                             }
+
+                            data = (*seqChannel->dynTable)[value];
+                            temp16 = ((data[0] << 8) + data[1]);
+                            if (temp16 < 0 || temp16 >= seqLen) {
+                                LOG_ERROR("CHANNEL|SETLAYER [DYNAMIC]: Undefined layer in sequence %x; seqId %d, channel %x, address %x", temp16, seqPlayer->seqId, seqChannel, state->pc);
+                                break;
+                            }
+                            
+                            seqChannel->layers[loBits]->scriptState.pc = &seqData[temp16];
                             break;
                     }
                 } else {
@@ -2355,12 +2402,15 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 #endif
 
                     case 0x90: // chan_setlayer
-                        temp16 = m64_read_s16(state);
-                        if (seq_channel_set_layer(seqChannel, loBits) == 0) {
-                            if (loBits < LAYERS_MAX) {
-                                seqChannel->layers[loBits]->scriptState.pc = seqPlayer->seqData + temp16;
-                            }
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|SETLAYER: Undefined layer in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        } else if (loBits >= LAYERS_MAX || seq_channel_set_layer(seqChannel, loBits) != 0) {
+                            break;
                         }
+
+                        seqChannel->layers[loBits]->scriptState.pc = &seqData[temp32];
                         break;
 
                     case 0xa0: // chan_freelayer
@@ -2368,13 +2418,17 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
 
                     case 0xb0: // chan_dynsetlayer
-                        if (value != -1 && seq_channel_set_layer(seqChannel, loBits) != -1) {
-                            seqData = (*seqChannel->dynTable)[value];
-                            temp16 = ((seqData[0] << 8) + seqData[1]);
-                            if (loBits < LAYERS_MAX) {
-                                seqChannel->layers[loBits]->scriptState.pc = seqPlayer->seqData + temp16;
-                            }
+                        if (loBits >= LAYERS_MAX || value == -1 || seq_channel_set_layer(seqChannel, loBits) != 0) {
+                            break;
                         }
+                          
+                        data = (*seqChannel->dynTable)[value];
+                        temp16 = ((data[0] << 8) + data[1]);
+                        if (temp16 >= seqLen) {
+                            LOG_ERROR("CHANNEL|SETLAYER [DYNAMIC]: Undefined layer in sequence %x; seqId %d, channel %x, address %x", temp16, seqPlayer->seqId, seqChannel, state->pc);
+                            break;
+                        }
+                        seqChannel->layers[loBits]->scriptState.pc = &seqData[temp16];
                         break;
 
 #ifndef VERSION_EU
@@ -2389,8 +2443,12 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 #else
                     case 0x10: // chan_startchannel
 #endif
-                        temp16 = m64_read_s16(state);
-                        sequence_channel_enable(seqPlayer, loBits, seqPlayer->seqData + temp16);
+                        temp32 = m64_read_u16(state);
+                        if (temp32 < 0 || temp32 >= seqLen) {
+                            LOG_ERROR("CHANNEL|STARTCHANNEL: Undefined channel in sequence %x; seqId %d, address %x", temp32, seqPlayer->seqId, state->pc);
+                            break;
+                        }
+                        sequence_channel_enable(seqPlayer, loBits, &seqData[temp32]);
                         break;
 
 #ifndef VERSION_SH
@@ -2652,7 +2710,7 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
                         if (value < 0) {
                             break;
                         }
-                        state->pc = seqPlayer->seqData + u16v;
+                        state->pc = &seqPlayer->seqData[u16v];
                         break;
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
@@ -2971,17 +3029,11 @@ void sequence_player_process_sequence(struct SequencePlayer *seqPlayer) {
 
 // This runs 240 times per second.
 void process_sequences(UNUSED s32 iterationsRemaining) {
-    s32 i;
-    for (i = 0; i < SEQUENCE_PLAYERS; i++) {
-        if (gSequencePlayers[i].enabled == TRUE) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
-            sequence_player_process_sequence(&gSequencePlayers[i]);
-            sequence_player_process_sound(&gSequencePlayers[i]);
-#else
-            sequence_player_process_sequence(gSequencePlayers + i);
-            sequence_player_process_sound(gSequencePlayers + i);
-#endif
-        }
+    for (s32 i = 0; i < SEQUENCE_PLAYERS; i++) {
+        if (gSequencePlayers[i].enabled == FALSE) { continue; }
+        
+        sequence_player_process_sequence(&gSequencePlayers[i]);
+        sequence_player_process_sound(&gSequencePlayers[i]);
     }
 #if defined(VERSION_JP) || defined(VERSION_US)
     reclaim_notes();

@@ -112,7 +112,7 @@ extern u16 gUnused80226E98[0x10];
 
 extern u32 gAudioRandom;
 
-#define EXT_AUDIO_HEAP_SIZE      0x27400
+#define EXT_AUDIO_HEAP_SIZE      0x125130
 #define EXT_AUDIO_INIT_POOL_SIZE 0x02000
 
 #if defined(VERSION_EU) || defined(VERSION_SH)

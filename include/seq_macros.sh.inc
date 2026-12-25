@@ -21,17 +21,17 @@
 
 .macro seq_bltz_rel a
     .byte 0xf2
-    .byte (\a - sequence_start) >> 8, (\a - sequence_start) & 0xff
+    .byte (\a - sequence_start) & 0xff
 .endm
 
 .macro seq_beqz_rel a
     .byte 0xf3
-    .byte (\a - sequence_start) >> 8, (\a - sequence_start) & 0xff
+    .byte (\a - sequence_start) & 0xff
 .endm
 
 .macro seq_jump_rel a
     .byte 0xf4
-    .byte (\a - sequence_start) >> 8, (\a - sequence_start) & 0xff
+    .byte (\a - sequence_start) & 0xff
 .endm
 
 # chan commands
@@ -107,9 +107,10 @@
     .byte 0xea
 .endm
 
-.macro chan_setbankandinstr a
+.macro chan_setbankandinstr a, b
     .byte 0xeb
     .byte \a
+    .byte \b
 .endm
 
 .macro chan_resetvibrato

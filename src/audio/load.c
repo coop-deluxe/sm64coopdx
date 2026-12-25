@@ -82,7 +82,7 @@ OSMesg gAudioDmaMesg = { 0 };
 OSIoMesg gAudioDmaIoMesg = { 0 };
 
 // increased from defaults to allow more sounds to play
-#define SAMPLE_DMA_COUNT 0x100
+#define SAMPLE_DMA_COUNT 0x200
 
 #ifdef VERSION_SH
 struct SharedDma *sSampleDmas = NULL; // sh: 0x803503D0
@@ -109,7 +109,7 @@ ALSeqFile *gAlTbl = NULL;
 u8 *gAlBankSets = NULL;
 u16 gSequenceCount = 0;
 
-struct CtlEntry *gCtlEntries; // sh: 0x803505F8
+struct CtlEntry *gCtlEntries = NULL; // sh: 0x803505F8
 
 #if defined(VERSION_EU)
 u32 padEuBss1;
@@ -122,9 +122,9 @@ s32 gAiFrequency;
 struct AudioBufferParametersEU gAudioBufferParameters;
 #endif
 
-u32 sDmaBufSize;
-s32 gMaxAudioCmds;
-s32 gMaxSimultaneousNotes;
+u32 sDmaBufSize = 0;
+s32 gMaxAudioCmds = 0;
+s32 gMaxSimultaneousNotes = 0;
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
 s16 gTempoInternalToExternal;
@@ -231,11 +231,7 @@ void decrease_sample_dma_ttls() {
     u32 i;
 
     for (i = 0; i < sSampleDmaListSize1; i++) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
         struct SharedDma *temp = &sSampleDmas[i];
-#else
-        struct SharedDma *temp = sSampleDmas + i;
-#endif
         if (temp->ttl != 0) {
             temp->ttl--;
             if (temp->ttl == 0) {
@@ -246,11 +242,7 @@ void decrease_sample_dma_ttls() {
     }
 
     for (i = sSampleDmaListSize1; i < gSampleDmaNumListItems; i++) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
         struct SharedDma *temp = &sSampleDmas[i];
-#else
-        struct SharedDma *temp = sSampleDmas + i;
-#endif
         if (temp->ttl != 0) {
             temp->ttl--;
             if (temp->ttl == 0) {
@@ -296,11 +288,7 @@ void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
 
     if (arg2 != 0 || *dmaIndexRef >= sSampleDmaListSize1) {
         for (i = sSampleDmaListSize1; i < gSampleDmaNumListItems; i++) {
-#if defined(VERSION_EU) || defined(VERSION_SH)
             dma = &sSampleDmas[i];
-#else
-            dma = sSampleDmas + i;
-#endif
             bufferPos = devAddr - dma->source;
             if (0 <= bufferPos && (size_t) bufferPos <= dma->bufSize - size) {
                 // We already have a DMA request for this memory range.
@@ -347,10 +335,6 @@ void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
                 // Move the DMA out of the reuse queue, by swapping it with the
                 // tail, and then incrementing the tail.
                 if (dma->reuseIndex != sSampleDmaReuseQueueTail1) {
-#if defined(VERSION_EU)
-                    if (1) {
-                    }
-#endif
                     sSampleDmaReuseQueue1[dma->reuseIndex] =
                         sSampleDmaReuseQueue1[sSampleDmaReuseQueueTail1];
                     sSampleDmas[sSampleDmaReuseQueue1[sSampleDmaReuseQueueTail1]].reuseIndex =
@@ -368,9 +352,6 @@ void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
     }
 
     if (!hasDma) {
-#ifdef VERSION_SH
-        if (1) {}
-#endif
         // Allocate a DMA from reuse queue 1. This queue will hopefully never
         // be empty, since TTL 2 is so small.
         dmaIndex = sSampleDmaReuseQueue1[sSampleDmaReuseQueueTail1++];
@@ -416,14 +397,18 @@ void init_sample_dma_buffers(UNUSED s32 arg0) {
     sDmaBufSize = 144 * 9 * 4;
 #endif
 
-    // Sanity check to prevent a buffer overflow into memory we're not supposed to touch.
-    assert(gSampleDmaNumListItems < SAMPLE_DMA_COUNT);
-
 #if defined(VERSION_EU) || defined(VERSION_SH)
-    for (s32 i = 0; i < gMaxSimultaneousNotes * 3 * gAudioBufferParameters.presetUnk4; i++)
+    s32 gSampleDmaNumListItemCount = gMaxSimultaneousNotes * 3 * gAudioBufferParameters.presetUnk4;
 #else
-    for (s32 i = 0; i < gMaxSimultaneousNotes * 3; i++)
+    s32 gSampleDmaNumListItemCount = gMaxSimultaneousNotes * 3;
 #endif
+
+    // Sanity check to prevent a buffer overflow into memory we're not supposed to touch.
+    assert(gSampleDmaNumListItems < SAMPLE_DMA_COUNT && gSampleDmaNumListItemCount < SAMPLE_DMA_COUNT);
+    
+    //LOG_DEBUG("gSampleDmaNumListItems is estimated to be 0x%x.", gSampleDmaNumListItemCount);
+
+    for (s32 i = 0; i < gSampleDmaNumListItemCount; i++)
     {
 #if defined(VERSION_SH)
         if ((sSampleDmas[gSampleDmaNumListItems].buffer = sound_alloc_uninitialized(&gNotesAndBuffersPool, sDmaBufSize)) == NULL) {
@@ -431,13 +416,7 @@ void init_sample_dma_buffers(UNUSED s32 arg0) {
         }
 #else
         sSampleDmas[gSampleDmaNumListItems].buffer = soundAlloc(&gNotesAndBuffersPool, sDmaBufSize);
-        if (sSampleDmas[gSampleDmaNumListItems].buffer == NULL) {
-#if defined(VERSION_EU)
-            break;
-#else
-            goto out1;
-#endif
-        }
+        if (sSampleDmas[gSampleDmaNumListItems].buffer == NULL) { break; }
 #endif
         sSampleDmas[gSampleDmaNumListItems].bufSize = sDmaBufSize;
         sSampleDmas[gSampleDmaNumListItems].source = 0;
@@ -447,9 +426,6 @@ void init_sample_dma_buffers(UNUSED s32 arg0) {
         gSampleDmaNumListItems++;
         assert(gSampleDmaNumListItems < SAMPLE_DMA_COUNT);
     }
-#if defined(VERSION_JP) || defined(VERSION_US)
-out1:
-#endif
 
     for (s32 i = 0; (u32) i < gSampleDmaNumListItems; i++) {
         sSampleDmaReuseQueue1[i] = (u8) i;
@@ -471,6 +447,9 @@ out1:
 #else
     sDmaBufSize = 160 * 9 * 4;
 #endif
+
+    //LOG_DEBUG("Need 0x%x bytes from gNotesAndBuffersPool for %d notes, 0x%x remains in pool. Pool size is 0x%x.", gMaxSimultaneousNotes * sDmaBufSize, gMaxSimultaneousNotes, gNotesAndBuffersPool.start + gNotesAndBuffersPool.size - gNotesAndBuffersPool.cur, gNotesAndBuffersPool.size);
+    
     for (s32 i = 0; i < gMaxSimultaneousNotes; i++) {
 #if defined(VERSION_SH)
         if ((sSampleDmas[gSampleDmaNumListItems].buffer = sound_alloc_uninitialized(&gNotesAndBuffersPool, sDmaBufSize)) == NULL) {

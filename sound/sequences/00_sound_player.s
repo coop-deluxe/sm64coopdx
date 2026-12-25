@@ -21,7 +21,7 @@ seq_setmutescale 0
 seq_settempo 120
 
 seq_initchannels_extended 0, 0xffffffffffffffff
-seq_initchannels_extended 1, 0xffffffffffffffff
+seq_initchannels_extended 1, 0x00000000000001ff
 
 # SOUND_BANK_ACTION
 seq_startchannel_extended 0, .channel0
