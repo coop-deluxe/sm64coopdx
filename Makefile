@@ -1312,17 +1312,17 @@ $(ENDIAN_BITWIDTH): $(TOOLS_DIR)/determine-endian-bitwidth.c
 	@$(RM) $@.dummy1
 	@$(RM) $@.dummy2
 
-$(SOUND_BIN_DIR)/sound_data.tbl: sound/sound_data_compressed.tbl
+$(SOUND_BIN_DIR)/sound_data.tbl: sound/compressed/$(VERSION)/sound_data_compressed$(TARGET_BITS).tbl
 	@$(PRINT) "$(GREEN)Decompressing:  $(BLUE)$@ $(NO_COL)\n"
-	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/sound_data_compressed.tbl $(SOUND_BIN_DIR)/sound_data.tbl
+	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/compressed/$(VERSION)/sound_data_compressed$(TARGET_BITS).tbl $(SOUND_BIN_DIR)/sound_data.tbl
 
-$(SOUND_BIN_DIR)/sound_data.ctl: sound/sound_data_compressed.ctl
+$(SOUND_BIN_DIR)/sound_data.ctl: sound/compressed/$(VERSION)/sound_data_compressed$(TARGET_BITS).ctl
 	@$(PRINT) "$(GREEN)Decompressing:  $(BLUE)$@ $(NO_COL)\n"
-	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/sound_data_compressed.ctl $(SOUND_BIN_DIR)/sound_data.ctl
+	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/compressed/$(VERSION)/sound_data_compressed$(TARGET_BITS).ctl $(SOUND_BIN_DIR)/sound_data.ctl
 
-$(SOUND_BIN_DIR)/bank_sets: sound/bank_sets_compressed
+$(SOUND_BIN_DIR)/bank_sets: sound/compressed/$(VERSION)/bank_sets_compressed$(TARGET_BITS)
 	@$(PRINT) "$(GREEN)Decompressing:  $(BLUE)$@ $(NO_COL)\n"
-	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/bank_sets_compressed $(SOUND_BIN_DIR)/bank_sets
+	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/compressed/$(VERSION)/bank_sets_compressed$(TARGET_BITS) $(SOUND_BIN_DIR)/bank_sets
 
 $(SOUND_BIN_DIR)/ctl_header: $(SOUND_BIN_DIR)/sound_data.ctl
 	@true
@@ -1330,9 +1330,9 @@ $(SOUND_BIN_DIR)/ctl_header: $(SOUND_BIN_DIR)/sound_data.ctl
 $(SOUND_BIN_DIR)/tbl_header: $(SOUND_BIN_DIR)/sound_data.ctl
 	@true
 
-$(SOUND_BIN_DIR)/sequences.bin: sound/sequences_compressed.bin
+$(SOUND_BIN_DIR)/sequences.bin: sound/compressed/$(VERSION)/sequences_compressed$(TARGET_BITS).bin
 	@$(PRINT) "$(GREEN)Decompressing:  $(BLUE)$@ $(NO_COL)\n"
-	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/sequences_compressed.bin $(SOUND_BIN_DIR)/sequences.bin
+	$(V)$(PYTHON) $(TOOLS_DIR)/decompress.py sound/compressed/$(VERSION)/sequences_compressed$(TARGET_BITS).bin $(SOUND_BIN_DIR)/sequences.bin
 
 $(SOUND_BIN_DIR)/sequences_header: $(SOUND_BIN_DIR)/sequences.bin
 	@true
@@ -1345,13 +1345,13 @@ sound: sound/sequences.json sound/sound_banks/ $(SOUND_BANK_FILES) $(SOUND_SAMPL
 	@$(PRINT) "$(GREEN)Generating sound data$(NO_COL)"
 	$(V)$(PYTHON) $(TOOLS_DIR)/assemble_sound.py $(BUILD_DIR)/sound/samples/ sound/sound_banks/ $(SOUND_BIN_DIR)/sound_data.ctl $(SOUND_BIN_DIR)/ctl_header $(SOUND_BIN_DIR)/sound_data.tbl $(SOUND_BIN_DIR)/tbl_header $(C_DEFINES) $$(cat $(ENDIAN_BITWIDTH))
 	@$(PRINT) "$(GREEN)...compressed$(NO_COL)\n"
-	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/sound_data.tbl sound/sound_data_compressed.tbl
-	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/sound_data.ctl sound/sound_data_compressed.ctl
+	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/sound_data.tbl sound/compressed/$(VERSION)/sound_data_compressed$(TARGET_BITS).tbl
+	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/sound_data.ctl sound/compressed/$(VERSION)/sound_data_compressed$(TARGET_BITS).ctl
 	@$(PRINT) "$(GREEN)Generating sequence data$(NO_COL)"
 	$(V)$(PYTHON) $(TOOLS_DIR)/assemble_sound.py --sequences $(SOUND_BIN_DIR)/sequences.bin $(SOUND_BIN_DIR)/sequences_header $(SOUND_BIN_DIR)/bank_sets sound/sound_banks/ sound/sequences.json $(SOUND_SEQUENCE_FILES) $(C_DEFINES) $$(cat $(ENDIAN_BITWIDTH))
 	@$(PRINT) "$(GREEN)...compressed$(NO_COL)\n"
-	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/bank_sets sound/bank_sets_compressed
-	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/sequences.bin sound/sequences_compressed.bin
+	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/bank_sets sound/compressed/$(VERSION)/bank_sets_compressed$(TARGET_BITS)
+	$(V)$(PYTHON) $(TOOLS_DIR)/compress.py $(SOUND_BIN_DIR)/sequences.bin sound/compressed/$(VERSION)/sequences_compressed$(TARGET_BITS).bin
 
 
 #==============================================================================#
