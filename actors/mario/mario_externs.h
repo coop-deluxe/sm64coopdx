@@ -6,6 +6,8 @@ extern ALIGNED8 const Texture mario_texture_mustache[];
 extern ALIGNED8 const Texture mario_texture_eyes_front[];
 extern ALIGNED8 const Texture mario_texture_eyes_half_closed[];
 extern ALIGNED8 const Texture mario_texture_eyes_closed[];
+extern ALIGNED8 const Texture mario_texture_eyes_closed_unused1[];
+extern ALIGNED8 const Texture mario_texture_eyes_closed_unused2[];
 extern ALIGNED8 const Texture mario_texture_eyes_right[];
 extern ALIGNED8 const Texture mario_texture_eyes_left[];
 extern ALIGNED8 const Texture mario_texture_eyes_up[];
