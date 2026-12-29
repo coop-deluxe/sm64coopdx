@@ -26,6 +26,7 @@ void network_delayed_packet_object_remember(struct Packet* p) {
     struct DelayedPacketObject* node = calloc(1, sizeof(struct DelayedPacketObject));
     packet_duplicate(p, &node->p);
     node->p.cursor = p->cursor;
+    node->p.localIndex = p->localIndex;
     node->next = NULL;
 
     LOG_INFO("saving delayed object");
