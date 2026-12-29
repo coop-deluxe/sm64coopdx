@@ -391,7 +391,7 @@ u8 bhv_king_bobomb_ignore_if_true(void) {
 
 void bhv_king_bobomb_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->override_ownership = bhv_king_bobomb_override_ownership;
             so->ignore_if_true = bhv_king_bobomb_ignore_if_true;

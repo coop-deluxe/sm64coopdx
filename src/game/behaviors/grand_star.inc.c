@@ -24,7 +24,7 @@ void bhv_grand_star_init(void) {
     struct Object *other = cur_obj_nearest_object_with_behavior(bhvGrandStar);
     if (other == NULL) {
         if (!sync_object_is_initialized(o->oSyncID)) {
-            struct SyncObject *so = sync_object_init(o, 4000.0f);
+            struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
             if (so) {
                 sync_object_init_field(o, o->header.gfx.scale[0]);
                 sync_object_init_field(o, o->header.gfx.scale[1]);

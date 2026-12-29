@@ -27,7 +27,7 @@ s32 check_if_moving_over_floor(f32 maxDistToFloor, f32 distance) {
 
 void bhv_pushable_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 1000.0f);
+        sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 1000.0f);
         sync_object_init_field(o, o->oMoveAngleYaw);
     }
 

@@ -22,7 +22,7 @@ void bhv_sunken_ship_part_loop(void) {
 
 void bhv_ship_part_3_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->maxUpdateRate = 5.0f;
             sync_object_init_field(o, o->oFaceAnglePitch);
@@ -46,7 +46,7 @@ void bhv_ship_part_3_loop(void) {
 
 void bhv_jrb_sliding_box_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->maxUpdateRate = 5.0f;
             sync_object_init_field(o, o->oFaceAnglePitch);

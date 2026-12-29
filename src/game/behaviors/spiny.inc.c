@@ -234,7 +234,7 @@ void bhv_spiny_override_ownership(u8* shouldOverride, u8* shouldOwn) {
 void bhv_spiny_update(void) {
     // PARTIAL_UPDATE
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->syncDeathEvent = FALSE;
             so->on_received_post = bhv_spiny_on_received_post;

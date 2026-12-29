@@ -135,7 +135,7 @@ void bhv_flying_bookend_loop(void) {
 }
 
 void bhv_bookend_spawn_loop(void) {
-    if (!sync_object_is_initialized(o->oSyncID)) { sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS); }
+    if (!sync_object_is_initialized(o->oSyncID)) { sync_object_init(o, SYNC_MODE_ONLY_EVENTS); }
 
     struct MarioState* marioState = nearest_mario_state_to_object(o);
     if (marioState && marioState->playerIndex != 0) { return; }
@@ -274,7 +274,7 @@ static u8 bhv_haunted_bookshelf_manager_ignore_if_true(void) {
 
 void bhv_haunted_bookshelf_manager_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->syncDeathEvent = FALSE;
             so->override_ownership = bhv_haunted_bookshelf_manager_override_ownership;
@@ -310,7 +310,7 @@ void bhv_haunted_bookshelf_manager_loop(void) {
 
 void bhv_book_switch_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->override_ownership = bhv_haunted_bookshelf_manager_override_ownership;
             so->ignore_if_true = bhv_haunted_bookshelf_manager_ignore_if_true;

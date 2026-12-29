@@ -29,7 +29,7 @@ static struct ObjectHitbox sChainChompHitbox = {
  */
 void bhv_chain_chomp_chain_part_update(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_DEATH);
+        sync_object_init(o, SYNC_MODE_ONLY_DEATH);
     }
 
     if (!o->parentObj) { return; }
@@ -479,7 +479,7 @@ static void chain_chomp_act_unload_chain(void) {
  */
 void bhv_chain_chomp_update(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 1000.0f);
+        struct SyncObject* so = sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 1000.0f);
         if (so) {
             so->syncDeathEvent = FALSE;
             sync_object_init_field(o, o->oChainChompUnk104);
@@ -505,7 +505,7 @@ void bhv_chain_chomp_update(void) {
  */
 void bhv_wooden_post_update(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oBehParams);
         sync_object_init_field(o, o->oWoodenPostMarioPounding);
         sync_object_init_field(o, o->oWoodenPostOffsetY);

@@ -57,7 +57,7 @@ static void cloud_act_fwoosh_hidden(void) {
  */
 static void cloud_fwoosh_update(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->header.gfx.scale[0]);
         sync_object_init_field(o, o->oCloudCenterX);
         sync_object_init_field(o, o->oCloudCenterY);

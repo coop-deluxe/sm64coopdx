@@ -46,7 +46,7 @@ static void bhv_fire_spitter_on_received_post(UNUSED u8 localIndex) {
 
 void bhv_fire_spitter_update(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->on_received_post = bhv_fire_spitter_on_received_post;
             sync_object_init_field(o, o->oAction);

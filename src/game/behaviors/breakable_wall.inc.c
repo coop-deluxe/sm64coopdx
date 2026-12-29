@@ -2,7 +2,7 @@
 
 void bhv_wf_breakable_wall_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oBreakableWallForce);
     }
 

@@ -30,7 +30,7 @@ static void bhv_bowser_bomb_interacted(void) {
 void bhv_bowser_bomb_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
         networkBowserBombHit = 0;
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->syncDeathEvent = FALSE;
             sync_object_init_field(o, networkBowserBombHit);

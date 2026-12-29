@@ -86,6 +86,7 @@
 - [StarsNeededForDialog](#StarsNeededForDialog)
 - [StaticObjectCollision](#StaticObjectCollision)
 - [Surface](#Surface)
+- [SyncObject](#SyncObject)
 - [TextureInfo](#TextureInfo)
 - [Vec2f](#Vec2f)
 - [Vec2i](#Vec2i)
@@ -3020,6 +3021,24 @@
 | modifiedTimestamp | `integer` |  |
 | socId | `integer` | read-only |
 | object | [Object](structs.md#Object) |  |
+
+[:arrow_up_small:](#)
+
+<br />
+
+## SyncObject
+
+| Field | Type | Access |
+| ----- | ---- | ------ |
+| id | `integer` | read-only |
+| o | [Object](structs.md#Object) | read-only |
+| syncMode | [enum SyncMode](constants.md#enum-SyncMode) | read-only |
+| maxSyncDistance | `number` |  |
+| owned | `boolean` | read-only |
+| randomSeed | `integer` | read-only |
+| syncDeathEvent | `boolean` |  |
+| minUpdateRate | `number` |  |
+| maxUpdateRate | `number` |  |
 
 [:arrow_up_small:](#)
 

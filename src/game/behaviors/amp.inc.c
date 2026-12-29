@@ -205,7 +205,7 @@ static void amp_attack_cooldown_loop(void) {
  */
 void bhv_homing_amp_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, 4000.0f);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             sync_object_init_field(o, o->oAmpYPhase);
             sync_object_init_field(o, o->oAnimState);
@@ -352,7 +352,7 @@ static void circling_amp_idle_loop(void) {
  */
 void bhv_circling_amp_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, 4000.0f);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             sync_object_init_field(o, o->oAmpYPhase);
             sync_object_init_field(o, o->oAnimState);

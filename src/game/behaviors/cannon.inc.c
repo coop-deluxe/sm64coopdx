@@ -214,7 +214,7 @@ void bhv_cannon_override_ownership(u8* shouldOverride, u8* shouldOwn) {
 
 void bhv_cannon_base_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             so->on_received_post = cannon_on_received_post;
             so->override_ownership = bhv_cannon_override_ownership;

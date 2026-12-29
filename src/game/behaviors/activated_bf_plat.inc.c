@@ -56,7 +56,7 @@ void bhv_activated_back_and_forth_platform_init(void) {
 
     o->oActivatedBackAndForthPlatformStartYaw = o->oFaceAngleYaw;
 
-    sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+    sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     sync_object_init_field(o, o->oPosX);
     sync_object_init_field(o, o->oPosY);
     sync_object_init_field(o, o->oPosZ);

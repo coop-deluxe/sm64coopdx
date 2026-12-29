@@ -2,7 +2,7 @@
 
 void bhv_lll_sinking_rock_block_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 1000.0f);
+        sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 1000.0f);
         sync_object_init_field(o, o->oSinkWhenSteppedOnUnk104);
         sync_object_init_field(o, o->oGraphYOffset);
     }

@@ -130,7 +130,7 @@ void bhv_lll_bowser_puzzle_loop(void) {
     s32 distanceToPlayer = player ? dist_between_objects(o, player) : 10000;
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             sync_object_init_field(o, o->oAction);
             sync_object_init_field(o, o->oPrevAction);

@@ -71,7 +71,7 @@ static void mad_piano_act_attack(void) {
 
 void bhv_mad_piano_update(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
     }
 
     if (!(o->activeFlags & ACTIVE_FLAG_IN_DIFFERENT_ROOM)) {

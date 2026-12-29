@@ -244,7 +244,7 @@ static void enemy_lakitu_act_main(void) {
 void bhv_enemy_lakitu_update(void) {
     // PARTIAL_UPDATE
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->oEnemyLakituBlinkTimer);
         sync_object_init_field(o, o->oEnemyLakituSpinyCooldown);
         sync_object_init_field(o, o->oEnemyLakituFaceForwardCountdown);

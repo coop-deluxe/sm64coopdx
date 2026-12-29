@@ -38,7 +38,7 @@ static void bhv_bully_override_ownership(u8* shouldOverride, u8* shouldOwn) {
 }
 
 static void bhv_bully_network_init(void) {
-    struct SyncObject* so = sync_object_init(o, 4000.0f);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (so) {
         sync_object_init_field(o, o->oFlags);
         sync_object_init_field(o, o->oBullyKBTimerAndMinionKOCounter);

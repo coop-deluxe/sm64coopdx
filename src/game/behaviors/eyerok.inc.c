@@ -72,7 +72,7 @@ void bhv_eyerok_boss_init(void) {
     hands[0] = eyerok_spawn_hand(-1, MODEL_EYEROK_LEFT_HAND, bhvEyerokHand);
     hands[1] = eyerok_spawn_hand(1, MODEL_EYEROK_RIGHT_HAND, bhvEyerokHand);
 
-    struct SyncObject* so = sync_object_init(o, 4000.0f);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (!so) { return; }
     so->override_ownership = bhv_eyerok_boss_override_ownership;
     so->ignore_if_true = bhv_eyerok_boss_ignore_if_true;

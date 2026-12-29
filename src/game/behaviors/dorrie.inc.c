@@ -165,7 +165,7 @@ void bhv_dorrie_update(void) {
 
     if (!sync_object_is_initialized(o->oSyncID)) {
         for (s32 i = 0; i < MAX_PLAYERS; i++) { dorrieLiftingPlayer[i] = FALSE; }
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->ignore_if_true = bhv_dorrie_ignore_if_true;
             sync_object_init_field(o, o->oDorrieOffsetY);

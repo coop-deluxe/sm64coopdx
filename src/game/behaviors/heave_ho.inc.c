@@ -132,7 +132,7 @@ u8 bhv_heave_ho_ignore_if_true(void) {
 
 void bhv_heave_ho_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so != NULL) {
             so->override_ownership = bhv_heave_ho_override_ownership;
             so->ignore_if_true = bhv_heave_ho_ignore_if_true;

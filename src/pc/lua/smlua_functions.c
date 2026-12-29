@@ -232,6 +232,30 @@ int smlua_func_reset_level(lua_State* L) {
     return 1;
 }
 
+void* get_object_field_from_name(struct Object* obj, const char* name, u8* outSize) {
+    struct LuaObjectField* data = smlua_get_object_field(LOT_OBJECT, name);
+    *outSize = 0;
+
+    if (data == NULL) {
+        data = smlua_get_custom_field(obj, name, gLuaActiveMod);
+        
+        if (data == NULL) { return NULL;}
+    }
+
+    switch (data->valueType) {
+        case LVT_U8: *outSize = sizeof(u8); break;
+        case LVT_U16: *outSize = sizeof(u16); break;
+        case LVT_U32: *outSize = sizeof(u32); break;
+        case LVT_S8: *outSize = sizeof(s8); break;
+        case LVT_S16: *outSize = sizeof(s16); break;
+        case LVT_S32: *outSize = sizeof(s32); break;
+        case LVT_F32: *outSize = sizeof(f32); break;
+        default: break;
+    }
+
+    return ((u8*)(intptr_t)obj) + data->valueOffset;
+}
+
 int smlua_func_network_init_object(lua_State* L) {
     if (!smlua_functions_valid_param_count(L, 3)) { return 0; }
 
@@ -246,7 +270,7 @@ int smlua_func_network_init_object(lua_State* L) {
         return 0;
     }
 
-    struct SyncObject* so = sync_object_init(obj, standardSync ? 4000.0f : SYNC_DISTANCE_ONLY_EVENTS);
+    struct SyncObject* so = sync_object_init(obj, standardSync ? SYNC_MODE_STANDARD : SYNC_MODE_ONLY_EVENTS);
     if (so == NULL) {
         LOG_LUA_LINE("network_init_object: Failed to allocate sync object.");
         return 0;
@@ -262,43 +286,29 @@ int smlua_func_network_init_object(lua_State* L) {
                 lua_pop(L, 1); // pop value
                 continue;
             }
-            const char* fieldIdentifier = smlua_to_string(L, -1);
+            const char* fieldName = smlua_to_string(L, -1);
             if (!gSmLuaConvertSuccess) {
                 LOG_LUA_LINE("Invalid field passed to network_init_object()");
                 lua_pop(L, 1); // pop value
                 continue;
             }
 
-            struct LuaObjectField* data = smlua_get_object_field(LOT_OBJECT, fieldIdentifier);
-            if (data == NULL) {
-                data = smlua_get_custom_field(obj, fieldIdentifier, gLuaActiveMod);
-                if (data == NULL) {
-                    LOG_LUA_LINE("Unknown field passed to network_init_object(): %s", fieldIdentifier);
-                    lua_pop(L, 1); // pop value
-                    continue;
-                }
+            u8 fieldSize;
+            void* field = get_object_field_from_name(obj, fieldName, &fieldSize);
+
+            if (field == NULL) {
+                LOG_LUA_LINE("Unknown field passed to network_init_object(): %s", fieldName);
+                lua_pop(L, 1); // pop value
+                continue;
+            }
+            
+            if (fieldSize == 0) {
+                LOG_LUA_LINE("Invalid field passed to network_init_object(): %s", fieldName);
+                lua_pop(L, 1); // pop value
+                continue;
             }
 
-            // These types are the only ones allowed for `network_init_object`
-            u8 lvtSizeBytes = 0;
-            switch (data->valueType) {
-                case LVT_U8: lvtSizeBytes = sizeof(u8); break;
-                case LVT_U16: lvtSizeBytes = sizeof(u16); break;
-                case LVT_U32: lvtSizeBytes = sizeof(u32); break;
-                case LVT_S8: lvtSizeBytes = sizeof(s8); break;
-                case LVT_S16: lvtSizeBytes = sizeof(s16); break;
-                case LVT_S32: lvtSizeBytes = sizeof(s32); break;
-                case LVT_F32: lvtSizeBytes = sizeof(f32); break;
-                default: {
-                    LOG_LUA_LINE("Invalid field passed to network_init_object(): %s", fieldIdentifier);
-                    lua_pop(L, 1); // pop value
-                    continue;
-                }
-            }
-
-            u8* field = ((u8*)(intptr_t)obj) + data->valueOffset;
-            sync_object_init_field_with_size(obj, field, lvtSizeBytes);
-
+            sync_object_init_field_with_size(obj, field, fieldSize);
             lua_pop(L, 1); // pop value
         }
         lua_pop(L, 1); // pop key

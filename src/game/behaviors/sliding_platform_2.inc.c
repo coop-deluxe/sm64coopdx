@@ -35,7 +35,7 @@ void bhv_sliding_plat_2_init(void) {
 
 void bhv_sliding_plat_2_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->minUpdateRate = 5.0f;
             sync_object_init_field(o, o->oBackAndForthPlatformDirection);

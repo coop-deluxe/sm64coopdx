@@ -67,7 +67,7 @@ void bhv_mips_init(void) {
 
     cur_obj_init_animation(0);
 
-    struct SyncObject* so = sync_object_init(o, 4000.0f);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (so) {
         sync_object_init_field(o, o->oMipsStartWaypointIndex);
         sync_object_init_field(o, o->oForwardVel);

@@ -206,7 +206,7 @@ void bhv_fly_guy_update(void) {
     // PARTIAL_UPDATE (appears in non-roomed levels)
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->oFlyGuyOscTimer);
         sync_object_init_field(o, o->oFlyGuyLungeYDecel);
         sync_object_init_field(o, o->oFlyGuyLungeTargetPitch);

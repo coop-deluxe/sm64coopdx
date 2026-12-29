@@ -17,7 +17,7 @@ void bhv_pyramid_elevator_init(void) {
     }
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         if (so) {
             sync_object_init_field(o, o->oPrevAction);
             sync_object_init_field(o, o->oAction);

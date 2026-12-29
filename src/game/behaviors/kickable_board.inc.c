@@ -28,7 +28,7 @@ void init_kickable_board_rock(void) {
 void bhv_kickable_board_loop(void) {
     struct MarioState* marioState = nearest_mario_state_to_object(o);
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oAction);
         sync_object_init_field(o, o->oAngleVelPitch);
         sync_object_init_field(o, o->oFaceAnglePitch);

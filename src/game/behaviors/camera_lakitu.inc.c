@@ -40,7 +40,7 @@ void bhv_camera_lakitu_init(void) {
     lakituTargetLocalIndex = UNKNOWN_LOCAL_INDEX;
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject *so = sync_object_init(o, 4000.0f);
+        struct SyncObject *so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->ignore_if_true = bhv_camera_lakitu_ignore_if_true;
             so->override_ownership = bhv_camera_lakitu_override_ownership;

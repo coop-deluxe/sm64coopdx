@@ -41,7 +41,7 @@ void bhv_manta_ray_init(void) {
     obj_set_hitbox(o, &sMantaRayHitbox);
     cur_obj_scale(2.5f);
 
-    sync_object_init(o, 4000.0f);
+    sync_object_init(o, SYNC_MODE_STANDARD);
     sync_object_init_field(o, o->oMantaTargetPitch);
     sync_object_init_field(o, o->oMantaTargetYaw);
     sync_object_init_field(o, o->oWaterRingSpawnerRingsCollected);

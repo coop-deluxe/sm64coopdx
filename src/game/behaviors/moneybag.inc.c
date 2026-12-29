@@ -31,7 +31,7 @@ void bhv_moneybag_init(void) {
     cur_obj_init_animation(0);
     o->oOpacity = 0;
 
-    sync_object_init(o, 4000.0f);
+    sync_object_init(o, SYNC_MODE_STANDARD);
     sync_object_init_field(o, o->oHomeX);
     sync_object_init_field(o, o->oHomeY);
     sync_object_init_field(o, o->oHomeZ);
@@ -227,7 +227,7 @@ void bhv_moneybag_hidden_loop(void) {
     obj_set_hitbox(o, &sMoneybagHiddenHitbox);
 
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
         sync_object_init_field(o, o->oAction);
         sync_object_init_field(o, o->oPrevAction);
         sync_object_init_field(o, o->oTimer);

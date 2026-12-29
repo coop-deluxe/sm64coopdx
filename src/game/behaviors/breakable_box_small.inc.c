@@ -20,7 +20,7 @@ void bhv_breakable_box_small_init(void) {
     obj_set_hitbox(o, &sBreakableBoxSmallHitbox);
     o->oAnimState = 1;
     o->activeFlags |= ACTIVE_FLAG_UNK9;
-    sync_object_init(o, 1000.0f);
+    sync_object_init_with_distance(o, SYNC_MODE_STANDARD, 1000.0f);
     sync_object_init_field(o, o->oBreakableBoxSmallReleased);
     sync_object_init_field(o, o->oBreakableBoxSmallFramesSinceReleased);
     sync_object_init_field(o, o->oAnimState);

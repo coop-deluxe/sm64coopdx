@@ -113,7 +113,7 @@ void bhv_coin_formation_spawn_loop(void) {
 
     // give yellow coins a sync id to fix romhack coin formations
     if (!gNetworkAreaLoaded && o->oSyncID == 0) {
-        sync_object_init(o, SYNC_DISTANCE_ONLY_EVENTS);
+        sync_object_init(o, SYNC_MODE_ONLY_EVENTS);
     }
 
     if (o->oTimer == 0) {

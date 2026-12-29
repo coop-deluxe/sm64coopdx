@@ -463,7 +463,7 @@ void bhv_wiggler_on_received_post(UNUSED u8 localIndex) {
 void bhv_wiggler_update(void) {
     // PARTIAL_UPDATE
     if (!sync_object_is_initialized(o->oSyncID)) {
-        struct SyncObject* so = sync_object_init(o, 4000.0f);
+        struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
         if (so) {
             so->ignore_if_true = bhv_wiggler_ignore_if_true;
             so->on_received_pre = bhv_wiggler_on_received_pre;

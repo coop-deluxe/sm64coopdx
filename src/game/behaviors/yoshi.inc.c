@@ -35,7 +35,7 @@ void bhv_yoshi_init(void) {
         o->oAction = YOSHI_ACT_GONE;
     }
 
-    struct SyncObject* so = sync_object_init(o, 4000.0f);
+    struct SyncObject* so = sync_object_init(o, SYNC_MODE_STANDARD);
     if (so != NULL) {
         so->override_ownership = bhv_yoshi_override_ownership;
         sync_object_init_field(o, o->oYoshiBlinkTimer);

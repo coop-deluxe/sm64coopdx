@@ -275,7 +275,7 @@ void (*sWhompActions[])(void) = {
 // MM
 void bhv_whomp_loop(void) {
     if (!sync_object_is_initialized(o->oSyncID)) {
-        sync_object_init(o, 4000.0f);
+        sync_object_init(o, SYNC_MODE_STANDARD);
         sync_object_init_field(o, o->oAngleVelPitch);
         sync_object_init_field(o, o->oFaceAnglePitch);
         sync_object_init_field(o, o->oForwardVel);

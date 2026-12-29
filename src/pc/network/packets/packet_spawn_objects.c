@@ -26,7 +26,7 @@ struct SpawnObjectData {
     u8 setHome;
     u8 globalPlayerIndex;
     u16 extendedModelId;
-    u8 extraFieldCount;
+    u8 syncFieldCount;
 };
 #pragma pack()
 
