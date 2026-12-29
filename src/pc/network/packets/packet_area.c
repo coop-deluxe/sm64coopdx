@@ -113,6 +113,7 @@ void network_send_area(struct NetworkPlayer* toNp) {
 
                 u32 models[] = { model };
                 network_send_spawn_objects_to(toNp->localIndex, spawn_objects, models, 1);
+                network_send_object_reliability_to(toNp->localIndex, so->o, true);
                 LOG_INFO("tx non-static");
             }
         }

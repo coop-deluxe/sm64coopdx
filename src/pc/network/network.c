@@ -195,6 +195,8 @@ bool network_init(enum NetworkType inNetworkType, bool reconnecting) {
     return true;
 }
 
+extern void network_delayed_packet_object_clear(void);
+
 void network_on_init_area(void) {
     // reset loading timer
     networkLoadingLevel = 0;
@@ -203,6 +205,8 @@ void network_on_init_area(void) {
     gNetworkAreaTimer = 0;
     gNetworkAreaTimerClock = clock_elapsed_ticks();
     gNetworkAreaRandomSeed = rand();
+
+    network_delayed_packet_object_clear();
 }
 
 void network_on_loaded_area(void) {
