@@ -2375,6 +2375,7 @@
 <br />
 
 ## network.h
+- SYNC_DISTANCE_INFINITE
 - PACKET_LENGTH
 
 ### enum NetworkSystemType

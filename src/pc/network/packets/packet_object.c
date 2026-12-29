@@ -495,7 +495,7 @@ void network_update_objects(void) {
 
         // calculate the update rate
         float dist = player_distance(&gMarioStates[0], so->o);
-        if (so->maxSyncDistance != 0 && dist > so->maxSyncDistance) { continue; }
+        if (so->maxSyncDistance != SYNC_DISTANCE_INFINITE && dist > so->maxSyncDistance) { continue; }
         float updateRate = dist / 1000.0f;
         if (gMarioStates[0].heldObj == so->o) { updateRate = 0.33f; }
 

@@ -4773,6 +4773,9 @@ MAX_KEYS = 4096
 MAX_KEY_VALUE_LENGTH = 1024
 
 --- @type integer
+SYNC_DISTANCE_INFINITE = 0
+
+--- @type integer
 PACKET_LENGTH = 3000
 
 NS_SOCKET  = 0 --- @type NetworkSystemType

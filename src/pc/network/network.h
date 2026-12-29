@@ -18,6 +18,7 @@
 // Mario 64 specific externs
 extern struct MarioState gMarioStates[];
 
+#define SYNC_DISTANCE_INFINITE 0
 #define PACKET_LENGTH 3000
 #define NETWORKTYPESTR (gNetworkType == NT_CLIENT                            \
                         ? "Client"                                           \
