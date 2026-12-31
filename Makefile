@@ -39,9 +39,16 @@ TARGET_RK3588 ?= 0
 # Makeflag to enable OSX fixes
 OSX_BUILD ?= 0
 
+WINDOWS_BUILD ?= 0
+
 # Specify the target you are building for, TARGET_BITS=0 means native
 TARGET_ARCH ?= native
-TARGET_BITS ?= 0
+
+ifeq ($(WINDOWS_BUILD), 1)
+  TARGET_BITS ?= 0
+else
+  TARGET_BITS ?= 64
+endif
 
 # Disable texture fixes by default (helps with them purists)
 TEXTURE_FIX ?= 0
@@ -78,8 +85,6 @@ NO_BZERO_BCOPY ?= 0
 NO_LDIV ?= 0
 
 # Automatic settings for PC port(s)
-
-WINDOWS_BUILD ?= 0
 
 WINDOWS_AUTO_BUILDER ?= 0
 
