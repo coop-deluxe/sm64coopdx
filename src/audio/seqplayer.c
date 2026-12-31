@@ -2428,7 +2428,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
 
                     case 0xb0: // chan_dynsetlayer
-                        if (value == -1) {
+                        if (value == -1 || seqChannel->dynTable == NULL) {
                             break;
                         }
                         
