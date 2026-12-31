@@ -1304,9 +1304,11 @@ static struct LuaObjectField sLakituStateFields[LUA_LAKITU_STATE_FIELD_COUNT] = 
     { "yaw",                              LVT_S16,     offsetof(struct LakituState, yaw),                              false, LOT_NONE                 },
 };
 
-#define LUA_LEVEL_VALUES_FIELD_COUNT 60
+#define LUA_LEVEL_VALUES_FIELD_COUNT 62
 static struct LuaObjectField sLevelValuesFields[LUA_LEVEL_VALUES_FIELD_COUNT] = {
     { "bubbleOnDeathBarrierInCapStages",  LVT_U8,      offsetof(struct LevelValues, bubbleOnDeathBarrierInCapStages),  false, LOT_NONE          },
+    { "cannonLaunchSpeed",                LVT_F32,     offsetof(struct LevelValues, cannonLaunchSpeed),                false, LOT_NONE          },
+    { "cannonSensitivity",                LVT_F32,     offsetof(struct LevelValues, cannonSensitivity),                false, LOT_NONE          },
     { "ceilNormalMaxY",                   LVT_F32,     offsetof(struct LevelValues, ceilNormalMaxY),                   false, LOT_NONE          },
     { "cellHeightLimit",                  LVT_S16,     offsetof(struct LevelValues, cellHeightLimit),                  false, LOT_NONE          },
     { "coinsRequiredForCoinStar",         LVT_S16,     offsetof(struct LevelValues, coinsRequiredForCoinStar),         false, LOT_NONE          },

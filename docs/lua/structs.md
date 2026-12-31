@@ -1585,6 +1585,8 @@
 | ceilNormalMaxY | `number` |  |
 | skipGoddard | `integer` |  |
 | skipFileSelect | `integer` |  |
+| cannonSensitivity | `number` |  |
+| cannonLaunchSpeed | `number` |  |
 
 [:arrow_up_small:](#)
 

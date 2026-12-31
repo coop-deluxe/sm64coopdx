@@ -111,6 +111,8 @@ struct LevelValues {
     f32 ceilNormalMaxY;
     u8 skipGoddard;
     u8 skipFileSelect;
+    f32 cannonSensitivity;
+    f32 cannonLaunchSpeed;
 };
 
 extern struct LevelValues gLevelValues;
