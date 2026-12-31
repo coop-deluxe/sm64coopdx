@@ -1977,9 +1977,11 @@
 | oUnk94 | `integer` |  |
 | oSyncID | `integer` | read-only |
 | oIntangibleTimer | `integer` |  |
+| oPos | [Vec3f](structs.md#Vec3f) | read-only |
 | oPosX | `number` |  |
 | oPosY | `number` |  |
 | oPosZ | `number` |  |
+| oVel | [Vec3f](structs.md#Vec3f) | read-only |
 | oVelX | `number` |  |
 | oVelY | `number` |  |
 | oVelZ | `number` |  |
@@ -1987,9 +1989,11 @@
 | oForwardVelS32 | `integer` |  |
 | oUnkBC | `number` |  |
 | oUnkC0 | `number` |  |
+| oMoveAngle | [Vec3s](structs.md#Vec3s) | read-only |
 | oMoveAnglePitch | `integer` |  |
 | oMoveAngleYaw | `integer` |  |
 | oMoveAngleRoll | `integer` |  |
+| oFaceAngle | [Vec3s](structs.md#Vec3s) | read-only |
 | oFaceAnglePitch | `integer` |  |
 | oFaceAngleYaw | `integer` |  |
 | oFaceAngleRoll | `integer` |  |
@@ -1999,6 +2003,7 @@
 | oFloorHeight | `number` |  |
 | oMoveFlags | `integer` |  |
 | oAnimState | `integer` |  |
+| oAngleVel | [Vec3s](structs.md#Vec3s) | read-only |
 | oAngleVelPitch | `integer` |  |
 | oAngleVelYaw | `integer` |  |
 | oAngleVelRoll | `integer` |  |
@@ -2008,6 +2013,7 @@
 | oDragStrength | `number` |  |
 | oInteractType | `integer` |  |
 | oInteractStatus | `integer` |  |
+| oParentRelativePos | [Vec3f](structs.md#Vec3f) | read-only |
 | oParentRelativePosX | `number` |  |
 | oParentRelativePosY | `number` |  |
 | oParentRelativePosZ | `number` |  |
@@ -2018,6 +2024,7 @@
 | oBounciness | `number` |  |
 | oDistanceToMario | `number` |  |
 | oAngleToMario | `integer` |  |
+| oHomePos | [Vec3f](structs.md#Vec3f) | read-only |
 | oHomeX | `number` |  |
 | oHomeY | `number` |  |
 | oHomeZ | `number` |  |
@@ -2103,6 +2110,7 @@
 | oBobombBuddyHasTalkedToMario | `integer` |  |
 | oBobombBuddyRole | `integer` |  |
 | oBobombBuddyCannonStatus | `integer` |  |
+| oBobombBuddyPosCopy | [Vec3f](structs.md#Vec3f) | read-only |
 | oBobombBuddyPosXCopy | `number` |  |
 | oBobombBuddyPosYCopy | `number` |  |
 | oBobombBuddyPosZCopy | `number` |  |
@@ -2152,6 +2160,7 @@
 | oBlackSmokeBowserUnkF4 | `number` |  |
 | oBowserKeyScale | `number` |  |
 | oBowserPuzzleCompletionFlags | `integer` |  |
+| oBowserPuzzlePieceOffset | [Vec3f](structs.md#Vec3f) | read-only |
 | oBowserPuzzlePieceOffsetX | `number` |  |
 | oBowserPuzzlePieceOffsetY | `number` |  |
 | oBowserPuzzlePieceOffsetZ | `number` |  |
@@ -2169,6 +2178,7 @@
 | oBubbaUnk1B2 | `integer` |  |
 | oBulletBillInitialMoveYaw | `integer` |  |
 | oBullySubtype | `integer` |  |
+| oBullyPrevPos | [Vec3f](structs.md#Vec3f) | read-only |
 | oBullyPrevX | `number` |  |
 | oBullyPrevY | `number` |  |
 | oBullyPrevZ | `number` |  |
@@ -2351,6 +2361,7 @@
 | oKleptoUnkF8 | `number` |  |
 | oKleptoUnkFC | `number` |  |
 | oKleptoSpeed | `number` |  |
+| oKleptoStartPos | [Vec3f](structs.md#Vec3f) | read-only |
 | oKleptoStartPosX | `number` |  |
 | oKleptoStartPosY | `number` |  |
 | oKleptoStartPosZ | `number` |  |
@@ -2398,12 +2409,14 @@
 | oIntroLakituCloud | [Object](structs.md#Object) |  |
 | oMenuButtonState | `integer` |  |
 | oMenuButtonTimer | `integer` |  |
+| oMenuButtonOrigPos | [Vec3f](structs.md#Vec3f) | read-only |
 | oMenuButtonOrigPosX | `number` |  |
 | oMenuButtonOrigPosY | `number` |  |
 | oMenuButtonOrigPosZ | `number` |  |
 | oMenuButtonScale | `number` |  |
 | oMenuButtonActionPhase | `integer` |  |
 | oMenuButtonIsCustom | `integer` |  |
+| oMantaTargetAngle | [Vec3s](structs.md#Vec3s) | read-only |
 | oMantaTargetPitch | `integer` |  |
 | oMantaTargetYaw | `integer` |  |
 | oMerryGoRoundStopped | `integer` |  |
@@ -2417,6 +2430,7 @@
 | oMoneybagJumpState | `integer` |  |
 | oMontyMoleCurrentHole | [Object](structs.md#Object) |  |
 | oMontyMoleHeightRelativeToFloor | `number` |  |
+| oMontyMoleHolePos | [Vec3f](structs.md#Vec3f) | read-only |
 | oMontyMoleHoleX | `number` |  |
 | oMontyMoleHoleY | `number` |  |
 | oMontyMoleHoleZ | `number` |  |
@@ -2572,9 +2586,11 @@
 | oSwingPlatformAngle | `number` |  |
 | oSwingPlatformSpeed | `number` |  |
 | oSwoopBonkCountdown | `integer` |  |
+| oSwoopTargetAngle | [Vec3s](structs.md#Vec3s) | read-only |
 | oSwoopTargetPitch | `integer` |  |
 | oSwoopTargetYaw | `integer` |  |
 | oThwompRandomTimer | `integer` |  |
+| oTiltingPyramidNormal | [Vec3f](structs.md#Vec3f) | read-only |
 | oTiltingPyramidNormalX | `number` |  |
 | oTiltingPyramidNormalY | `number` |  |
 | oTiltingPyramidNormalZ | `number` |  |
@@ -2664,9 +2680,11 @@
 | oWaterObjUnkF8 | `integer` |  |
 | oWaterObjUnkFC | `integer` |  |
 | oWaterObjUnk100 | `integer` |  |
+| oWaterRingScalePhase | [Vec3s](structs.md#Vec3s) | read-only |
 | oWaterRingScalePhaseX | `integer` |  |
 | oWaterRingScalePhaseY | `integer` |  |
 | oWaterRingScalePhaseZ | `integer` |  |
+| oWaterRingNormal | [Vec3f](structs.md#Vec3f) | read-only |
 | oWaterRingNormalX | `number` |  |
 | oWaterRingNormalY | `number` |  |
 | oWaterRingNormalZ | `number` |  |

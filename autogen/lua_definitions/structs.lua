@@ -1353,9 +1353,11 @@
 --- @field public oUnk94 integer
 --- @field public oSyncID integer
 --- @field public oIntangibleTimer integer
+--- @field public oPos Vec3f
 --- @field public oPosX number
 --- @field public oPosY number
 --- @field public oPosZ number
+--- @field public oVel Vec3f
 --- @field public oVelX number
 --- @field public oVelY number
 --- @field public oVelZ number
@@ -1363,9 +1365,11 @@
 --- @field public oForwardVelS32 integer
 --- @field public oUnkBC number
 --- @field public oUnkC0 number
+--- @field public oMoveAngle Vec3s
 --- @field public oMoveAnglePitch integer
 --- @field public oMoveAngleYaw integer
 --- @field public oMoveAngleRoll integer
+--- @field public oFaceAngle Vec3s
 --- @field public oFaceAnglePitch integer
 --- @field public oFaceAngleYaw integer
 --- @field public oFaceAngleRoll integer
@@ -1375,6 +1379,7 @@
 --- @field public oFloorHeight number
 --- @field public oMoveFlags integer
 --- @field public oAnimState integer
+--- @field public oAngleVel Vec3s
 --- @field public oAngleVelPitch integer
 --- @field public oAngleVelYaw integer
 --- @field public oAngleVelRoll integer
@@ -1384,6 +1389,7 @@
 --- @field public oDragStrength number
 --- @field public oInteractType integer
 --- @field public oInteractStatus integer
+--- @field public oParentRelativePos Vec3f
 --- @field public oParentRelativePosX number
 --- @field public oParentRelativePosY number
 --- @field public oParentRelativePosZ number
@@ -1394,6 +1400,7 @@
 --- @field public oBounciness number
 --- @field public oDistanceToMario number
 --- @field public oAngleToMario integer
+--- @field public oHomePos Vec3f
 --- @field public oHomeX number
 --- @field public oHomeY number
 --- @field public oHomeZ number
@@ -1475,6 +1482,7 @@
 --- @field public oBobombBuddyHasTalkedToMario integer
 --- @field public oBobombBuddyRole integer
 --- @field public oBobombBuddyCannonStatus integer
+--- @field public oBobombBuddyPosCopy Vec3f
 --- @field public oBobombBuddyPosXCopy number
 --- @field public oBobombBuddyPosYCopy number
 --- @field public oBobombBuddyPosZCopy number
@@ -1524,6 +1532,7 @@
 --- @field public oBlackSmokeBowserUnkF4 number
 --- @field public oBowserKeyScale number
 --- @field public oBowserPuzzleCompletionFlags integer
+--- @field public oBowserPuzzlePieceOffset Vec3f
 --- @field public oBowserPuzzlePieceOffsetX number
 --- @field public oBowserPuzzlePieceOffsetY number
 --- @field public oBowserPuzzlePieceOffsetZ number
@@ -1541,6 +1550,7 @@
 --- @field public oBubbaUnk1B2 integer
 --- @field public oBulletBillInitialMoveYaw integer
 --- @field public oBullySubtype integer
+--- @field public oBullyPrevPos Vec3f
 --- @field public oBullyPrevX number
 --- @field public oBullyPrevY number
 --- @field public oBullyPrevZ number
@@ -1723,6 +1733,7 @@
 --- @field public oKleptoUnkF8 number
 --- @field public oKleptoUnkFC number
 --- @field public oKleptoSpeed number
+--- @field public oKleptoStartPos Vec3f
 --- @field public oKleptoStartPosX number
 --- @field public oKleptoStartPosY number
 --- @field public oKleptoStartPosZ number
@@ -1770,12 +1781,14 @@
 --- @field public oIntroLakituCloud Object
 --- @field public oMenuButtonState integer
 --- @field public oMenuButtonTimer integer
+--- @field public oMenuButtonOrigPos Vec3f
 --- @field public oMenuButtonOrigPosX number
 --- @field public oMenuButtonOrigPosY number
 --- @field public oMenuButtonOrigPosZ number
 --- @field public oMenuButtonScale number
 --- @field public oMenuButtonActionPhase integer
 --- @field public oMenuButtonIsCustom integer
+--- @field public oMantaTargetAngle Vec3s
 --- @field public oMantaTargetPitch integer
 --- @field public oMantaTargetYaw integer
 --- @field public oMerryGoRoundStopped integer
@@ -1789,6 +1802,7 @@
 --- @field public oMoneybagJumpState integer
 --- @field public oMontyMoleCurrentHole Object
 --- @field public oMontyMoleHeightRelativeToFloor number
+--- @field public oMontyMoleHolePos Vec3f
 --- @field public oMontyMoleHoleX number
 --- @field public oMontyMoleHoleY number
 --- @field public oMontyMoleHoleZ number
@@ -1944,9 +1958,11 @@
 --- @field public oSwingPlatformAngle number
 --- @field public oSwingPlatformSpeed number
 --- @field public oSwoopBonkCountdown integer
+--- @field public oSwoopTargetAngle Vec3s
 --- @field public oSwoopTargetPitch integer
 --- @field public oSwoopTargetYaw integer
 --- @field public oThwompRandomTimer integer
+--- @field public oTiltingPyramidNormal Vec3f
 --- @field public oTiltingPyramidNormalX number
 --- @field public oTiltingPyramidNormalY number
 --- @field public oTiltingPyramidNormalZ number
@@ -2036,9 +2052,11 @@
 --- @field public oWaterObjUnkF8 integer
 --- @field public oWaterObjUnkFC integer
 --- @field public oWaterObjUnk100 integer
+--- @field public oWaterRingScalePhase Vec3s
 --- @field public oWaterRingScalePhaseX integer
 --- @field public oWaterRingScalePhaseY integer
 --- @field public oWaterRingScalePhaseZ integer
+--- @field public oWaterRingNormal Vec3f
 --- @field public oWaterRingNormalX number
 --- @field public oWaterRingNormalY number
 --- @field public oWaterRingNormalZ number

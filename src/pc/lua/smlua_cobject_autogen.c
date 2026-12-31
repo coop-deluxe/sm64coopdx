@@ -31,6 +31,7 @@
 #include "src/engine/graph_node.h"
 #include "include/PR/gbi.h"
 
+#define LUA_FIELDS
 #include "include/object_fields.h"
 
   ///////////////
@@ -1629,7 +1630,7 @@ static struct LuaObjectField sNetworkPlayerFields[LUA_NETWORK_PLAYER_FIELD_COUNT
     { "type",                   LVT_U8,      offsetof(struct NetworkPlayer, type),                   true,  LOT_NONE          },
 };
 
-#define LUA_OBJECT_FIELD_COUNT 763
+#define LUA_OBJECT_FIELD_COUNT 781
 static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "activeFlags",                                LVT_S16,                 offsetof(struct Object, activeFlags),                                false, LOT_NONE                                  },
     { "allowRemoteInteractions",                    LVT_U8,                  offsetof(struct Object, allowRemoteInteractions),                    false, LOT_NONE                                  },
@@ -1672,6 +1673,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oAmpYPhase",                                 LVT_S32,                 offsetof(struct Object, oAmpYPhase),                                 false, LOT_NONE                                  },
     { "oAngleToHome",                               LVT_S32,                 offsetof(struct Object, oAngleToHome),                               false, LOT_NONE                                  },
     { "oAngleToMario",                              LVT_S32,                 offsetof(struct Object, oAngleToMario),                              false, LOT_NONE                                  },
+    { "oAngleVel",                                  LVT_COBJECT,             offsetof(struct Object, oAngleVel),                                  true,  LOT_VEC3S                                 },
     { "oAngleVelPitch",                             LVT_S32,                 offsetof(struct Object, oAngleVelPitch),                             false, LOT_NONE                                  },
     { "oAngleVelRoll",                              LVT_S32,                 offsetof(struct Object, oAngleVelRoll),                              false, LOT_NONE                                  },
     { "oAngleVelYaw",                               LVT_S32,                 offsetof(struct Object, oAngleVelYaw),                               false, LOT_NONE                                  },
@@ -1703,6 +1705,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oBobombBuddyBlinkTimer",                     LVT_S32,                 offsetof(struct Object, oBobombBuddyBlinkTimer),                     false, LOT_NONE                                  },
     { "oBobombBuddyCannonStatus",                   LVT_S32,                 offsetof(struct Object, oBobombBuddyCannonStatus),                   false, LOT_NONE                                  },
     { "oBobombBuddyHasTalkedToMario",               LVT_S32,                 offsetof(struct Object, oBobombBuddyHasTalkedToMario),               false, LOT_NONE                                  },
+    { "oBobombBuddyPosCopy",                        LVT_COBJECT,             offsetof(struct Object, oBobombBuddyPosCopy),                        true,  LOT_VEC3F                                 },
     { "oBobombBuddyPosXCopy",                       LVT_F32,                 offsetof(struct Object, oBobombBuddyPosXCopy),                       false, LOT_NONE                                  },
     { "oBobombBuddyPosYCopy",                       LVT_F32,                 offsetof(struct Object, oBobombBuddyPosYCopy),                       false, LOT_NONE                                  },
     { "oBobombBuddyPosZCopy",                       LVT_F32,                 offsetof(struct Object, oBobombBuddyPosZCopy),                       false, LOT_NONE                                  },
@@ -1741,6 +1744,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
 //  { "oBowserPuzzlePieceActionList",               LVT_???,                 offsetof(struct Object, oBowserPuzzlePieceActionList),               false, LOT_???                                   }, <--- UNIMPLEMENTED
     { "oBowserPuzzlePieceContinuePerformingAction", LVT_S32,                 offsetof(struct Object, oBowserPuzzlePieceContinuePerformingAction), false, LOT_NONE                                  },
 //  { "oBowserPuzzlePieceNextAction",               LVT_???,                 offsetof(struct Object, oBowserPuzzlePieceNextAction),               false, LOT_???                                   }, <--- UNIMPLEMENTED
+    { "oBowserPuzzlePieceOffset",                   LVT_COBJECT,             offsetof(struct Object, oBowserPuzzlePieceOffset),                   true,  LOT_VEC3F                                 },
     { "oBowserPuzzlePieceOffsetX",                  LVT_F32,                 offsetof(struct Object, oBowserPuzzlePieceOffsetX),                  false, LOT_NONE                                  },
     { "oBowserPuzzlePieceOffsetY",                  LVT_F32,                 offsetof(struct Object, oBowserPuzzlePieceOffsetY),                  false, LOT_NONE                                  },
     { "oBowserPuzzlePieceOffsetZ",                  LVT_F32,                 offsetof(struct Object, oBowserPuzzlePieceOffsetZ),                  false, LOT_NONE                                  },
@@ -1773,6 +1777,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oBullyKBTimerAndMinionKOCounter",            LVT_S32,                 offsetof(struct Object, oBullyKBTimerAndMinionKOCounter),            false, LOT_NONE                                  },
     { "oBullyLastNetworkPlayerIndex",               LVT_S16,                 offsetof(struct Object, oBullyLastNetworkPlayerIndex),               false, LOT_NONE                                  },
     { "oBullyMarioCollisionAngle",                  LVT_S32,                 offsetof(struct Object, oBullyMarioCollisionAngle),                  false, LOT_NONE                                  },
+    { "oBullyPrevPos",                              LVT_COBJECT,             offsetof(struct Object, oBullyPrevPos),                              true,  LOT_VEC3F                                 },
     { "oBullyPrevX",                                LVT_F32,                 offsetof(struct Object, oBullyPrevX),                                false, LOT_NONE                                  },
     { "oBullyPrevY",                                LVT_F32,                 offsetof(struct Object, oBullyPrevY),                                false, LOT_NONE                                  },
     { "oBullyPrevZ",                                LVT_F32,                 offsetof(struct Object, oBullyPrevZ),                                false, LOT_NONE                                  },
@@ -1888,6 +1893,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oEyerokHandUnkFC",                           LVT_S32,                 offsetof(struct Object, oEyerokHandUnkFC),                           false, LOT_NONE                                  },
     { "oEyerokHandWakeUpTimer",                     LVT_S32,                 offsetof(struct Object, oEyerokHandWakeUpTimer),                     false, LOT_NONE                                  },
     { "oEyerokReceivedAttack",                      LVT_S32,                 offsetof(struct Object, oEyerokReceivedAttack),                      false, LOT_NONE                                  },
+    { "oFaceAngle",                                 LVT_COBJECT,             offsetof(struct Object, oFaceAngle),                                 true,  LOT_VEC3S                                 },
     { "oFaceAnglePitch",                            LVT_S32,                 offsetof(struct Object, oFaceAnglePitch),                            false, LOT_NONE                                  },
     { "oFaceAngleRoll",                             LVT_S32,                 offsetof(struct Object, oFaceAngleRoll),                             false, LOT_NONE                                  },
     { "oFaceAngleYaw",                              LVT_S32,                 offsetof(struct Object, oFaceAngleYaw),                              false, LOT_NONE                                  },
@@ -1961,6 +1967,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oHiddenObjectUnkF4",                         LVT_COBJECT_P,           offsetof(struct Object, oHiddenObjectUnkF4),                         false, LOT_OBJECT                                },
 //  { "oHiddenStarLastInteractedObject",            LVT_???,                 offsetof(struct Object, oHiddenStarLastInteractedObject),            false, LOT_???                                   }, <--- UNIMPLEMENTED
     { "oHiddenStarTriggerCounter",                  LVT_S32,                 offsetof(struct Object, oHiddenStarTriggerCounter),                  false, LOT_NONE                                  },
+    { "oHomePos",                                   LVT_COBJECT,             offsetof(struct Object, oHomePos),                                   true,  LOT_VEC3F                                 },
     { "oHomeX",                                     LVT_F32,                 offsetof(struct Object, oHomeX),                                     false, LOT_NONE                                  },
     { "oHomeY",                                     LVT_F32,                 offsetof(struct Object, oHomeY),                                     false, LOT_NONE                                  },
     { "oHomeZ",                                     LVT_F32,                 offsetof(struct Object, oHomeZ),                                     false, LOT_NONE                                  },
@@ -2006,6 +2013,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oKingBobombUnkFC",                           LVT_S32,                 offsetof(struct Object, oKingBobombUnkFC),                           false, LOT_NONE                                  },
     { "oKleptoDistanceToTarget",                    LVT_F32,                 offsetof(struct Object, oKleptoDistanceToTarget),                    false, LOT_NONE                                  },
     { "oKleptoSpeed",                               LVT_F32,                 offsetof(struct Object, oKleptoSpeed),                               false, LOT_NONE                                  },
+    { "oKleptoStartPos",                            LVT_COBJECT,             offsetof(struct Object, oKleptoStartPos),                            true,  LOT_VEC3F                                 },
     { "oKleptoStartPosX",                           LVT_F32,                 offsetof(struct Object, oKleptoStartPosX),                           false, LOT_NONE                                  },
     { "oKleptoStartPosY",                           LVT_F32,                 offsetof(struct Object, oKleptoStartPosY),                           false, LOT_NONE                                  },
     { "oKleptoStartPosZ",                           LVT_F32,                 offsetof(struct Object, oKleptoStartPosZ),                           false, LOT_NONE                                  },
@@ -2042,6 +2050,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oMacroUnk108",                               LVT_F32,                 offsetof(struct Object, oMacroUnk108),                               false, LOT_NONE                                  },
     { "oMacroUnk10C",                               LVT_F32,                 offsetof(struct Object, oMacroUnk10C),                               false, LOT_NONE                                  },
     { "oMacroUnk110",                               LVT_F32,                 offsetof(struct Object, oMacroUnk110),                               false, LOT_NONE                                  },
+    { "oMantaTargetAngle",                          LVT_COBJECT,             offsetof(struct Object, oMantaTargetAngle),                          true,  LOT_VEC3S                                 },
     { "oMantaTargetPitch",                          LVT_S32,                 offsetof(struct Object, oMantaTargetPitch),                          false, LOT_NONE                                  },
     { "oMantaTargetYaw",                            LVT_S32,                 offsetof(struct Object, oMantaTargetYaw),                            false, LOT_NONE                                  },
     { "oMarioBurnTimer",                            LVT_S32,                 offsetof(struct Object, oMarioBurnTimer),                            false, LOT_NONE                                  },
@@ -2063,6 +2072,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oMarioWhirlpoolPosY",                        LVT_F32,                 offsetof(struct Object, oMarioWhirlpoolPosY),                        false, LOT_NONE                                  },
     { "oMenuButtonActionPhase",                     LVT_S32,                 offsetof(struct Object, oMenuButtonActionPhase),                     false, LOT_NONE                                  },
     { "oMenuButtonIsCustom",                        LVT_S32,                 offsetof(struct Object, oMenuButtonIsCustom),                        false, LOT_NONE                                  },
+    { "oMenuButtonOrigPos",                         LVT_COBJECT,             offsetof(struct Object, oMenuButtonOrigPos),                         true,  LOT_VEC3F                                 },
     { "oMenuButtonOrigPosX",                        LVT_F32,                 offsetof(struct Object, oMenuButtonOrigPosX),                        false, LOT_NONE                                  },
     { "oMenuButtonOrigPosY",                        LVT_F32,                 offsetof(struct Object, oMenuButtonOrigPosY),                        false, LOT_NONE                                  },
     { "oMenuButtonOrigPosZ",                        LVT_F32,                 offsetof(struct Object, oMenuButtonOrigPosZ),                        false, LOT_NONE                                  },
@@ -2081,9 +2091,11 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oMontyMoleCurrentHole",                      LVT_COBJECT_P,           offsetof(struct Object, oMontyMoleCurrentHole),                      false, LOT_OBJECT                                },
     { "oMontyMoleHeightRelativeToFloor",            LVT_F32,                 offsetof(struct Object, oMontyMoleHeightRelativeToFloor),            false, LOT_NONE                                  },
     { "oMontyMoleHoleCooldown",                     LVT_S32,                 offsetof(struct Object, oMontyMoleHoleCooldown),                     false, LOT_NONE                                  },
+    { "oMontyMoleHolePos",                          LVT_COBJECT,             offsetof(struct Object, oMontyMoleHolePos),                          true,  LOT_VEC3F                                 },
     { "oMontyMoleHoleX",                            LVT_F32,                 offsetof(struct Object, oMontyMoleHoleX),                            false, LOT_NONE                                  },
     { "oMontyMoleHoleY",                            LVT_F32,                 offsetof(struct Object, oMontyMoleHoleY),                            false, LOT_NONE                                  },
     { "oMontyMoleHoleZ",                            LVT_F32,                 offsetof(struct Object, oMontyMoleHoleZ),                            false, LOT_NONE                                  },
+    { "oMoveAngle",                                 LVT_COBJECT,             offsetof(struct Object, oMoveAngle),                                 true,  LOT_VEC3S                                 },
     { "oMoveAnglePitch",                            LVT_S32,                 offsetof(struct Object, oMoveAnglePitch),                            false, LOT_NONE                                  },
     { "oMoveAngleRoll",                             LVT_S32,                 offsetof(struct Object, oMoveAngleRoll),                             false, LOT_NONE                                  },
     { "oMoveAngleYaw",                              LVT_S32,                 offsetof(struct Object, oMoveAngleYaw),                              false, LOT_NONE                                  },
@@ -2109,6 +2121,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oOpacity",                                   LVT_S32,                 offsetof(struct Object, oOpacity),                                   false, LOT_NONE                                  },
     { "oOpenableGrillUnk88",                        LVT_S32,                 offsetof(struct Object, oOpenableGrillUnk88),                        false, LOT_NONE                                  },
     { "oOpenableGrillUnkF4",                        LVT_COBJECT_P,           offsetof(struct Object, oOpenableGrillUnkF4),                        false, LOT_OBJECT                                },
+    { "oParentRelativePos",                         LVT_COBJECT,             offsetof(struct Object, oParentRelativePos),                         true,  LOT_VEC3F                                 },
     { "oParentRelativePosX",                        LVT_F32,                 offsetof(struct Object, oParentRelativePosX),                        false, LOT_NONE                                  },
     { "oParentRelativePosY",                        LVT_F32,                 offsetof(struct Object, oParentRelativePosY),                        false, LOT_NONE                                  },
     { "oParentRelativePosZ",                        LVT_F32,                 offsetof(struct Object, oParentRelativePosZ),                        false, LOT_NONE                                  },
@@ -2155,6 +2168,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oPokeyNumAliveBodyParts",                    LVT_S32,                 offsetof(struct Object, oPokeyNumAliveBodyParts),                    false, LOT_NONE                                  },
     { "oPokeyTargetYaw",                            LVT_S32,                 offsetof(struct Object, oPokeyTargetYaw),                            false, LOT_NONE                                  },
     { "oPokeyTurningAwayFromWall",                  LVT_S32,                 offsetof(struct Object, oPokeyTurningAwayFromWall),                  false, LOT_NONE                                  },
+    { "oPos",                                       LVT_COBJECT,             offsetof(struct Object, oPos),                                       true,  LOT_VEC3F                                 },
     { "oPosX",                                      LVT_F32,                 offsetof(struct Object, oPosX),                                      false, LOT_NONE                                  },
     { "oPosY",                                      LVT_F32,                 offsetof(struct Object, oPosY),                                      false, LOT_NONE                                  },
     { "oPosZ",                                      LVT_F32,                 offsetof(struct Object, oPosZ),                                      false, LOT_NONE                                  },
@@ -2244,6 +2258,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oSwingPlatformAngle",                        LVT_F32,                 offsetof(struct Object, oSwingPlatformAngle),                        false, LOT_NONE                                  },
     { "oSwingPlatformSpeed",                        LVT_F32,                 offsetof(struct Object, oSwingPlatformSpeed),                        false, LOT_NONE                                  },
     { "oSwoopBonkCountdown",                        LVT_S32,                 offsetof(struct Object, oSwoopBonkCountdown),                        false, LOT_NONE                                  },
+    { "oSwoopTargetAngle",                          LVT_COBJECT,             offsetof(struct Object, oSwoopTargetAngle),                          true,  LOT_VEC3S                                 },
     { "oSwoopTargetPitch",                          LVT_S32,                 offsetof(struct Object, oSwoopTargetPitch),                          false, LOT_NONE                                  },
     { "oSwoopTargetYaw",                            LVT_S32,                 offsetof(struct Object, oSwoopTargetYaw),                            false, LOT_NONE                                  },
     { "oSyncDeath",                                 LVT_U32,                 offsetof(struct Object, oSyncDeath),                                 false, LOT_NONE                                  },
@@ -2287,6 +2302,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oTTCTreadmillTimeUntilSwitch",               LVT_S32,                 offsetof(struct Object, oTTCTreadmillTimeUntilSwitch),               false, LOT_NONE                                  },
     { "oThwompRandomTimer",                         LVT_S32,                 offsetof(struct Object, oThwompRandomTimer),                         false, LOT_NONE                                  },
     { "oTiltingPyramidMarioOnPlatform",             LVT_S32,                 offsetof(struct Object, oTiltingPyramidMarioOnPlatform),             false, LOT_NONE                                  },
+    { "oTiltingPyramidNormal",                      LVT_COBJECT,             offsetof(struct Object, oTiltingPyramidNormal),                      true,  LOT_VEC3F                                 },
     { "oTiltingPyramidNormalX",                     LVT_F32,                 offsetof(struct Object, oTiltingPyramidNormalX),                     false, LOT_NONE                                  },
     { "oTiltingPyramidNormalY",                     LVT_F32,                 offsetof(struct Object, oTiltingPyramidNormalY),                     false, LOT_NONE                                  },
     { "oTiltingPyramidNormalZ",                     LVT_F32,                 offsetof(struct Object, oTiltingPyramidNormalZ),                     false, LOT_NONE                                  },
@@ -2337,6 +2353,7 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oUnlockDoorStarState",                       LVT_U32,                 offsetof(struct Object, oUnlockDoorStarState),                       false, LOT_NONE                                  },
     { "oUnlockDoorStarTimer",                       LVT_S32,                 offsetof(struct Object, oUnlockDoorStarTimer),                       false, LOT_NONE                                  },
     { "oUnlockDoorStarYawVel",                      LVT_S32,                 offsetof(struct Object, oUnlockDoorStarYawVel),                      false, LOT_NONE                                  },
+    { "oVel",                                       LVT_COBJECT,             offsetof(struct Object, oVel),                                       true,  LOT_VEC3F                                 },
     { "oVelX",                                      LVT_F32,                 offsetof(struct Object, oVelX),                                      false, LOT_NONE                                  },
     { "oVelY",                                      LVT_F32,                 offsetof(struct Object, oVelY),                                      false, LOT_NONE                                  },
     { "oVelZ",                                      LVT_F32,                 offsetof(struct Object, oVelZ),                                      false, LOT_NONE                                  },
@@ -2365,9 +2382,11 @@ static struct LuaObjectField sObjectFields[LUA_OBJECT_FIELD_COUNT] = {
     { "oWaterRingMarioDistInFront",                 LVT_F32,                 offsetof(struct Object, oWaterRingMarioDistInFront),                 false, LOT_NONE                                  },
     { "oWaterRingMgrLastRingCollected",             LVT_S32,                 offsetof(struct Object, oWaterRingMgrLastRingCollected),             false, LOT_NONE                                  },
     { "oWaterRingMgrNextRingIndex",                 LVT_S32,                 offsetof(struct Object, oWaterRingMgrNextRingIndex),                 false, LOT_NONE                                  },
+    { "oWaterRingNormal",                           LVT_COBJECT,             offsetof(struct Object, oWaterRingNormal),                           true,  LOT_VEC3F                                 },
     { "oWaterRingNormalX",                          LVT_F32,                 offsetof(struct Object, oWaterRingNormalX),                          false, LOT_NONE                                  },
     { "oWaterRingNormalY",                          LVT_F32,                 offsetof(struct Object, oWaterRingNormalY),                          false, LOT_NONE                                  },
     { "oWaterRingNormalZ",                          LVT_F32,                 offsetof(struct Object, oWaterRingNormalZ),                          false, LOT_NONE                                  },
+    { "oWaterRingScalePhase",                       LVT_COBJECT,             offsetof(struct Object, oWaterRingScalePhase),                       true,  LOT_VEC3S                                 },
     { "oWaterRingScalePhaseX",                      LVT_S32,                 offsetof(struct Object, oWaterRingScalePhaseX),                      false, LOT_NONE                                  },
     { "oWaterRingScalePhaseY",                      LVT_S32,                 offsetof(struct Object, oWaterRingScalePhaseY),                      false, LOT_NONE                                  },
     { "oWaterRingScalePhaseZ",                      LVT_S32,                 offsetof(struct Object, oWaterRingScalePhaseZ),                      false, LOT_NONE                                  },
