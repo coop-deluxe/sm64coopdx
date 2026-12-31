@@ -31,10 +31,9 @@ struct AudioSessionSettingsEU gAudioSessionPresets[] = {
       0x00000000, 0x00004000, 0x00001b00, 0x00000000, 0x00000000, 0x00000000 }
 };
 
-s8 gUnusedCount80333EE8 = UNUSED_COUNT_80333EE8;
 s16 gTatumsPerBeat = TATUMS_PER_BEAT;
-s32 gAudioHeapSize = DOUBLE_SIZE_ON_64_BIT(AUDIO_HEAP_SIZE);
-s32 gAudioInitPoolSize = DOUBLE_SIZE_ON_64_BIT(AUDIO_INIT_POOL_SIZE);
+s32 gAudioHeapSize = AUDIO_HEAP_SIZE;
+s32 gAudioInitPoolSize = AUDIO_INIT_POOL_SIZE;
 
 // Used in audio_init:
 u32 D_SH_80315EF0 = 0;

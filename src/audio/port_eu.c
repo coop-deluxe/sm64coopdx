@@ -17,16 +17,10 @@
 #define SAMPLES_TO_OVERPRODUCE 0x10
 #define EXTRA_BUFFERED_AI_SAMPLES_TARGET 0x40
 
-#ifdef VERSION_JP
-typedef u16 FadeT;
-#else
 typedef s32 FadeT;
-#endif
 
 extern volatile u8 gAudioResetStatus;
 extern u8 gAudioResetPresetIdToLoad;
-extern OSMesgQueue *OSMesgQueues[];
-extern struct EuAudioCmd sAudioCmd[0x100];
 
 void seq_player_fade_from_zero_volume(s32 player, FadeT fadeInTime);
 void seq_player_fade_to_zero_volume(s32 player, FadeT fadeOutTime);
@@ -108,14 +102,6 @@ void eu_process_audio_cmd(struct EuAudioCmd *cmd) {
 }
 
 const char undefportcmd[] = "Undefined Port Command %d\n";
-
-extern OSMesgQueue *OSMesgQueues[];
-extern u8 gQueuedAudioCmdCount;
-extern u8 gLastQueuedAudioCmdCount;
-extern OSMesg OSMesg0;
-extern OSMesg OSMesg1;
-extern OSMesg OSMesg2;
-extern OSMesg OSMesg3;
 
 void seq_player_fade_to_zero_volume(s32 player, FadeT fadeOutTime) {
     if (fadeOutTime == 0) {

@@ -47,7 +47,7 @@ struct AudioSessionSettingsEU gAudioSessionPresets[] = {
 };
 #endif
 
-#define MAX_SIMUL_NOTES 128
+#define MAX_SIMUL_NOTES 64
 
 // Format:
 // - frequency
@@ -72,24 +72,24 @@ struct AudioSessionSettings gAudioSessionPresets[18] = {
     { 32000, MAX_SIMUL_NOTES, 1, 0x0A00, 0x47FF, 0x7FFF, 0x3F00, 0x6200, 0x4400, 0x2A80 },
     { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x37FF, 0x7FFF, 0x3300, 0x5500, 0x4000, 0x1B00 },
 #else
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x2FFF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0A00, 0x47FF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x1000, 0x2FFF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0E00, 0x3FFF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x4FFF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x2FFF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0A00, 0x47FF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x37FF, 0x7FFF, 0x7400, 0xCC00, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x2FFF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0A00, 0x47FF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x1000, 0x2FFF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0E00, 0x3FFF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x4FFF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x2FFF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0A00, 0x47FF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x37FF, 0x7FFF, 0x7400, 0x11500, 0x7400, 0x7400 },
 #endif
-    { 27000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 27000, MAX_SIMUL_NOTES, 1, 0x0800, 0x3FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 27000, MAX_SIMUL_NOTES, 1, 0x1000, 0x2FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 27000, MAX_SIMUL_NOTES, 1, 0x1000, 0x3FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 27000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x4FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
-    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x7400, 0x7400, 0x7400 },
+    { 27000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 27000, MAX_SIMUL_NOTES, 1, 0x0800, 0x3FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 27000, MAX_SIMUL_NOTES, 1, 0x1000, 0x2FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 27000, MAX_SIMUL_NOTES, 1, 0x1000, 0x3FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 27000, MAX_SIMUL_NOTES, 1, 0x0C00, 0x4FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
+    { 32000, MAX_SIMUL_NOTES, 1, 0x0800, 0x2FFF, 0x7FFF, 0x7400, 0x10000, 0x7400, 0x7400 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 };
 #endif
@@ -424,10 +424,10 @@ f32 gPitchBendFrequencyScale[256] = {
     1.873209f, 1.883461f, 1.893768f, 1.904132f, 1.914553f, 1.925031f, 1.935567f, 1.946159f, 1.956810f,
     1.967520f, 1.978287f, 1.989114f, 2.0f
 };
-#endif
 
-#ifdef VERSION_SH
-f32 unk_sh_data_1[] = {
+// This has something to do with frequency scale, See 0xee for sequence channels in seqplayer.c.
+// I'm just not sure WHAT it does.
+f32 unk_sh_data_1[256] = {
   0.890899f,  0.890899f,  0.89171f,   0.892521f,  0.893333f,  0.894146f,  0.89496f,   0.895774f,
   0.89659f,   0.897406f,  0.898222f,  0.89904f,   0.899858f,  0.900677f,  0.901496f,  0.902317f,
   0.903138f,  0.90396f,   0.904783f,  0.905606f,  0.90643f,   0.907255f,  0.908081f,  0.908907f,
@@ -899,81 +899,69 @@ char shindouDebugPrint4[] = "S-Resample Pitch %x (old %d -> delay %d)\n";
 
 #ifndef VERSION_SH
 s16 gTatumsPerBeat = TATUMS_PER_BEAT;
-s8 gUnusedCount80333EE8 = UNUSED_COUNT_80333EE8;
-s32 gAudioHeapSize = DOUBLE_SIZE_ON_64_BIT(AUDIO_HEAP_SIZE);
-s32 gAudioInitPoolSize = DOUBLE_SIZE_ON_64_BIT(AUDIO_INIT_POOL_SIZE);
+s32 gAudioHeapSize = AUDIO_HEAP_SIZE;
+s32 gAudioInitPoolSize = AUDIO_INIT_POOL_SIZE;
 volatile s32 gAudioLoadLock = AUDIO_LOCK_UNINITIALIZED;
+#endif
+
+volatile s32 gAudioFrameCount = 0;
+
+#if defined(VERSION_EU) || defined(VERSION_SH)
+s32 gCurrAudioFrameDmaCount = 0;
+#else
+volatile s32 gCurrAudioFrameDmaCount = 0;
+#endif
+
+s32 gAudioTaskIndex = 0;
+s32 gCurrAiBufferIndex = 0;
+
+u64 *gAudioCmdBuffers[2] = { 0 };
+u64 *gAudioCmd = 0;
+
+struct SPTask *gAudioTask = NULL;
+struct SPTask gAudioTasks[2] = { 0 };
+
+#if defined(VERSION_EU) || defined(VERSION_SH)
+f32 D_EU_802298D0 = 0;
+s32 gRefreshRate = 0;
+#endif
+
+s16 *gAiBuffers[NUMAIBUFFERS] = { 0 };
+s16 gAiBufferLengths[NUMAIBUFFERS] = { 0 };
+
+u32 gAudioRandom = 0;
+
+#if defined(VERSION_EU) || defined(VERSION_SH)
+s32 gAudioErrorFlags = 0;
+
+struct EuAudioCmd sAudioCmd[0x100] = { 0 };
+
+u8 gQueuedAudioCmdCount = 0;
+u8 gLastQueuedAudioCmdCount = 0;
+
+OSMesg OSMesg0[1];
+OSMesgQueue OSMesgQueue0;
+
+OSMesg OSMesg1[4];
+OSMesgQueue OSMesgQueue1;
+
+OSMesg OSMesg2[1];
+OSMesgQueue OSMesgQueue2;
+
+OSMesg OSMesg3[1];
+OSMesgQueue OSMesgQueue3;
 #endif
 
 #if defined(VERSION_EU)
 u8 bufferDelete2[12] = { 0 };
-u8 gQueuedAudioCmdCount = 0;
-u8 gLastQueuedAudioCmdCount = 0;
 
 struct OSMesgQueue *OSMesgQueues[4] = { &OSMesgQueue0, &OSMesgQueue1, &OSMesgQueue2, &OSMesgQueue3 };
-#elif defined(VERSION_JP) || defined(VERSION_US)
-s8 sUnused8033EF8 = 24;
-#endif
-
-// .bss
-
-volatile s32 gAudioFrameCount;
-
-#if defined(VERSION_EU) || defined(VERSION_SH)
-s32 gCurrAudioFrameDmaCount;
-#else
-volatile s32 gCurrAudioFrameDmaCount;
-#endif
-
-s32 gAudioTaskIndex;
-s32 gCurrAiBufferIndex;
-
-u64 *gAudioCmdBuffers[2];
-u64 *gAudioCmd;
-
-struct SPTask *gAudioTask;
-struct SPTask gAudioTasks[2];
-
-#if defined(VERSION_EU) || defined(VERSION_SH)
-f32 D_EU_802298D0;
-s32 gRefreshRate;
-#endif
-
-s16 *gAiBuffers[NUMAIBUFFERS];
-s16 gAiBufferLengths[NUMAIBUFFERS];
-
-#if defined(VERSION_JP) || defined(VERSION_US)
-u32 gUnused80226E58[0x10];
-u16 gUnused80226E98[0x10];
-#endif
-
-u32 gAudioRandom;
-
-#if defined(VERSION_EU) || defined(VERSION_SH)
-s32 gAudioErrorFlags;
 #endif
 
 #ifdef VERSION_SH
-volatile u32 gAudioLoadLockSH;
-struct EuAudioCmd sAudioCmd[0x100];
-u8 D_SH_80350F18;
-u8 D_SH_80350F19;
+volatile u32 gAudioLoadLockSH = 0;
 
-OSMesg D_SH_80350F1C[1];
-OSMesgQueue D_SH_80350F20; // address written to D_SH_80350F38
-OSMesgQueue *D_SH_80350F38;
-
-OSMesg D_SH_80350F40[4];
-OSMesgQueue D_SH_80350F50; // address written to D_SH_80350F68
-OSMesgQueue *D_SH_80350F68;
-
-OSMesg D_SH_80350F6C[1];
-OSMesgQueue D_SH_80350F70; // address written to D_SH_80350F88
-OSMesgQueue *D_SH_80350F88;
-
-OSMesg D_SH_80350F8C[1];
-OSMesgQueue D_SH_80350F90; // address written to D_SH_80350F90
-OSMesgQueue *D_SH_80350FA8;
+struct OSMesgQueue *OSMesgQueues[4] = { NULL, NULL, NULL, NULL };
 #endif
 
 u64 gAudioGlobalsEndMarker;

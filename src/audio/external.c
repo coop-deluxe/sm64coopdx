@@ -455,26 +455,6 @@ struct SequenceQueueItem sBackgroundMusicQueue[MAX_BACKGROUND_MUSIC_QUEUE_SIZE] 
 s32 unk_sh_8034754C;
 #endif
 
-#ifdef VERSION_EU
-OSMesgQueue OSMesgQueue0;
-OSMesgQueue OSMesgQueue1;
-OSMesgQueue OSMesgQueue2;
-OSMesgQueue OSMesgQueue3;
-extern OSMesgQueue *OSMesgQueues[];
-
-struct EuAudioCmd sAudioCmd[0x100] = { 0 };
-
-OSMesg OSMesg0;
-s32 pad1; // why is there 1 s32 here
-OSMesg OSMesg1;
-s32 pad2[2];    // it's not just that the struct is bigger than we think, because there are 2 here
-OSMesg OSMesg2; // and none here. wth nintendo
-OSMesg OSMesg3;
-#else // VERSION_SH
-extern OSMesgQueue *D_SH_80350F88;
-extern OSMesgQueue *D_SH_80350FA8;
-#endif
-
 #ifdef VERSION_JP
 typedef u16 FadeT;
 #else
@@ -625,22 +605,13 @@ const char unusedErrorStr2[] = "specchg error\n";
 #if defined(VERSION_EU) || defined(VERSION_SH)
 void audio_reset_session_eu(s32 presetId) {
     OSMesg mesg;
-#ifdef VERSION_SH
-    osRecvMesg(D_SH_80350FA8, &mesg, OS_MESG_NOBLOCK);
-    osSendMesg(D_SH_80350F88, (OSMesg) presetId, OS_MESG_NOBLOCK);
-    osRecvMesg(D_SH_80350FA8, &mesg, OS_MESG_BLOCK);
-    if ((s32) mesg != presetId) {
-        osRecvMesg(D_SH_80350FA8, &mesg, OS_MESG_BLOCK);
-    }
-
-#else
+    
     osRecvMesg(OSMesgQueues[3], &mesg, OS_MESG_NOBLOCK);
     osSendMesg(OSMesgQueues[2], (OSMesg) presetId, OS_MESG_NOBLOCK);
     osRecvMesg(OSMesgQueues[3], &mesg, OS_MESG_BLOCK);
     if ((s32) mesg != presetId) {
         osRecvMesg(OSMesgQueues[3], &mesg, OS_MESG_BLOCK);
     }
-#endif
 }
 #endif
 
@@ -782,11 +753,7 @@ static void seq_player_fade_to_target_volume(s32 player, FadeT fadeDuration, u8 
 }
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
-#ifdef VERSION_EU
 extern void send_process_queued_audio_cmds(void);
-#else
-extern void func_sh_802F64C8(void);
-#endif
 
 /**
  * Called from threads: thread5_game_loop
@@ -796,11 +763,7 @@ void maybe_tick_game_sound(void) {
         update_game_sound();
         sGameLoopTicked = 0;
     }
-#ifdef VERSION_EU
-    send_process_queued_audio_cmds();
-#else
-    func_sh_802F64C8(); // moved in SH
-#endif
+    send_process_queued_audio_cmds(); // moved in SH
 }
 
 void func_eu_802e9bec(s32 player, s32 channel, s32 arg2) {
@@ -808,7 +771,6 @@ void func_eu_802e9bec(s32 player, s32 channel, s32 arg2) {
     // chan->stopSomething2 = arg2?
     queue_audio_cmd_s8(AUDIO_CMD_ARGS(AUDIO_CMD_GENERAL_STOP, player, channel, 0), (s8)arg2);
 }
-
 #else
 
 /**

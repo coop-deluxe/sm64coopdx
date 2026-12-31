@@ -119,8 +119,8 @@ void dynos_audio_reset_mods() {
     DynOS_Audio_ResetMods();
 }
 
-bool dynos_audio_override(u8 sequenceId, s32* bankId, void** seqData) {
-    return DynOS_Audio_Override(sequenceId, bankId, seqData);
+bool dynos_audio_override(u8 sequenceId, s32* bankId, void** seqData, s64* seqDataLen) {
+    return DynOS_Audio_Override(sequenceId, bankId, seqData, seqDataLen);
 }
 
 void dynos_audio_create_override(u8 sequenceId, u8 bankId, u8 defaultVolume, const char *filepath) {
