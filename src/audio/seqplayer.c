@@ -1991,7 +1991,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
 #endif
 
                     case 0xe4: // chan_dyncall
-                        if (value == -1) { continue; }
+                        if (value == -1 || seqChannel->dynTable == NULL) { continue; }
 
                         if (state->depth >= DEPTH_MAX) {
                             LOG_ERROR("CHANNEL|CALL [DYNAMIC]: Depth %d is over the limit! seqId %d, channel %x, address %x", state->depth, seqPlayer->seqId, seqChannel, state->pc);
@@ -2228,7 +2228,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
                         
                     case 0xc5: // chan_dynsetdyntable
-                        if (value == -1) { break; }
+                        if (value == -1 || seqChannel->dynTable == NULL) { break; }
                         
                         data = (*seqChannel->dynTable)[value];
                         temp32 = (u16)((data[0] << 8) + data[1]);
@@ -2335,7 +2335,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                             break;
 
                         case 0x98: // chan_dynsetlayer
-                            if (value == -1) {
+                            if (value == -1 || seqChannel->dynTable == NULL) {
                                 break;
                             }
 
