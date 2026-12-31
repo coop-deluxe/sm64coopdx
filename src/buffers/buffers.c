@@ -4,13 +4,7 @@
 #include "audio/data.h"
 
 ALIGNED8 u8 gDecompressionHeap[0xD000] = { 0 };
-#if defined(VERSION_EU)
-ALIGNED16 u8 gAudioHeap[AUDIO_HEAP_SIZE - 0x3800] = { 0 };
-#elif defined(VERSION_SH)
-ALIGNED16 u8 gAudioHeap[AUDIO_HEAP_SIZE - 0x4800] = { 0 };
-#else
 ALIGNED16 u8 gAudioHeap[AUDIO_HEAP_SIZE] = { 0 };
-#endif
 
 ALIGNED8 u8 gIdleThreadStack[0x800];
 ALIGNED8 u8 gThread3Stack[0x2000];

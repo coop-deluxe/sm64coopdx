@@ -17,20 +17,20 @@
 #define ALIGN16(val) (((val) + 0xF) & ~0xF)
 
 struct SharedDma {
-    /*0x0*/ u8 *buffer;       // target, points to pre-allocated buffer
-    /*0x4*/ uintptr_t source; // device address
-    /*0x8*/ u16 sizeUnused;   // set to bufSize, never read
-    /*0xA*/ u16 bufSize;      // size of buffer
-    /*0xC*/ u8 unused2;       // set to 0, never read
-    /*0xD*/ u8 reuseIndex;    // position in sSampleDmaReuseQueue1/2, if ttl == 0
-    /*0xE*/ u8 ttl;           // duration after which the DMA can be discarded
-};                            // size = 0x10
+    u8 reuseIndex;    // position in sSampleDmaReuseQueue1/2, if ttl == 0
+    u8 ttl;           // duration after which the DMA can be discarded
+    u8 unused2;       // set to 0, never read
+    u16 bufSize;      // size of buffer
+    u16 sizeUnused;   // set to bufSize, never read
+    uintptr_t source; // device address
+    u8 *buffer;       // target, points to pre-allocated buffer
+};
 
 // EU only
 void port_eu_init(void);
 // SH only
 #if defined(VERSION_SH)
-void func_sh_802f6a9c(void);
+void port_sh_init(void);
 void func_sh_802f51d4(struct AudioBankSound *sound, struct AudioBank *memBase, struct PatchStruct *patchInfo);
 #endif
 
@@ -54,12 +54,12 @@ struct PendingDmaAudioBank {
     s8 inProgress;
     s8 timer;
     s8 medium;
-    struct AudioBank *audioBank;
-    uintptr_t devAddr;
-    void *vAddr;
     s32 remaining;
     u32 transferSize;
     u32 encodedInfo;
+    uintptr_t devAddr;
+    void *vAddr;
+    struct AudioBank *audioBank;
     OSMesgQueue *retQueue;
     OSMesgQueue dmaRetQueue;
     OSMesg mesgs[1];
@@ -89,17 +89,17 @@ struct SharedDma *sSampleDmas = NULL; // sh: 0x803503D0
 #else
 struct SharedDma sSampleDmas[SAMPLE_DMA_COUNT] = { 0 };
 #endif
-u32 gSampleDmaNumListItems; // sh: 0x803503D4
-u32 sSampleDmaListSize1; // sh: 0x803503D8
-u32 sUnused80226B40; // set to 0, never read, sh: 0x803503DC
+u32 gSampleDmaNumListItems = 0; // sh: 0x803503D4
+u32 sSampleDmaListSize1 = 0; // sh: 0x803503D8
+u32 sUnused80226B40 = 0; // set to 0, never read, sh: 0x803503DC
 
 // Circular buffer of DMAs with ttl = 0. tail <= head, wrapping around mod 256.
 u8 sSampleDmaReuseQueue1[256] = { 0 };
 u8 sSampleDmaReuseQueue2[256] = { 0 };
-u8 sSampleDmaReuseQueueTail1;
-u8 sSampleDmaReuseQueueTail2;
-u8 sSampleDmaReuseQueueHead1; // sh: 0x803505E2
-u8 sSampleDmaReuseQueueHead2; // sh: 0x803505E3
+u8 sSampleDmaReuseQueueTail1 = 0;
+u8 sSampleDmaReuseQueueTail2 = 0;
+u8 sSampleDmaReuseQueueHead1 = 0; // sh: 0x803505E2
+u8 sSampleDmaReuseQueueHead2 = 0; // sh: 0x803505E3
 
 // bss correct up to here
 
@@ -111,37 +111,24 @@ u16 gSequenceCount = 0;
 
 struct CtlEntry *gCtlEntries = NULL; // sh: 0x803505F8
 
-#if defined(VERSION_EU)
-u32 padEuBss1;
-struct AudioBufferParametersEU gAudioBufferParameters;
+#if defined(VERSION_EU) || defined(VERSION_SH)
+struct AudioBufferParametersEU gAudioBufferParameters = { 0 };
 #elif defined(VERSION_US) || defined(VERSION_JP)
-s32 gAiFrequency;
-#endif
-
-#ifdef VERSION_SH
-struct AudioBufferParametersEU gAudioBufferParameters;
+s32 gAiFrequency = 0;
 #endif
 
 u32 sDmaBufSize = 0;
 s32 gMaxAudioCmds = 0;
 s32 gMaxSimultaneousNotes = 0;
+s16 gTempoInternalToExternal = 0;
+s8 gAudioUpdatesPerFrame = 0;
 
-#if defined(VERSION_EU) || defined(VERSION_SH)
-s16 gTempoInternalToExternal;
-#else
-s32 gSamplesPerFrameTarget;
-s32 gMinAiBufferLength;
-
-s16 gTempoInternalToExternal;
-
-s8 gAudioUpdatesPerFrame;
+#if defined(VERSION_US) || defined(VERSION_JP)
+s32 gSamplesPerFrameTarget = 0;
+s32 gMinAiBufferLength = 0;
 #endif
 
-s8 gSoundMode;
-
-#if defined(VERSION_EU) || defined(VERSION_SH)
-s8 gAudioUpdatesPerFrame;
-#endif
+s8 gSoundMode = 0;
 
 extern u64 gAudioGlobalsStartMarker;
 extern u64 gAudioGlobalsEndMarker;
@@ -258,36 +245,16 @@ void decrease_sample_dma_ttls() {
 extern char shindouDebugPrint62[];
 #ifdef VERSION_SH
 void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium) {
-    UNUSED s32 sp60;
 #else
 void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
 #endif
-#ifdef VERSION_SH
-    struct SharedDma *dma;
+    struct SharedDma *dma = NULL;
     s32 hasDma = FALSE;
-#else
-    s32 hasDma = FALSE;
-    struct SharedDma *dma;
-#endif
-    uintptr_t dmaDevAddr;
-#ifdef VERSION_SH
-    UNUSED u32 pad;
     u32 dmaIndex = 0;
-    u32 transfer;
-#else
-    u32 transfer;
-    u32 i;
-    u32 dmaIndex = 0;
-#endif
     ssize_t bufferPos;
-#ifdef VERSION_SH
-    u32 i;
-#else
-    UNUSED u32 pad;
-#endif
 
     if (arg2 != 0 || *dmaIndexRef >= sSampleDmaListSize1) {
-        for (i = sSampleDmaListSize1; i < gSampleDmaNumListItems; i++) {
+        for (u32 i = sSampleDmaListSize1; i < gSampleDmaNumListItems; i++) {
             dma = &sSampleDmas[i];
             bufferPos = devAddr - dma->source;
             if (0 <= bufferPos && (size_t) bufferPos <= dma->bufSize - size) {
@@ -305,11 +272,7 @@ void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
                 }
                 dma->ttl = 60;
                 *dmaIndexRef = (u8) i;
-#if defined(VERSION_EU) || defined(VERSION_SH)
                 return &dma->buffer[(devAddr - dma->source)];
-#else
-                return (devAddr - dma->source) + dma->buffer;
-#endif
             }
         }
 
@@ -322,12 +285,8 @@ void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
             hasDma = TRUE;
         }
     } else {
-#if defined(VERSION_EU)
         dma = sSampleDmas;
         dma += *dmaIndexRef;
-#else
-        dma = sSampleDmas + *dmaIndexRef;
-#endif
         bufferPos = devAddr - dma->source;
         if (0 <= bufferPos && (size_t) bufferPos <= dma->bufSize - size) {
             // We already have DMA for this memory range.
@@ -343,11 +302,7 @@ void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
                 sSampleDmaReuseQueueTail1++;
             }
             dma->ttl = 2;
-#if defined(VERSION_EU) || defined(VERSION_SH)
-            return dma->buffer + (devAddr - dma->source);
-#else
-            return (devAddr - dma->source) + dma->buffer;
-#endif
+            return &dma->buffer[(devAddr - dma->source)];
         }
     }
 
@@ -359,31 +314,30 @@ void *dma_sample_data(uintptr_t devAddr, u32 size, s32 arg2, u8 *dmaIndexRef) {
         hasDma = TRUE;
     }
 
-    transfer = dma->bufSize;
-    dmaDevAddr = devAddr & ~0xF;
+    u32 transfer = dma->bufSize;
+    uintptr_t dmaDevAddr = devAddr & ~0xF;
     dma->ttl = 2;
     dma->source = dmaDevAddr;
     dma->sizeUnused = transfer;
 #ifdef VERSION_US
     osInvalDCache(dma->buffer, transfer);
 #endif
+
 #if defined(VERSION_EU)
     osPiStartDma(&gCurrAudioFrameDmaIoMesgBufs[gCurrAudioFrameDmaCount++], OS_MESG_PRI_NORMAL,
                      OS_READ, dmaDevAddr, dma->buffer, transfer, &gCurrAudioFrameDmaQueue);
     *dmaIndexRef = dmaIndex;
-    return (devAddr - dmaDevAddr) + dma->buffer;
 #elif defined (VERSION_SH)
     func_sh_802f3dd0(&gCurrAudioFrameDmaIoMesgBufs[gCurrAudioFrameDmaCount++], OS_MESG_PRI_NORMAL, OS_READ,
          dmaDevAddr, dma->buffer, transfer, &gCurrAudioFrameDmaQueue, medium, shindouDebugPrint62);
     *dmaIndexRef = dmaIndex;
-    return (devAddr - dmaDevAddr) + dma->buffer;
 #else
     gCurrAudioFrameDmaCount++;
     osPiStartDma(&gCurrAudioFrameDmaIoMesgBufs[gCurrAudioFrameDmaCount - 1], OS_MESG_PRI_NORMAL,
                  OS_READ, dmaDevAddr, dma->buffer, transfer, &gCurrAudioFrameDmaQueue);
     *dmaIndexRef = dmaIndex;
-    return dma->buffer + (devAddr - dmaDevAddr);
 #endif
+    return &dma->buffer[(devAddr - dmaDevAddr)];
 }
 
 void init_sample_dma_buffers(UNUSED s32 arg0) {
@@ -394,7 +348,7 @@ void init_sample_dma_buffers(UNUSED s32 arg0) {
     sSampleDmas = sound_alloc_uninitialized(&gNotesAndBuffersPool,
             gMaxSimultaneousNotes * 4 * sizeof(struct SharedDma) * gAudioBufferParameters.presetUnk4);
 #else
-    sDmaBufSize = 144 * 9 * 4;
+    sDmaBufSize = 0x90 * 9 * 4;
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_SH)
@@ -445,7 +399,7 @@ void init_sample_dma_buffers(UNUSED s32 arg0) {
 #elif defined(VERSION_EU)
     sDmaBufSize = 0x200 * 4;
 #else
-    sDmaBufSize = 160 * 9 * 4;
+    sDmaBufSize = 0xA0 * 9 * 4;
 #endif
 
     //LOG_DEBUG("Need 0x%x bytes from gNotesAndBuffersPool for %d notes, 0x%x remains in pool. Pool size is 0x%x.", gMaxSimultaneousNotes * sDmaBufSize, gMaxSimultaneousNotes, gNotesAndBuffersPool.start + gNotesAndBuffersPool.size - gNotesAndBuffersPool.cur, gNotesAndBuffersPool.size);
@@ -536,10 +490,6 @@ void *func_sh_802f2e24(s32 arg0, s32 *arg1) {
 }
 #endif
 
-#if defined(VERSION_JP) || defined(VERSION_US)
-// This function gets optimized out on US due to being static and never called
-static
-#endif
 #if defined(VERSION_SH)
 void preload_sequence(s32 arg0, s32 arg1) {
     UNUSED s32 pad;
@@ -554,6 +504,10 @@ void preload_sequence(s32 arg0, s32 arg1) {
     }
 }
 #else
+#if defined(VERSION_JP) || defined(VERSION_US)
+// This function gets optimized out on US due to being static and never called
+static
+#endif
 UNUSED void patch_sound(UNUSED struct AudioBankSound *sound, UNUSED u8 *memBase, UNUSED u8 *offsetBase) {
     struct AudioBankSample *sample;
     void *patched;
@@ -744,23 +698,14 @@ void func_sh_802F3410(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_sh_802F3430(s32 arg0, s32 arg1, s32 arg2) {
-    struct SequencePlayer *seqPlayer;
-    u8 *seqData;
-    u32 temp;
-    u32 s0;
-    s32 s1;
-    u8 bank;
-    u32 id;
+    struct SequencePlayer *seqPlayer = &gSequencePlayers[arg0];
 
-    seqPlayer = &gSequencePlayers[arg0];
-
-    temp = func_sh_802f39a0(0, arg1);
+    u32 id = func_sh_802f39a0(0, arg1);
     sequence_player_disable(seqPlayer);
-    id = temp;
 
-    s0 = ((u16 *) gAlBankSets)[id];
-    s1 = gAlBankSets[s0++];
-    bank = 0xff;
+    u32 s0 = ((u16 *) gAlBankSets)[id];
+    s32 s1 = gAlBankSets[s0++];
+    u8 bank = 0xff;
 
     while (s1 > 0) {
         bank = gAlBankSets[s0++];
@@ -768,7 +713,7 @@ void func_sh_802F3430(s32 arg0, s32 arg1, s32 arg2) {
         s1--;
     }
 
-    seqData = func_sh_802F3564(id);
+    u8 *seqData = func_sh_802F3564(id);
     init_sequence_player(arg0);
     seqPlayer->seqId = id;
     seqPlayer->defaultBank[0] = bank;
@@ -868,27 +813,19 @@ void *func_sh_802f3688(s32 idx) {
 }
 
 void *func_sh_802f3764(s32 poolIdx, s32 idx, s32 *arg2) {
-    s32 size;
-    ALSeqFile *f;
-    void *vAddr;
-    s32 sp30;
-    UNUSED u32 pad2;
-    u8 *devAddr;
     s8 loadStatus;
-    s32 sp18;
 
-    vAddr = get_bank_or_seq_wrapper(poolIdx, idx);
+    void *vAddr = get_bank_or_seq_wrapper(poolIdx, idx);
     if (vAddr != NULL) {
         *arg2 = 0;
         loadStatus = SOUND_LOAD_STATUS_COMPLETE;
     } else {
-        f = get_audio_file_header(poolIdx);
-        size = f->seqArray[idx].len;
+        ALSeqFile *f = get_audio_file_header(poolIdx);
+        s32 size = f->seqArray[idx].len;
         size = ALIGN16(size);
-        sp30 = f->seqArray[idx].magic[0];
-        sp18 = f->seqArray[idx].magic[1];
-        devAddr = f->seqArray[idx].offset;
-
+        s32 sp30 = f->seqArray[idx].magic[0];
+        s32 sp18 = f->seqArray[idx].magic[1];
+        u8 *devAddr = f->seqArray[idx].offset;
 
         switch (sp18)
         {
@@ -964,9 +901,7 @@ void *func_sh_802f3764(s32 poolIdx, s32 idx, s32 *arg2) {
 }
 
 s32 func_sh_802f39a0(s32 arg0, s32 idx) {
-    ALSeqFile *f;
-
-    f = get_audio_file_header(arg0);
+    ALSeqFile *f = get_audio_file_header(arg0);
     if (f->seqArray[idx].len == 0) {
         idx = (s32) f->seqArray[idx].offset; // TODO: something doesn't seem right here...
     }
@@ -974,9 +909,7 @@ s32 func_sh_802f39a0(s32 arg0, s32 idx) {
 }
 
 void *get_bank_or_seq_wrapper(s32 poolIdx, s32 id) {
-    void *ret;
-
-    ret = unk_pool1_lookup(poolIdx, id);
+    void *ret = unk_pool1_lookup(poolIdx, id);
     if (ret != NULL) {
         return ret;
     }
@@ -988,10 +921,9 @@ void *get_bank_or_seq_wrapper(s32 poolIdx, s32 id) {
 }
 
 ALSeqFile *get_audio_file_header(s32 index) {
-    ALSeqFile *ret;
-    switch(index) {
+    ALSeqFile *ret = NULL;
+    switch (index) {
         default:
-            ret = NULL;
             break;
         case 0:
             ret = gSeqFileHeader;
@@ -1351,15 +1283,11 @@ struct AudioBank *bank_load_async(s32 bankId, s32 arg1, struct SequencePlayer *s
 
 #ifndef VERSION_SH
 void *sequence_dma_immediate(s32 seqId, s32 arg1) {
-    s32 seqLength;
-    void *ptr;
-    u8 *seqData;
-
-    seqLength = gSeqFileHeader->seqArray[seqId].len + 0xf;
+    s32 seqLength = gSeqFileHeader->seqArray[seqId].len + 0xf;
     seqLength = ALIGN16(seqLength);
-    seqData = gSeqFileHeader->seqArray[seqId].offset;
+    u8 *seqData = gSeqFileHeader->seqArray[seqId].offset;
 
-    ptr = alloc_bank_or_seq(&gSeqLoadedPool, 1, seqLength, arg1, seqId);
+    void *ptr = alloc_bank_or_seq(&gSeqLoadedPool, 1, seqLength, arg1, seqId);
     if (ptr == NULL) {
         return NULL;
     }
@@ -1372,17 +1300,12 @@ void *sequence_dma_immediate(s32 seqId, s32 arg1) {
 
 #ifndef VERSION_SH
 void *sequence_dma_async(s32 seqId, s32 arg1, struct SequencePlayer *seqPlayer) {
-    s32 seqLength;
-    void *ptr;
-    u8 *seqData;
-    OSMesgQueue *mesgQueue;
-
     eu_stubbed_printf_1("Seq %d Loading Start\n", seqId);
-    seqLength = gSeqFileHeader->seqArray[seqId].len + 0xf;
+    s32 seqLength = gSeqFileHeader->seqArray[seqId].len + 0xf;
     seqLength = ALIGN16(seqLength);
-    seqData = gSeqFileHeader->seqArray[seqId].offset;
+    u8 *seqData = gSeqFileHeader->seqArray[seqId].offset;
 
-    ptr = alloc_bank_or_seq(&gSeqLoadedPool, 1, seqLength, arg1, seqId);
+    void *ptr = alloc_bank_or_seq(&gSeqLoadedPool, 1, seqLength, arg1, seqId);
     if (ptr == NULL) {
         eu_stubbed_printf_0("Heap Overflow Error\n");
         return NULL;
@@ -1391,12 +1314,10 @@ void *sequence_dma_async(s32 seqId, s32 arg1, struct SequencePlayer *seqPlayer) 
     if (seqLength <= 0x40) {
         // Immediately load short sequenece
         audio_dma_copy_immediate((uintptr_t) seqData, ptr, seqLength);
-        if (1) {
-        }
         gSeqLoadStatus[seqId] = SOUND_LOAD_STATUS_COMPLETE;
     } else {
         audio_dma_copy_immediate((uintptr_t) seqData, ptr, 0x40);
-        mesgQueue = &seqPlayer->seqDmaMesgQueue;
+        OSMesgQueue *mesgQueue = &seqPlayer->seqDmaMesgQueue;
         osCreateMesgQueue(mesgQueue, &seqPlayer->seqDmaMesg, 1);
 #if defined(VERSION_JP) || defined(VERSION_US)
         seqPlayer->seqDmaMesg = NULL;
@@ -1415,18 +1336,17 @@ u8 get_missing_bank(u32 seqId, s32 *nonNullCount, s32 *nullCount) {
     void *temp;
     u32 bankId;
     u16 offset;
-    u8 i;
-    u8 ret;
+    u8 ret = 0;
 
     *nullCount = 0;
     *nonNullCount = 0;
 #if defined(VERSION_EU) || defined(VERSION_SH)
     offset = ((u16 *) gAlBankSets)[seqId];
-    for (i = gAlBankSets[offset++], ret = 0; i != 0; i--) {
+    for (u8 i = gAlBankSets[offset++]; i != 0; i--) {
         bankId = gAlBankSets[offset++];
 #else
     offset = ((u16 *) gAlBankSets)[seqId] + 1;
-    for (i = gAlBankSets[offset - 1], ret = 0; i != 0; i--) {
+    for (u8 i = gAlBankSets[offset - 1]; i != 0; i--) {
         offset++;
         bankId = gAlBankSets[offset - 1];
 #endif
@@ -1519,8 +1439,7 @@ void preload_sequence(u32 seqId, u8 preloadMask) {
     }
 
     if (preloadMask & PRELOAD_SEQUENCE) {
-        // @bug should be IS_SEQ_LOAD_COMPLETE
-        if (IS_BANK_LOAD_COMPLETE(seqId) == TRUE) {
+        if (IS_SEQ_LOAD_COMPLETE(seqId) == TRUE) {
             eu_stubbed_printf_1("SEQ  %d ALREADY CACHED\n", seqId);
             sequenceData = get_bank_or_seq(&gSeqLoadedPool, 2, seqId);
         } else {
@@ -1673,14 +1592,6 @@ void *func_sh_802f3ee8(uintptr_t devAddr, void *vAddr) {
 }
 
 void *func_802f3f08(s32 poolIdx, s32 idx, s32 numChunks, s32 arg3, OSMesgQueue *retQueue) {
-    s32 size;
-    ALSeqFile *f;
-    void *vAddr;
-    s32 medium;
-    s32 sp18;
-    uintptr_t devAddr;
-    s32 loadStatus;
-
     switch (poolIdx) {
         case 0:
             if (gSeqLoadStatus[idx] == SOUND_LOAD_STATUS_IN_PROGRESS) {
@@ -1699,18 +1610,18 @@ void *func_802f3f08(s32 poolIdx, s32 idx, s32 numChunks, s32 arg3, OSMesgQueue *
             break;
 
     }
-    vAddr = get_bank_or_seq_wrapper(poolIdx, idx);
+    void *vAddr = get_bank_or_seq_wrapper(poolIdx, idx);
     if (vAddr != NULL) {
         loadStatus = 2;
         osSendMesg(retQueue, (OSMesg) (arg3 << 0x18), 0);
     } else {
-        f = get_audio_file_header(poolIdx);
-        size = f->seqArray[idx].len;
+        ALSeqFile *f = get_audio_file_header(poolIdx);
+        s32 size = f->seqArray[idx].len;
         size = ALIGN16(size);
-        medium = f->seqArray[idx].magic[0];
-        sp18 = f->seqArray[idx].magic[1];
-        devAddr = (uintptr_t) f->seqArray[idx].offset;
-        loadStatus = 2;
+        s32 medium = f->seqArray[idx].magic[0];
+        s32 sp18 = f->seqArray[idx].magic[1];
+        uintptr_t devAddr = (uintptr_t) f->seqArray[idx].offset;
+        s32 loadStatus = 2;
 
         switch (sp18) {
             case 0:
@@ -1796,72 +1707,31 @@ u8 gShindouSequencesHeader[] = {
 
 // (void) must be omitted from parameters
 void audio_init() {
-#if defined(VERSION_EU)
-    UNUSED s8 pad[16];
-#elif defined(VERSION_SH)
-    UNUSED s8 pad[24];
-#else
-    UNUSED s8 pad[32];
-#endif
-#if defined(VERSION_JP) || defined(VERSION_US)
-    u8 buf[0x10] = { 0 };
-#endif
-    s32 i, UNUSED j, UNUSED k;
-    UNUSED s32 lim1; // lim1 unused in EU
-#if defined(VERSION_EU) || defined(VERSION_SH)
-    UNUSED u8 buf[0x10];
-    s32 UNUSED lim2, lim3;
-#else
-    s32 lim2, UNUSED lim3;
-#endif
-    UNUSED u32 size;
-    UNUSED u64 *ptr64;
-    void *data;
-    UNUSED s32 pad2;
-#ifdef VERSION_SH
-    s32 seqCount;
-#endif
-
 #ifdef VERSION_SH
     gAudioLoadLockSH = 0;
 #else
     gAudioLoadLock = AUDIO_LOCK_UNINITIALIZED;
 #endif
 
-#if defined(VERSION_JP) || defined(VERSION_US)
-    lim1 = gUnusedCount80333EE8;
-    for (i = 0; i < lim1; i++) {
-        gUnused80226E58[i] = 0;
-        gUnused80226E98[i] = 0;
-    }
+    memset(gAudioHeap, 0, gAudioHeapSize);
 
-    lim2 = gAudioHeapSize;
-    for (i = 0; i <= lim2 / 8 - 1; i++) {
-        ((u64 *) gAudioHeap)[i] = 0;
-    }
-#else
-    for (i = 0; i < gAudioHeapSize / 8; i++) {
-        ((u64 *) gAudioHeap)[i] = 0;
-    }
-
+#if defined(VERSION_EU) || defined(VERSION_SH)
 #ifdef VERSION_EU
     // We want the refresh rate to be 60 FPS on PC.
     // We shouldn't need to worry about PAL specfic computers anymore.
     D_EU_802298D0 = 16.713f;
     gRefreshRate = 60;
     port_eu_init();
-    if (k) {
-    }
 #else
     D_EU_802298D0 = 16.713f;
     gRefreshRate = 60;
-    func_sh_802f6a9c();
+    port_sh_init();
 #endif
 #endif
 
     eu_stubbed_printf_1("AudioHeap is %x\n", gAudioHeapSize);
 
-    for (i = 0; i < NUMAIBUFFERS; i++) {
+    for (s32 i = 0; i < NUMAIBUFFERS; i++) {
         gAiBufferLengths[i] = 0xa0;
     }
 
@@ -1884,15 +1754,15 @@ void audio_init() {
 
     sound_init_main_pools(gAudioInitPoolSize);
 
-    bzero(&gAiBuffers, sizeof(gAiBuffers));
-    for (i = 0; i < NUMAIBUFFERS; i++) {
+    memset(&gAiBuffers, 0, sizeof(gAiBuffers));
+    for (s32 i = 0; i < NUMAIBUFFERS; i++) {
 #ifdef VERSION_SH
         gAiBuffers[i] = sound_alloc_uninitialized(&gAudioInitPool, AIBUFFER_LEN);
 #else
         gAiBuffers[i] = soundAlloc(&gAudioInitPool, AIBUFFER_LEN);
 #endif
 
-        for (j = 0; j < (s32) (AIBUFFER_LEN / sizeof(s16)); j++) {
+        for (s32 j = 0; j < (s32) (AIBUFFER_LEN / sizeof(s16)); j++) {
             gAiBuffers[i][j] = 0;
         }
     }
@@ -1920,31 +1790,28 @@ void audio_init() {
     patch_seq_file(gSeqFileHeader, gMusicData, D_SH_80315EF4);
     patch_seq_file(gAlCtlHeader, gSoundDataADSR, D_SH_80315EF8);
     patch_seq_file(gAlTbl, gSoundDataRaw, D_SH_80315EFC);
-    seqCount = gAlCtlHeader->seqCount;
+    s32 seqCount = gAlCtlHeader->seqCount;
     gCtlEntries = sound_alloc_uninitialized(&gAudioInitPool, seqCount * sizeof(struct CtlEntry));
-    for (i = 0; i < seqCount; i++) {
+    for (s32 i = 0; i < seqCount; i++) {
         gCtlEntries[i].bankId1 = (u8) ((gAlCtlHeader->seqArray[i].ctl.as_s16.bankAndFf >> 8) & 0xff);
         gCtlEntries[i].bankId2 = (u8) (gAlCtlHeader->seqArray[i].ctl.as_s16.bankAndFf & 0xff);
         gCtlEntries[i].numInstruments = (u8) ((gAlCtlHeader->seqArray[i].ctl.as_s16.numInstrumentsAndDrums >> 8) & 0xff);
         gCtlEntries[i].numDrums = (u8) (gAlCtlHeader->seqArray[i].ctl.as_s16.numInstrumentsAndDrums & 0xff);
     }
-    data = sound_alloc_uninitialized(&gAudioInitPool, D_SH_80315EF0);
+    void *data = sound_alloc_uninitialized(&gAudioInitPool, D_SH_80315EF0);
     if (data == NULL) {
         D_SH_80315EF0 = 0;
     }
     sound_alloc_pool_init(&gUnkPool1.pool, data, D_SH_80315EF0);
     init_sequence_players();
 #else
+    u8 buf[0x10] = { 0 };
     gSeqFileHeader = (ALSeqFile *) buf;
-    data = gMusicData;
+    void *data = gMusicData;
     audio_dma_copy_immediate((uintptr_t) data, gSeqFileHeader, 0x10);
     gSequenceCount = gSeqFileHeader->seqCount;
-#if defined(VERSION_EU)
-    size = gSequenceCount * sizeof(ALSeqData) + 4;
+    u32 size = gSequenceCount * sizeof(ALSeqData) + 4;
     size = ALIGN16(size);
-#else
-    size = ALIGN16(gSequenceCount * sizeof(ALSeqData) + 4);
-#endif
     gSeqFileHeader = soundAlloc(&gAudioInitPool, size);
     audio_dma_copy_immediate((uintptr_t) data, gSeqFileHeader, size);
     alSeqFileNew(gSeqFileHeader, data);
@@ -1991,7 +1858,6 @@ void audio_init() {
 #if defined(VERSION_SH)
 s32 func_802f47c8(s32 bankId, u8 idx, s8 *io) {
     struct AudioBankSample *sample = func_sh_802f4978(bankId, idx);
-    struct PendingDmaSample *temp;
     if (sample == NULL) {
         *io = 0;
         return -1;
@@ -2000,7 +1866,7 @@ s32 func_802f47c8(s32 bankId, u8 idx, s8 *io) {
         *io = 2;
         return 0;
     }
-    temp = &D_SH_80343D00.arr[D_SH_80343D00.someIndex];
+    struct PendingDmaSample *temp = &D_SH_80343D00.arr[D_SH_80343D00.someIndex];
     if (temp->state == 3) {
         temp->state = 0;
     }
@@ -2028,27 +1894,22 @@ s32 func_802f47c8(s32 bankId, u8 idx, s8 *io) {
 }
 
 struct AudioBankSample *func_sh_802f4978(s32 bankId, s32 idx) {
-    struct Drum *drum;
-    struct Instrument *inst;
-    struct AudioBankSample *ret;
+    struct AudioBankSample *ret = NULL;
 
     if (idx < 128) {
-        inst = get_instrument_inner(bankId, idx);
+        struct Instrument *inst = get_instrument_inner(bankId, idx);
         if (inst == 0) {
             return NULL;
         }
         ret = inst->normalNotesSound.sample;
     } else {
-        drum = get_drum(bankId, idx - 128);
+        struct Drum *drum = get_drum(bankId, idx - 128);
         if (drum == 0) {
             return NULL;
         }
         ret = drum->sound.sample;
     }
     return ret;
-}
-void stub_sh_802f49dc(void) {
-
 }
 
 void func_sh_802f49e4(struct PendingDmaSample *arg0) {
@@ -2061,15 +1922,10 @@ void func_sh_802f49e4(struct PendingDmaSample *arg0) {
 }
 
 void func_sh_802f4a4c(s32 audioResetStatus) {
-    ALSeqFile *alTbl;
-    struct PendingDmaSample *entry;
+    ALSeqFile *alTbl = gAlTbl;
 
-    s32 i;
-
-    alTbl = gAlTbl;
-
-    for (i = 0; i < 2; i++) {
-        entry = &D_SH_80343D00.arr[i];
+    for (s32 i = 0; i < 2; i++) {
+        struct PendingDmaSample *entry = &D_SH_80343D00.arr[i];
         switch (entry->state) {
             case 2:
                 osRecvMesg(&entry->queue, NULL, 1);
@@ -2273,9 +2129,7 @@ void func_sh_802f50ec(struct PendingDmaAudioBank *arg0, size_t len) {
 
 
 void func_sh_802f517c(uintptr_t devAddr, void *vAddr, size_t nbytes, s32 arg3) {
-    uintptr_t sp1C;
-
-    sp1C = devAddr;
+    uintptr_t sp1C = devAddr;
     osInvalDCache(vAddr, nbytes);
     func_sh_802f3ed4(func_sh_802f3ec4(arg3, &sp1C), sp1C, vAddr, nbytes);
 }
@@ -2486,26 +2340,17 @@ s32 func_sh_802f5900(struct AudioBankSample *sample, s32 numLoaded, struct Audio
 }
 
 s32 func_sh_802f5948(s32 bankId, struct AudioBankSample *list[]) {
-    s32 i;
-    struct Drum *drum;
-    struct Instrument *inst;
-    s32 numLoaded;
-    s32 numDrums;
-    s32 numInstruments;
+    s32 numLoaded = 0;
 
-    numLoaded = 0;
-    numDrums = gCtlEntries[bankId].numDrums;
-    numInstruments = gCtlEntries[bankId].numInstruments;
-
-    for (i = 0; i < numDrums; i++) {
-        drum = get_drum(bankId, i);
+    for (s32 i = 0; i < gCtlEntries[bankId].numDrums; i++) {
+        struct Drum *drum = get_drum(bankId, i);
         if (drum == NULL) {
             continue;
         }
         numLoaded = func_sh_802f5900(drum->sound.sample, numLoaded, list);
     }
-    for (i = 0; i < numInstruments; i++) {
-        inst = get_instrument_inner(bankId, i);
+    for (s32 i = 0; i < gCtlEntries[bankId].numInstruments; i++) {
+        struct Instrument *inst = get_instrument_inner(bankId, i);
         if (inst == NULL) {
             continue;
 

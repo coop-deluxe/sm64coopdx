@@ -68,7 +68,6 @@ extern f32 gVolRampingRhs128[128];
 
 // non-constant .data
 extern s16 gTatumsPerBeat;
-extern s8 gUnusedCount80333EE8;
 extern s32 gAudioHeapSize; // AUDIO_HEAP_SIZE
 extern s32 gAudioInitPoolSize; // AUDIO_INIT_POOL_SIZE
 extern volatile s32 gAudioLoadLock;
@@ -107,9 +106,6 @@ extern s16 gAiBufferLengths[NUMAIBUFFERS];
 #define AIBUFFER_LEN (0xa0 * 16)
 #endif
 
-extern u32 gUnused80226E58[0x10];
-extern u16 gUnused80226E98[0x10];
-
 extern u32 gAudioRandom;
 
 #define EXT_AUDIO_HEAP_SIZE      0x125130
@@ -128,29 +124,33 @@ extern u32 gAudioRandom;
 // Normal Heap Size, Extended Heap Size
 #define AUDIO_HEAP_SIZE (AUDIO_HEAP_BASE + EXT_AUDIO_HEAP_SIZE)
 
+#if defined(VERSION_EU) || defined(VERSION_SH)
+extern s32 gAudioErrorFlags;
+
+extern struct EuAudioCmd sAudioCmd[];
+
+extern u8 gQueuedAudioCmdCount;
+extern u8 gLastQueuedAudioCmdCount;
+
+extern OSMesg OSMesg0[1];
+extern OSMesgQueue OSMesgQueue0;
+
+extern OSMesg OSMesg1[4];
+extern OSMesgQueue OSMesgQueue1;
+
+extern OSMesg OSMesg2[1];
+extern OSMesgQueue OSMesgQueue2;
+
+extern OSMesg OSMesg3[1];
+extern OSMesgQueue OSMesgQueue3;
+
+extern struct OSMesgQueue *OSMesgQueues[];
+#endif
+
 #ifdef VERSION_SH
 extern f32 unk_sh_data_1[256];
 
 extern volatile u32 gAudioLoadLockSH;
-
-extern u8 D_SH_80350F18;
-extern u8 D_SH_80350F19;
-
-extern OSMesg D_SH_80350F1C[1];
-extern OSMesgQueue D_SH_80350F20; // address written to D_SH_80350F38
-extern OSMesgQueue *D_SH_80350F38;
-
-extern OSMesg D_SH_80350F40[4];
-extern OSMesgQueue D_SH_80350F50; // address written to D_SH_80350F68
-extern OSMesgQueue *D_SH_80350F68;
-
-extern OSMesg D_SH_80350F6C[1];
-extern OSMesgQueue D_SH_80350F70; // address written to D_SH_80350F88
-extern OSMesgQueue *D_SH_80350F88;
-
-extern OSMesg D_SH_80350F8C[1];
-extern OSMesgQueue D_SH_80350F90; // address written to D_SH_80350F90
-extern OSMesgQueue *D_SH_80350FA8;
 
 extern u32 D_SH_80315EF0;
 extern u16 D_SH_80315EF4;

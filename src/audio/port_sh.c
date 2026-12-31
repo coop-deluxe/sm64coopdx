@@ -11,16 +11,18 @@
 #define EXTRA_BUFFERED_AI_SAMPLES_TARGET 0x80
 #define SAMPLES_TO_OVERPRODUCE 0x10
 
+typedef s32 FadeT;
+
 extern s32 D_SH_80314FC8;
 extern struct SPTask *D_SH_80314FCC;
 extern u8 D_SH_80315098;
 extern u8 D_SH_8031509C;
 
-void func_sh_802f62e0(s32 playerIndex, s32 numFrames);
-void func_sh_802f6288(s32 arg0, s32 numFrames);
-void func_sh_802f6554(u32 arg0);
+void seq_player_fade_from_zero_volume(s32 playerIndex, s32 numFrames);
+void seq_player_fade_to_zero_volume(s32 arg0, s32 numFrames);
+void process_queued_audio_cmds(u32 arg0);
 
-struct SPTask *func_sh_802f5a80(void) {
+struct SPTask *create_next_audio_frame_task(void) {
     u32 samplesRemainingInAI;
     s32 writtenCmds;
     s32 index;
@@ -39,7 +41,7 @@ struct SPTask *func_sh_802f5a80(void) {
         }
         return NULL;
     }
-    osSendMesg(D_SH_80350F38, (OSMesg) gAudioFrameCount, OS_MESG_NOBLOCK);
+    osSendMesg(OSMesgQueues[0], (OSMesg) gAudioFrameCount, OS_MESG_NOBLOCK);
 
     gAudioTaskIndex ^= 1;
     gCurrAiBufferIndex++;
@@ -60,7 +62,7 @@ struct SPTask *func_sh_802f5a80(void) {
 
     decrease_sample_dma_ttls();
     func_802f41e4(gAudioResetStatus);
-    if (osRecvMesg(D_SH_80350F88, (OSMesg *) &sp38, OS_MESG_NOBLOCK) != -1) {
+    if (osRecvMesg(OSMesgQueues[2], (OSMesg *) &sp38, OS_MESG_NOBLOCK) != -1) {
         if (gAudioResetStatus == 0) {
             gAudioResetStatus = 5;
         }
@@ -70,7 +72,7 @@ struct SPTask *func_sh_802f5a80(void) {
     if (gAudioResetStatus != 0) {
         if (audio_shut_down_and_reset_step() == 0) {
             if (gAudioResetStatus == 0) {
-                osSendMesg(D_SH_80350FA8, (OSMesg) (s32) gAudioResetPresetIdToLoad, OS_MESG_NOBLOCK);
+                osSendMesg(OSMesgQueues[3], (OSMesg) (s32) gAudioResetPresetIdToLoad, OS_MESG_NOBLOCK);
             }
             D_SH_80314FCC = 0;
             return NULL;
@@ -97,10 +99,10 @@ struct SPTask *func_sh_802f5a80(void) {
         gAiBufferLengths[index] = gAudioBufferParameters.maxAiBufferLength;
     }
 
-    if (osRecvMesg(D_SH_80350F68, (OSMesg *) &sp34, 0) != -1) {
+    if (osRecvMesg(OSMesgQueues[1], (OSMesg *) &sp34, 0) != -1) {
         do {
-            func_sh_802f6554(sp34);
-        } while (osRecvMesg(D_SH_80350F68, (OSMesg *) &sp34, 0) != -1);
+            process_queued_audio_cmds(sp34);
+        } while (osRecvMesg(OSMesgQueues[1], (OSMesg *) &sp34, 0) != -1);
     }
 
     flags = 0;
@@ -143,7 +145,11 @@ struct SPTask *func_sh_802f5a80(void) {
     }
 }
 
-void func_sh_802f5fb8(struct EuAudioCmd *cmd) {
+void create_next_audio_buffer(s16 *samples, u32 num_samples) {
+  
+}
+
+void sh_process_audio_cmd(struct EuAudioCmd *cmd) {
     s32 i;
     struct Note *note;
     struct NoteSubEu *sub;
@@ -156,7 +162,7 @@ void func_sh_802f5fb8(struct EuAudioCmd *cmd) {
     case 0x82:
     case 0x88:
         func_sh_802F3410(cmd->u.s.arg1, cmd->u.s.arg2, cmd->u.s.arg3);
-        func_sh_802f62e0(cmd->u.s.arg1, cmd->u2.as_s32);
+        seq_player_fade_from_zero_volume(cmd->u.s.arg1, cmd->u2.as_s32);
         break;
 
     case 0x83:
@@ -165,7 +171,7 @@ void func_sh_802f5fb8(struct EuAudioCmd *cmd) {
                 sequence_player_disable(&gSequencePlayers[cmd->u.s.arg1]);
             }
             else {
-                func_sh_802f6288(cmd->u.s.arg1, cmd->u2.as_s32);
+                seq_player_fade_to_zero_volume(cmd->u.s.arg1, cmd->u2.as_s32);
             }
         }
         break;
@@ -220,52 +226,45 @@ void func_sh_802f5fb8(struct EuAudioCmd *cmd) {
     }
 }
 
-void func_sh_802f6288(s32 arg0, s32 numFrames) {
-    struct SequencePlayer *player;
-
-    if (numFrames == 0) {
-        numFrames = 1;
+void seq_player_fade_to_zero_volume(s32 player, FadeT fadeOutTime) {
+    if (fadeOutTime == 0) {
+        fadeOutTime = 1;
     }
-    player = &gSequencePlayers[arg0];
-    player->state = 2;
-    player->fadeRemainingFrames = numFrames;
-    player->fadeVelocity = -(player->fadeVolume / (f32) numFrames);
+    gSequencePlayers[player].state = 2; // These are reversed compared to USA, Which is 2 for a fade in and 1 for a fade out.
+    gSequencePlayers[player].fadeRemainingFrames = fadeOutTime;
+    gSequencePlayers[player].fadeVelocity = -(player->fadeVolume / (f32) fadeOutTime);
 }
 
-void func_sh_802f62e0(s32 playerIndex, s32 numFrames) {
-    struct SequencePlayer *player;
-
-    if (numFrames != 0) {
-        player = &gSequencePlayers[playerIndex];
-        player->state = 1;
-        player->fadeTimerUnkEu = numFrames;
-        player->fadeRemainingFrames = numFrames;
-        player->fadeVolume = 0.0f;
-        player->fadeVelocity = 0.0f;
+void seq_player_fade_from_zero_volume(s32 player, FadeT fadeInTime) {
+    if (fadeInTime != 0) {
+        gSequencePlayers[player].state = 1; // These are reversed compared to USA, Which is 2 for a fade in and 1 for a fade out.
+        gSequencePlayers[player].fadeTimerUnkEu = fadeInTime;
+        gSequencePlayers[player].fadeRemainingFrames = fadeInTime;
+        gSequencePlayers[player].fadeVolume = 0.0f;
+        gSequencePlayers[player].fadeVelocity = 0.0f;
     }
 }
 
-void func_sh_802f6330(void) {
-    D_SH_80350F18 = 0;
-    D_SH_80350F19 = 0;
-    D_SH_80350F38 = &D_SH_80350F20;
-    D_SH_80350F68 = &D_SH_80350F50;
-    D_SH_80350F88 = &D_SH_80350F70;
-    D_SH_80350FA8 = &D_SH_80350F90;
-    osCreateMesgQueue(D_SH_80350F38, D_SH_80350F1C, 1);
-    osCreateMesgQueue(D_SH_80350F68, D_SH_80350F40, 4);
-    osCreateMesgQueue(D_SH_80350F88, D_SH_80350F6C, 1);
-    osCreateMesgQueue(D_SH_80350FA8, D_SH_80350F8C, 1);
+void port_sh_init_queues(void) {
+    gQueuedAudioCmdCount = 0;
+    gLastQueuedAudioCmdCount = 0;
+    OSMesgQueues[0] = &OSMesgQueue0;
+    OSMesgQueues[1] = &OSMesgQueue1;
+    OSMesgQueues[2] = &OSMesgQueue2;
+    OSMesgQueues[3] = &OSMesgQueue3;
+    osCreateMesgQueue(OSMesgQueues[0], OSMesg0, 1);
+    osCreateMesgQueue(OSMesgQueues[1], OSMesg1, 4);
+    osCreateMesgQueue(OSMesgQueues[2], OSMesg2, 1);
+    osCreateMesgQueue(OSMesgQueues[3], OSMesg3, 1);
 }
 
-extern struct EuAudioCmd sAudioCmd[0x100]; // sAudioCmd, maybe?
 void queue_audio_cmd(s32 arg0, s32 *arg1) { // func_sh_802f63f8
-    struct EuAudioCmd *cmd = &sAudioCmd[D_SH_80350F18 & 0xff];
+    struct EuAudioCmd *cmd = &sAudioCmd[gQueuedAudioCmdCount & 0xff];
     cmd->u.first = arg0;
     cmd->u2.as_u32 = *arg1;
-    D_SH_80350F18++;
-    if (D_SH_80350F18 == D_SH_80350F19) {
-        D_SH_80350F18--;
+    gQueuedAudioCmdCount++;
+    if (gQueuedAudioCmdCount == gLastQueuedAudioCmdCount) {
+        gQueuedAudioCmdCount--;
     }
 }
 
@@ -284,27 +283,21 @@ void queue_audio_cmd_s8(u32 arg0, s8 arg1) { // func_sh_802f6498
 
 char shindouDebugPrint133[] = "AudioSend: %d -> %d (%d)\n";
 
-extern OSMesgQueue *D_SH_80350F68;
-void func_sh_802F64C8(void) {
+void send_process_queued_audio_cmds(void) {
     static s32 D_SH_8031503C = 0;
-    s32 a0 = (D_SH_80350F18 - D_SH_80350F19 + 0x100) & 0xff;
-    s32 a1;
-
+    s32 a0 = (gQueuedAudioCmdCount - gLastQueuedAudioCmdCount + 0x100) & 0xff;
     if (D_SH_8031503C < a0) {
         D_SH_8031503C = a0;
     }
-    a0 = ((D_SH_80350F19 & 0xff) << 8) | (D_SH_80350F18 & 0xFF);
-    a1 = a0;
-    a0 = D_SH_80350F68;
-    osSendMesg(a0, a1, 0);
-    D_SH_80350F19 = D_SH_80350F18;
+    osSendMesg(OSMesgQueues[1], ((gLastQueuedAudioCmdCount & 0xff) << 8) | (gQueuedAudioCmdCount & 0xFF), 0);
+    gLastQueuedAudioCmdCount = gQueuedAudioCmdCount;
 }
 
 void func_sh_802f6540(void) {
-    D_SH_80350F19 = D_SH_80350F18;
+    gLastQueuedAudioCmdCount = gQueuedAudioCmdCount;
 }
 
-void func_sh_802f6554(u32 arg0) {
+void process_queued_audio_cmds(u32 arg0) {
     struct EuAudioCmd *cmd;
     struct SequencePlayer *seqPlayer;
     struct SequenceChannel *chan;
@@ -336,12 +329,12 @@ void func_sh_802f6554(u32 arg0) {
             break;
         }
         else if ((cmd->u.s.op & 0xf0) == 0xf0) {
-            func_sh_802f5fb8(cmd);
+            sh_process_audio_cmd(cmd);
         }
         else if (cmd->u.s.arg1 < SEQUENCE_PLAYERS) {
             seqPlayer = &gSequencePlayers[cmd->u.s.arg1];
             if ((cmd->u.s.op & 0x80) != 0) {
-                func_sh_802f5fb8(cmd);
+                sh_process_audio_cmd(cmd);
             }
             else if ((cmd->u.s.op & 0x40) != 0) {
                 switch (cmd->u.s.op) {
@@ -441,7 +434,7 @@ s32 func_sh_802f6900(void) {
     s32 ret;
     s32 sp18;
 
-    ret = osRecvMesg(D_SH_80350FA8, (OSMesg *) &sp18, 0);
+    ret = osRecvMesg(OSMesgQueues[3], (OSMesg *) &sp18, 0);
 
     if (ret == -1) {
         return 0;
@@ -460,9 +453,9 @@ void func_sh_802f6958(OSMesg mesg) {
 
     do {
         a = -1;
-    } while (osRecvMesg(D_SH_80350FA8, &recvMesg, OS_MESG_NOBLOCK) != a);
+    } while (osRecvMesg(OSMesgQueues[3], &recvMesg, OS_MESG_NOBLOCK) != a);
     func_sh_802f6540();
-    osSendMesg(D_SH_80350F88, mesg, OS_MESG_NOBLOCK);
+    osSendMesg(OSMesgQueues[2], mesg, OS_MESG_NOBLOCK);
 }
 
 void func_sh_802f69cc(void) {
@@ -489,9 +482,9 @@ s8 func_sh_802f6a6c(s32 playerIndex, s32 index) {
     return gSequencePlayers[playerIndex].seqVariationEu[index];
 }
 
-void func_sh_802f6a9c(void) {
+void port_sh_init(void) {
     // creates a bunch of os message queues
-    func_sh_802f6330();
+    port_sh_init_queues();
 }
 
 char shindouDebugPrint138[] = "specchg conjunction error (Msg:%d Cur:%d)\n";
