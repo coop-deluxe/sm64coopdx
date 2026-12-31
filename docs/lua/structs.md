@@ -1989,11 +1989,11 @@
 | oForwardVelS32 | `integer` |  |
 | oUnkBC | `number` |  |
 | oUnkC0 | `number` |  |
-| oMoveAngle | [Vec3s](structs.md#Vec3s) | read-only |
+| oMoveAngle | [Vec3i](structs.md#Vec3i) | read-only |
 | oMoveAnglePitch | `integer` |  |
 | oMoveAngleYaw | `integer` |  |
 | oMoveAngleRoll | `integer` |  |
-| oFaceAngle | [Vec3s](structs.md#Vec3s) | read-only |
+| oFaceAngle | [Vec3i](structs.md#Vec3i) | read-only |
 | oFaceAnglePitch | `integer` |  |
 | oFaceAngleYaw | `integer` |  |
 | oFaceAngleRoll | `integer` |  |
@@ -2003,7 +2003,7 @@
 | oFloorHeight | `number` |  |
 | oMoveFlags | `integer` |  |
 | oAnimState | `integer` |  |
-| oAngleVel | [Vec3s](structs.md#Vec3s) | read-only |
+| oAngleVel | [Vec3i](structs.md#Vec3i) | read-only |
 | oAngleVelPitch | `integer` |  |
 | oAngleVelYaw | `integer` |  |
 | oAngleVelRoll | `integer` |  |
@@ -2416,7 +2416,7 @@
 | oMenuButtonScale | `number` |  |
 | oMenuButtonActionPhase | `integer` |  |
 | oMenuButtonIsCustom | `integer` |  |
-| oMantaTargetAngle | [Vec3s](structs.md#Vec3s) | read-only |
+| oMantaTargetAngle | [Vec3i](structs.md#Vec3i) | read-only |
 | oMantaTargetPitch | `integer` |  |
 | oMantaTargetYaw | `integer` |  |
 | oMerryGoRoundStopped | `integer` |  |
@@ -2586,7 +2586,7 @@
 | oSwingPlatformAngle | `number` |  |
 | oSwingPlatformSpeed | `number` |  |
 | oSwoopBonkCountdown | `integer` |  |
-| oSwoopTargetAngle | [Vec3s](structs.md#Vec3s) | read-only |
+| oSwoopTargetAngle | [Vec3i](structs.md#Vec3i) | read-only |
 | oSwoopTargetPitch | `integer` |  |
 | oSwoopTargetYaw | `integer` |  |
 | oThwompRandomTimer | `integer` |  |
@@ -2680,7 +2680,7 @@
 | oWaterObjUnkF8 | `integer` |  |
 | oWaterObjUnkFC | `integer` |  |
 | oWaterObjUnk100 | `integer` |  |
-| oWaterRingScalePhase | [Vec3s](structs.md#Vec3s) | read-only |
+| oWaterRingScalePhase | [Vec3i](structs.md#Vec3i) | read-only |
 | oWaterRingScalePhaseX | `integer` |  |
 | oWaterRingScalePhaseY | `integer` |  |
 | oWaterRingScalePhaseZ | `integer` |  |

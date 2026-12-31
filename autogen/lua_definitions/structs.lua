@@ -1365,11 +1365,11 @@
 --- @field public oForwardVelS32 integer
 --- @field public oUnkBC number
 --- @field public oUnkC0 number
---- @field public oMoveAngle Vec3s
+--- @field public oMoveAngle Vec3i
 --- @field public oMoveAnglePitch integer
 --- @field public oMoveAngleYaw integer
 --- @field public oMoveAngleRoll integer
---- @field public oFaceAngle Vec3s
+--- @field public oFaceAngle Vec3i
 --- @field public oFaceAnglePitch integer
 --- @field public oFaceAngleYaw integer
 --- @field public oFaceAngleRoll integer
@@ -1379,7 +1379,7 @@
 --- @field public oFloorHeight number
 --- @field public oMoveFlags integer
 --- @field public oAnimState integer
---- @field public oAngleVel Vec3s
+--- @field public oAngleVel Vec3i
 --- @field public oAngleVelPitch integer
 --- @field public oAngleVelYaw integer
 --- @field public oAngleVelRoll integer
@@ -1788,7 +1788,7 @@
 --- @field public oMenuButtonScale number
 --- @field public oMenuButtonActionPhase integer
 --- @field public oMenuButtonIsCustom integer
---- @field public oMantaTargetAngle Vec3s
+--- @field public oMantaTargetAngle Vec3i
 --- @field public oMantaTargetPitch integer
 --- @field public oMantaTargetYaw integer
 --- @field public oMerryGoRoundStopped integer
@@ -1958,7 +1958,7 @@
 --- @field public oSwingPlatformAngle number
 --- @field public oSwingPlatformSpeed number
 --- @field public oSwoopBonkCountdown integer
---- @field public oSwoopTargetAngle Vec3s
+--- @field public oSwoopTargetAngle Vec3i
 --- @field public oSwoopTargetPitch integer
 --- @field public oSwoopTargetYaw integer
 --- @field public oThwompRandomTimer integer
@@ -2052,7 +2052,7 @@
 --- @field public oWaterObjUnkF8 integer
 --- @field public oWaterObjUnkFC integer
 --- @field public oWaterObjUnk100 integer
---- @field public oWaterRingScalePhase Vec3s
+--- @field public oWaterRingScalePhase Vec3i
 --- @field public oWaterRingScalePhaseX integer
 --- @field public oWaterRingScalePhaseY integer
 --- @field public oWaterRingScalePhaseZ integer

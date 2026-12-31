@@ -17,7 +17,7 @@ object_field_types = {
     'OBJECT_FIELD_SURFACE': 'struct Surface*',
     'OBJECT_FIELD_VPTR': 'void*',
     'OBJECT_FIELD_CVPTR': 'const void*',
-    'OBJECT_FIELD_V3S': 'Vec3s',
+    'OBJECT_FIELD_V3I': 'Vec3i',
     'OBJECT_FIELD_V3F': 'Vec3f',
 }
 

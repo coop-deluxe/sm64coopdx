@@ -24,7 +24,7 @@
 #define OBJECT_FIELD_SURFACE(index)       index
 #define OBJECT_FIELD_VPTR(index)          index
 #define OBJECT_FIELD_CVPTR(index)         index
-#define OBJECT_FIELD_V3S(index)           index
+#define OBJECT_FIELD_V3I(index)           index
 #define OBJECT_FIELD_V3F(index)           index
 #else
 #define OBJECT_FIELD_U16(index, subIndex)     rawData.asU16[index][subIndex]
@@ -44,7 +44,7 @@
 #define OBJECT_FIELD_SURFACE(index)           ptrData.asSurface[index]
 #define OBJECT_FIELD_VPTR(index)              ptrData.asVoidPtr[index]
 #define OBJECT_FIELD_CVPTR(index)             ptrData.asConstVoidPtr[index]
-#define OBJECT_FIELD_V3S(index)               rawData.asS32[index]
+#define OBJECT_FIELD_V3I(index)               rawData.asS32[index]
 #define OBJECT_FIELD_V3F(index)               rawData.asF32[index]
 #endif
 
@@ -73,7 +73,7 @@
 #define /*0x0C4*/ O_MOVE_ANGLE_PITCH_INDEX    (O_MOVE_ANGLE_INDEX + 0)
 #define /*0x0C4*/ O_MOVE_ANGLE_YAW_INDEX      (O_MOVE_ANGLE_INDEX + 1)
 #define /*0x0C4*/ O_MOVE_ANGLE_ROLL_INDEX     (O_MOVE_ANGLE_INDEX + 2)
-#define           oMoveAngle                  OBJECT_FIELD_V3S(O_MOVE_ANGLE_INDEX)
+#define           oMoveAngle                  OBJECT_FIELD_V3I(O_MOVE_ANGLE_INDEX)
 #define /*0x0C4*/ oMoveAnglePitch             OBJECT_FIELD_S32(O_MOVE_ANGLE_PITCH_INDEX)
 #define /*0x0C8*/ oMoveAngleYaw               OBJECT_FIELD_S32(O_MOVE_ANGLE_YAW_INDEX)
 #define /*0x0CC*/ oMoveAngleRoll              OBJECT_FIELD_S32(O_MOVE_ANGLE_ROLL_INDEX)
@@ -81,7 +81,7 @@
 #define /*0x0D0*/ O_FACE_ANGLE_PITCH_INDEX    (O_FACE_ANGLE_INDEX + 0)
 #define /*0x0D0*/ O_FACE_ANGLE_YAW_INDEX      (O_FACE_ANGLE_INDEX + 1)
 #define /*0x0D0*/ O_FACE_ANGLE_ROLL_INDEX     (O_FACE_ANGLE_INDEX + 2)
-#define           oFaceAngle                  OBJECT_FIELD_V3S(O_FACE_ANGLE_INDEX)
+#define           oFaceAngle                  OBJECT_FIELD_V3I(O_FACE_ANGLE_INDEX)
 #define /*0x0D0*/ oFaceAnglePitch             OBJECT_FIELD_S32(O_FACE_ANGLE_PITCH_INDEX)
 #define /*0x0D4*/ oFaceAngleYaw               OBJECT_FIELD_S32(O_FACE_ANGLE_YAW_INDEX)
 #define /*0x0D8*/ oFaceAngleRoll              OBJECT_FIELD_S32(O_FACE_ANGLE_ROLL_INDEX)
@@ -92,7 +92,7 @@
 #define /*0x0EC*/ oMoveFlags                  OBJECT_FIELD_U32(0x19)
 #define /*0x0F0*/ oAnimState                  OBJECT_FIELD_S32(0x1A)
 // 0x0F4-0x110 (0x1B-0x22) are object specific and defined below the common fields.
-#define           oAngleVel                   OBJECT_FIELD_V3S(0x23)
+#define           oAngleVel                   OBJECT_FIELD_V3I(0x23)
 #define /*0x114*/ oAngleVelPitch              OBJECT_FIELD_S32(0x23)
 #define /*0x118*/ oAngleVelYaw                OBJECT_FIELD_S32(0x24)
 #define /*0x11C*/ oAngleVelRoll               OBJECT_FIELD_S32(0x25)
@@ -692,7 +692,7 @@
 #define /*0x110*/ oMenuButtonIsCustom    OBJECT_FIELD_S32(0x22)
 
 /* Manta Ray */
-#define           oMantaTargetAngle OBJECT_FIELD_V3S(0x1B)
+#define           oMantaTargetAngle OBJECT_FIELD_V3I(0x1B)
 #define /*0x0F4*/ oMantaTargetPitch OBJECT_FIELD_S32(0x1B)
 #define /*0x0F8*/ oMantaTargetYaw   OBJECT_FIELD_S32(0x1C)
 
@@ -976,7 +976,7 @@
 
 /* Swoop */
 #define /*0x0F4*/ oSwoopBonkCountdown OBJECT_FIELD_S32(0x1B)
-#define           oSwoopTargetAngle   OBJECT_FIELD_V3S(0x1C)
+#define           oSwoopTargetAngle   OBJECT_FIELD_V3I(0x1C)
 #define /*0x0F8*/ oSwoopTargetPitch   OBJECT_FIELD_S32(0x1C)
 #define /*0x0FC*/ oSwoopTargetYaw     OBJECT_FIELD_S32(0x1D)
 
@@ -1131,7 +1131,7 @@
 #define /*0x100*/ oWaterObjUnk100 OBJECT_FIELD_S32(0x1E)
 
 /* Water Ring (both variants) */
-#define           oWaterRingScalePhase       OBJECT_FIELD_V3S(0x1B)
+#define           oWaterRingScalePhase       OBJECT_FIELD_V3I(0x1B)
 #define /*0x0F4*/ oWaterRingScalePhaseX      OBJECT_FIELD_S32(0x1B)
 #define /*0x0F8*/ oWaterRingScalePhaseY      OBJECT_FIELD_S32(0x1C)
 #define /*0x0FC*/ oWaterRingScalePhaseZ      OBJECT_FIELD_S32(0x1D)
