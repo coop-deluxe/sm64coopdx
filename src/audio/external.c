@@ -455,27 +455,6 @@ struct SequenceQueueItem sBackgroundMusicQueue[MAX_BACKGROUND_MUSIC_QUEUE_SIZE] 
 s32 unk_sh_8034754C;
 #endif
 
-#ifdef VERSION_EU
-extern struct EuAudioCmd sAudioCmd[];
-
-extern OSMesg OSMesg0;
-extern OSMesgQueue OSMesgQueue0;
-
-extern OSMesg OSMesg1;
-extern OSMesgQueue OSMesgQueue1;
-
-extern OSMesg OSMesg2;
-extern OSMesgQueue OSMesgQueue2;
-
-extern OSMesg OSMesg3;
-extern OSMesgQueue OSMesgQueue3;
-
-extern OSMesgQueue *OSMesgQueues[];
-#else // VERSION_SH
-extern OSMesgQueue *D_SH_80350F88;
-extern OSMesgQueue *D_SH_80350FA8;
-#endif
-
 #ifdef VERSION_JP
 typedef u16 FadeT;
 #else
@@ -626,22 +605,13 @@ const char unusedErrorStr2[] = "specchg error\n";
 #if defined(VERSION_EU) || defined(VERSION_SH)
 void audio_reset_session_eu(s32 presetId) {
     OSMesg mesg;
-#ifdef VERSION_SH
-    osRecvMesg(D_SH_80350FA8, &mesg, OS_MESG_NOBLOCK);
-    osSendMesg(D_SH_80350F88, (OSMesg) presetId, OS_MESG_NOBLOCK);
-    osRecvMesg(D_SH_80350FA8, &mesg, OS_MESG_BLOCK);
-    if ((s32) mesg != presetId) {
-        osRecvMesg(D_SH_80350FA8, &mesg, OS_MESG_BLOCK);
-    }
-
-#else
+    
     osRecvMesg(OSMesgQueues[3], &mesg, OS_MESG_NOBLOCK);
     osSendMesg(OSMesgQueues[2], (OSMesg) presetId, OS_MESG_NOBLOCK);
     osRecvMesg(OSMesgQueues[3], &mesg, OS_MESG_BLOCK);
     if ((s32) mesg != presetId) {
         osRecvMesg(OSMesgQueues[3], &mesg, OS_MESG_BLOCK);
     }
-#endif
 }
 #endif
 

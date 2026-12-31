@@ -714,22 +714,18 @@ void func_sh_802F3430(s32 arg0, s32 arg1, s32 arg2) {
     }
 
     u8 *seqData = func_sh_802F3564(id);
+    ALSeqFile *f = get_audio_file_header(0);
+    
     init_sequence_player(arg0);
     seqPlayer->seqId = id;
     seqPlayer->defaultBank[0] = bank;
     seqPlayer->enabled = 1;
     seqPlayer->seqData = seqData;
+    seqPlayer->seqLen = f->seqArray[id].len;
     seqPlayer->scriptState.pc = seqData;
     seqPlayer->scriptState.depth = 0;
     seqPlayer->delay = 0;
     seqPlayer->finished = 0;
-
-    if (id) {
-    }
-
-    for (id = 0; id < 0x10; id++) {
-    }
-
 }
 
 void *func_sh_802F3564(s32 arg0) {
@@ -1592,6 +1588,8 @@ void *func_sh_802f3ee8(uintptr_t devAddr, void *vAddr) {
 }
 
 void *func_802f3f08(s32 poolIdx, s32 idx, s32 numChunks, s32 arg3, OSMesgQueue *retQueue) {
+    s32 loadStatus;
+    
     switch (poolIdx) {
         case 0:
             if (gSeqLoadStatus[idx] == SOUND_LOAD_STATUS_IN_PROGRESS) {
@@ -1621,7 +1619,7 @@ void *func_802f3f08(s32 poolIdx, s32 idx, s32 numChunks, s32 arg3, OSMesgQueue *
         s32 medium = f->seqArray[idx].magic[0];
         s32 sp18 = f->seqArray[idx].magic[1];
         uintptr_t devAddr = (uintptr_t) f->seqArray[idx].offset;
-        s32 loadStatus = 2;
+        loadStatus = 2;
 
         switch (sp18) {
             case 0:

@@ -232,7 +232,7 @@ void seq_player_fade_to_zero_volume(s32 player, FadeT fadeOutTime) {
     }
     gSequencePlayers[player].state = 2; // These are reversed compared to USA, Which is 2 for a fade in and 1 for a fade out.
     gSequencePlayers[player].fadeRemainingFrames = fadeOutTime;
-    gSequencePlayers[player].fadeVelocity = -(player->fadeVolume / (f32) fadeOutTime);
+    gSequencePlayers[player].fadeVelocity = -(gSequencePlayers[player].fadeVolume / (f32) fadeOutTime);
 }
 
 void seq_player_fade_from_zero_volume(s32 player, FadeT fadeInTime) {
@@ -290,10 +290,6 @@ void send_process_queued_audio_cmds(void) {
         D_SH_8031503C = a0;
     }
     osSendMesg(OSMesgQueues[1], ((gLastQueuedAudioCmdCount & 0xff) << 8) | (gQueuedAudioCmdCount & 0xFF), 0);
-    gLastQueuedAudioCmdCount = gQueuedAudioCmdCount;
-}
-
-void func_sh_802f6540(void) {
     gLastQueuedAudioCmdCount = gQueuedAudioCmdCount;
 }
 
@@ -448,13 +444,13 @@ s32 func_sh_802f6900(void) {
 
 // TODO: (Scrub C)
 void func_sh_802f6958(OSMesg mesg) {
-    s32 a;
     OSMesg recvMesg;
-
-    do {
-        a = -1;
-    } while (osRecvMesg(OSMesgQueues[3], &recvMesg, OS_MESG_NOBLOCK) != a);
-    func_sh_802f6540();
+    
+    while (osRecvMesg(OSMesgQueues[3], &recvMesg, OS_MESG_NOBLOCK) != -1) {
+      
+    }
+    
+    gLastQueuedAudioCmdCount = gQueuedAudioCmdCount;
     osSendMesg(OSMesgQueues[2], mesg, OS_MESG_NOBLOCK);
 }
 
@@ -465,17 +461,13 @@ void func_sh_802f69cc(void) {
 }
 
 s32 func_sh_802f6a08(s32 playerIndex, s32 channelIndex, s32 soundScriptIOIndex) {
-    struct SequenceChannel *seqChannel;
-    struct SequencePlayer *player;
-
-    player = &gSequencePlayers[playerIndex];
-    if (player->enabled) {
-        seqChannel = player->channels[channelIndex];
-        if (IS_SEQUENCE_CHANNEL_VALID(seqChannel)) {
-            return seqChannel->soundScriptIO[soundScriptIOIndex];
-        }
-    }
-    return -1;
+    struct SequencePlayer *player = &gSequencePlayers[playerIndex];
+    if (!player->enabled) { return -1; }
+    
+    struct SequenceChannel *seqChannel = player->channels[channelIndex];
+    if (IS_SEQUENCE_CHANNEL_VALID(seqChannel) == FALSE) { return -1; }
+    
+    return seqChannel->soundScriptIO[soundScriptIOIndex];
 }
 
 s8 func_sh_802f6a6c(s32 playerIndex, s32 index) {

@@ -132,16 +132,16 @@ extern struct EuAudioCmd sAudioCmd[];
 extern u8 gQueuedAudioCmdCount;
 extern u8 gLastQueuedAudioCmdCount;
 
-extern OSMesg OSMesg0[1];
+extern OSMesg OSMesg0[];
 extern OSMesgQueue OSMesgQueue0;
 
-extern OSMesg OSMesg1[4];
+extern OSMesg OSMesg1[];
 extern OSMesgQueue OSMesgQueue1;
 
-extern OSMesg OSMesg2[1];
+extern OSMesg OSMesg2[];
 extern OSMesgQueue OSMesgQueue2;
 
-extern OSMesg OSMesg3[1];
+extern OSMesg OSMesg3[];
 extern OSMesgQueue OSMesgQueue3;
 
 extern struct OSMesgQueue *OSMesgQueues[];
