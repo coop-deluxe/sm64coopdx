@@ -18,36 +18,35 @@ extern struct SPTask *D_SH_80314FCC;
 extern u8 D_SH_80315098;
 extern u8 D_SH_8031509C;
 
-void seq_player_fade_from_zero_volume(s32 playerIndex, s32 numFrames);
-void seq_player_fade_to_zero_volume(s32 arg0, s32 numFrames);
+void seq_player_fade_from_zero_volume(s32 player, FadeT fadeInTime);
+void seq_player_fade_to_zero_volume(s32 player, FadeT fadeOutTime);
 void process_queued_audio_cmds(u32 arg0);
 
 struct SPTask *create_next_audio_frame_task(void) {
-    u32 samplesRemainingInAI;
-    s32 writtenCmds;
-    s32 index;
-    OSTask_t *task;
-    s32 flags;
-    s16 *currAiBuffer;
-    s32 oldDmaCount;
-    s32 sp38;
-    s32 sp34;
-    s32 writtenCmdsCopy;
+    return NULL;
+}
 
+void create_next_audio_buffer(s16 *samples, u32 num_samples) {
     gAudioFrameCount++;
+    
+    // It looks like gAudioBufferParameters.presetUnk4 may be a frame count cap of some kind?
+    // We don't need or use this code for Coop though.
+    /*
     if (gAudioFrameCount % gAudioBufferParameters.presetUnk4 != 0) {
         if ((gAudioFrameCount % gAudioBufferParameters.presetUnk4) + 1 == gAudioBufferParameters.presetUnk4) {
             return D_SH_80314FCC;
         }
         return NULL;
     }
+    */
+    
     osSendMesg(OSMesgQueues[0], (OSMesg) gAudioFrameCount, OS_MESG_NOBLOCK);
 
     gAudioTaskIndex ^= 1;
     gCurrAiBufferIndex++;
     gCurrAiBufferIndex %= NUMAIBUFFERS;
-    index = (gCurrAiBufferIndex - 2 + NUMAIBUFFERS) % NUMAIBUFFERS;
-    samplesRemainingInAI = osAiGetLength() / 4;
+    s32 index = (gCurrAiBufferIndex - 2 + NUMAIBUFFERS) % NUMAIBUFFERS;
+    u32 samplesRemainingInAI = osAiGetLength() / 4;
 
     if (gAudioLoadLockSH < 0x10U) {
         if (gAiBufferLengths[index] != 0) {
@@ -55,13 +54,13 @@ struct SPTask *create_next_audio_frame_task(void) {
         }
     }
 
-    oldDmaCount = gCurrAudioFrameDmaCount;
-    if (oldDmaCount > AUDIO_FRAME_DMA_QUEUE_SIZE) {
-    }
+    s32 oldDmaCount = gCurrAudioFrameDmaCount;
     gCurrAudioFrameDmaCount = 0;
 
     decrease_sample_dma_ttls();
     func_802f41e4(gAudioResetStatus);
+    
+    s32 sp38 = 0;
     if (osRecvMesg(OSMesgQueues[2], (OSMesg *) &sp38, OS_MESG_NOBLOCK) != -1) {
         if (gAudioResetStatus == 0) {
             gAudioResetStatus = 5;
@@ -75,12 +74,14 @@ struct SPTask *create_next_audio_frame_task(void) {
                 osSendMesg(OSMesgQueues[3], (OSMesg) (s32) gAudioResetPresetIdToLoad, OS_MESG_NOBLOCK);
             }
             D_SH_80314FCC = 0;
-            return NULL;
+            return;
         }
     }
+    
     if (gAudioLoadLockSH >= 0x11U) {
-        return NULL;
+        return;
     }
+    
     if (gAudioLoadLockSH != 0) {
         gAudioLoadLockSH++;
     }
@@ -88,10 +89,11 @@ struct SPTask *create_next_audio_frame_task(void) {
     gAudioTask = &gAudioTasks[gAudioTaskIndex];
     gAudioCmd = (u64 *) gAudioCmdBuffers[gAudioTaskIndex];
     index = gCurrAiBufferIndex;
-    currAiBuffer = gAiBuffers[index];
+    s16 *currAiBuffer = gAiBuffers[index];
 
     gAiBufferLengths[index] = (s16) ((((gAudioBufferParameters.samplesPerFrameTarget - samplesRemainingInAI) +
          EXTRA_BUFFERED_AI_SAMPLES_TARGET) & ~0xf) + SAMPLES_TO_OVERPRODUCE);
+
     if (gAiBufferLengths[index] < gAudioBufferParameters.minAiBufferLength) {
         gAiBufferLengths[index] = gAudioBufferParameters.minAiBufferLength;
     }
@@ -99,54 +101,23 @@ struct SPTask *create_next_audio_frame_task(void) {
         gAiBufferLengths[index] = gAudioBufferParameters.maxAiBufferLength;
     }
 
+    s32 sp34 = 0;
     if (osRecvMesg(OSMesgQueues[1], (OSMesg *) &sp34, 0) != -1) {
         do {
             process_queued_audio_cmds(sp34);
         } while (osRecvMesg(OSMesgQueues[1], (OSMesg *) &sp34, 0) != -1);
     }
 
-    flags = 0;
+    s32 flags = 0;
+    s32 writtenCmds = 0;
     gAudioCmd = synthesis_execute(gAudioCmd, &writtenCmds, currAiBuffer, gAiBufferLengths[index]);
     gAudioRandom = (u32) (osGetCount() * (gAudioRandom + gAudioFrameCount));
     gAudioRandom = (u32) (gAiBuffers[index][gAudioFrameCount & 0xFF] + gAudioRandom);
 
-    index = gAudioTaskIndex;
-    gAudioTask->msgqueue = NULL;
-    gAudioTask->msg = NULL;
-
-    task = &gAudioTask->task.t;
-    task->type = M_AUDTASK;
-    task->flags = flags;
-    task->ucode_boot = rspF3DBootStart;
-    task->ucode_boot_size = (u8 *) rspF3DStart - (u8 *) rspF3DBootStart;
-    task->ucode = rspAspMainStart;
-    task->ucode_data = rspAspMainDataStart;
-    task->ucode_size = 0x1000;
-    task->ucode_data_size = (rspAspMainDataEnd - rspAspMainDataStart) * sizeof(u64);
-    task->dram_stack = NULL;
-    task->dram_stack_size = 0;
-    task->output_buff = NULL;
-    task->output_buff_size = NULL;
-    task->data_ptr = gAudioCmdBuffers[index];
-    task->data_size = writtenCmds * sizeof(u64);
-    task->yield_data_ptr = NULL;
-    task->yield_data_size = 0;
-
-    writtenCmdsCopy = writtenCmds;
+    s32 writtenCmdsCopy = writtenCmds;
     if (D_SH_80314FC8 < writtenCmdsCopy) {
         D_SH_80314FC8 = writtenCmdsCopy;
     }
-
-    if (gAudioBufferParameters.presetUnk4 == 1) {
-        return gAudioTask;
-    } else {
-        D_SH_80314FCC = gAudioTask;
-        return NULL;
-    }
-}
-
-void create_next_audio_buffer(s16 *samples, u32 num_samples) {
-  
 }
 
 void sh_process_audio_cmd(struct EuAudioCmd *cmd) {
