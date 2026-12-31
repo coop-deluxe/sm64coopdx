@@ -636,15 +636,18 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
 }
 #elif defined(VERSION_EU)
 void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
-    struct Portamento *portamento;
-    struct AudioBankSound *sound;
-    struct Instrument *instrument;
-    struct Drum *drum;
+    struct Portamento *portamento = NULL;
+    struct AudioBankSound *sound = NULL;
+    struct Instrument *instrument = NULL;
+    struct Drum *drum = NULL;
     
     s32 vel;
+    u8 cmd;
     u8 temp;
+    s8 temp2;
     u16 sp3A;
     s32 temp_a0_5;
+    s64 temp64;
     f32 temp_f12;
     f32 temp_f2;
     f32 tuning;
@@ -683,15 +686,16 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
     struct SequenceChannel *seqChannel = layer->seqChannel;
     struct SequencePlayer *seqPlayer = seqChannel->seqPlayer;
     u8 *seqData = seqPlayer->seqData;
-    s64 seqLen = gSeqFileHeader->seqArray[seqPlayer->seqId].len;
+    s64 seqLen = seqPlayer->seqLen;
     
 #if defined(VERSION_EU) || defined(VERSION_SH)
     layer->notePropertiesNeedInit = TRUE;
 #endif
-
+    
+    struct M64ScriptState *state = NULL;
     for (;;) {
-        struct M64ScriptState *state = &layer->scriptState;
-        u8 cmd = m64_read_u8(state);
+        state = &layer->scriptState;
+        cmd = m64_read_u8(state);
 
         if (cmd <= 0xc0) {
             break;
@@ -752,12 +756,14 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
             case 0xf4: // layer_jump_rel
                 // ! This is a dangerous command, It can easily go out of bounds and allow for potential RCE.
                 // But it has been fixed for our codebase. YAY!
-                temp = m64_read_u8(state);
-                if ((s64)(state->pc - seqData) + temp >= seqLen) {
+                temp2 = m64_read_s8(state);
+                // Calculate the new position from current pointer of our position in the sequence data.
+                temp64 = (s64)(state->pc - seqData + temp2);
+                if (temp64 < 0 || temp64 >= seqLen) {
                     LOG_ERROR("LAYER|RELATIVEJUMP: Undefined location in sequence %x; seqId %d, layer %x, address %x", state->pc + temp, seqPlayer->seqId, layer, state->pc);
                     break;
                 }
-                state->pc += temp;
+                state->pc += temp2;
                 break;
 #endif
 
@@ -768,12 +774,13 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
 
             case 0xcb: // layer_setenvelope
                 sp3A = m64_read_u16(state);
+                temp = m64_read_u8(state);
                 if (sp3A >= seqLen) {
                     LOG_ERROR("LAYER|SETENVELOPE: Undefined location in sequence %x; seqId %d, layer %x, address %x", sp3A, seqPlayer->seqId, layer, state->pc);
                     break;
                 }
                 layer->adsr.envelope = (struct AdsrEnvelope *)&seqData[sp3A];
-                layer->adsr.releaseRate = m64_read_u8(state);
+                layer->adsr.releaseRate = temp;
                 break;
 #endif
 
@@ -1693,8 +1700,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
     }
     
     u8 *seqData = seqPlayer->seqData;
-    // Store the length of the currently loaded sequence for sanity checks.
-    s64 seqLen = gSeqFileHeader->seqArray[seqPlayer->seqId].len;
+    s64 seqLen = seqPlayer->seqLen;
     
     struct M64ScriptState *state = &seqChannel->scriptState;
     
@@ -1993,12 +1999,12 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         }
                         
                         data = (*seqChannel->dynTable)[value];
-                        state->stack[state->depth++] = state->pc;
                         temp32 = (u16)((data[0] << 8) + data[1]);
                         if (temp32 < 0 || temp32 >= seqLen) {
                             LOG_ERROR("CHANNEL|CALL [DYNAMIC]: Undefined function in sequence %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
                             break;
                         }
+                        state->stack[state->depth++] = state->pc;
                         state->pc = &seqData[temp32];
                         break;
 
@@ -2135,7 +2141,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         // But also from 0xce which is right below this. 
                         // Is this just chan_writeseq16?
                         temp32 = m64_read_u16(state); // Offset
-                        if (temp32 < 0 || temp32 >= seqLen) {
+                        if (temp32 < 0 || temp32 + 1 >= seqLen) {
                             LOG_ERROR("CHANNEL|???: Invalid sequence location %x; seqId %d, channel %x, address %x", temp32, seqPlayer->seqId, seqChannel, state->pc);
                             break;
                         }
@@ -2329,7 +2335,7 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                             break;
 
                         case 0x98: // chan_dynsetlayer
-                            if (value == -1 || seq_channel_set_layer(seqChannel, loBits) != 0) {
+                            if (value == -1) {
                                 break;
                             }
 
@@ -2337,6 +2343,10 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                             temp16 = ((data[0] << 8) + data[1]);
                             if (temp16 < 0 || temp16 >= seqLen) {
                                 LOG_ERROR("CHANNEL|SETLAYER [DYNAMIC]: Undefined layer in sequence %x; seqId %d, channel %x, address %x", temp16, seqPlayer->seqId, seqChannel, state->pc);
+                                break;
+                            }
+                            
+                            if (seq_channel_set_layer(seqChannel, loBits) != 0) {
                                 break;
                             }
                             
@@ -2418,16 +2428,21 @@ void sequence_channel_process_script(struct SequenceChannel *seqChannel) {
                         break;
 
                     case 0xb0: // chan_dynsetlayer
-                        if (loBits >= LAYERS_MAX || value == -1 || seq_channel_set_layer(seqChannel, loBits) != 0) {
+                        if (value == -1) {
                             break;
                         }
-                          
+                        
                         data = (*seqChannel->dynTable)[value];
                         temp16 = ((data[0] << 8) + data[1]);
                         if (temp16 >= seqLen) {
                             LOG_ERROR("CHANNEL|SETLAYER [DYNAMIC]: Undefined layer in sequence %x; seqId %d, channel %x, address %x", temp16, seqPlayer->seqId, seqChannel, state->pc);
                             break;
                         }
+                        
+                        if (loBits >= LAYERS_MAX || seq_channel_set_layer(seqChannel, loBits) != 0) {
+                            break;
+                        }
+
                         seqChannel->layers[loBits]->scriptState.pc = &seqData[temp16];
                         break;
 

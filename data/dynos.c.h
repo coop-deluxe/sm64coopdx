@@ -38,7 +38,7 @@ void dynos_generate_packs(const char* directory);
 
 // -- audio -- //
 void dynos_audio_reset_mods();
-bool dynos_audio_override(u8 sequenceId, s32* bankId, void** seqData);
+bool dynos_audio_override(u8 sequenceId, s32* bankId, void** seqData, s64* seqDataLen);
 void dynos_audio_create_override(u8 sequenceId, u8 bankId, u8 defaultVolume, const char *filepath);
 u8 dynos_audio_alloc_sequence(void);
 

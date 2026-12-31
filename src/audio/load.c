@@ -1557,14 +1557,14 @@ void load_sequence(u32 player, u32 seqId, s32 loadAsync) {
 
 #ifndef VERSION_SH
 void load_sequence_internal(u32 player, u32 seqId, s32 loadAsync) {
-    void *sequenceData;
     struct SequencePlayer *seqPlayer = &gSequencePlayers[player];
-    UNUSED u32 padding[2];
+    void *sequenceData = NULL;
+    s64 sequenceLength = 0;
 
     // do custom music override
     {
         s32 bankId = 0;
-        if (dynos_audio_override(seqId, &bankId, &sequenceData)) {
+        if (dynos_audio_override(seqId, &bankId, &sequenceData, &sequenceLength)) {
             sequence_player_disable(seqPlayer);
             seqPlayer->defaultBank[0] = bankId;
 
@@ -1583,6 +1583,7 @@ void load_sequence_internal(u32 player, u32 seqId, s32 loadAsync) {
             seqPlayer->delay = 0;
             seqPlayer->enabled = TRUE;
             seqPlayer->seqData = sequenceData;
+            seqPlayer->seqLen = sequenceLength;
             seqPlayer->scriptState.pc = sequenceData;
             return;
         }
@@ -1660,6 +1661,7 @@ void load_sequence_internal(u32 player, u32 seqId, s32 loadAsync) {
     seqPlayer->delay = 0;
     seqPlayer->enabled = TRUE;
     seqPlayer->seqData = sequenceData;
+    seqPlayer->seqLen = gSeqFileHeader->seqArray[seqId].len;
     seqPlayer->scriptState.pc = sequenceData;
 }
 #endif

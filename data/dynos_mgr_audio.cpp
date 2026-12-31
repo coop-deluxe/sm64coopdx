@@ -103,7 +103,7 @@ void DynOS_Audio_ResetMods() {
     }
 }
 
-static bool DynOS_Audio_LoadEntry(AudioOverrideEntry *aOverride, u8 aSequenceId, s32 *aBankId, void **aSeqData) {
+static bool DynOS_Audio_LoadEntry(AudioOverrideEntry *aOverride, u8 aSequenceId, s32 *aBankId, void **aSeqData, s64 *aSeqDataLen) {
     if (aOverride == NULL || !aOverride->enabled) { return false; }
 
     *aBankId = aOverride->bank;
@@ -112,6 +112,7 @@ static bool DynOS_Audio_LoadEntry(AudioOverrideEntry *aOverride, u8 aSequenceId,
     if (aOverride->loaded) {
         sound_set_background_music_default_volume(aSequenceId, aOverride->defaultVolume);
         *aSeqData = aOverride->buffer;
+        *aSeqDataLen = aOverride->length;
         return true;
     }
 
@@ -155,10 +156,11 @@ static bool DynOS_Audio_LoadEntry(AudioOverrideEntry *aOverride, u8 aSequenceId,
     sound_set_background_music_default_volume(aSequenceId, aOverride->defaultVolume);
 
     *aSeqData = buffer;
+    *aSeqDataLen = length;
     return true;
 }
 
-bool DynOS_Audio_Override(u8 aSequenceId, s32 *aBankId, void **aSeqData) {
+bool DynOS_Audio_Override(u8 aSequenceId, s32 *aBankId, void **aSeqData, s64 *aSeqDataLen) {
     if (aSequenceId >= MAX_AUDIO_OVERRIDE) { return false; }
 
     AudioOverrideEntry *override = DynOS_Audio_GetActiveOverride(aSequenceId);
@@ -166,7 +168,7 @@ bool DynOS_Audio_Override(u8 aSequenceId, s32 *aBankId, void **aSeqData) {
         return false;
     }
 
-    return DynOS_Audio_LoadEntry(override, aSequenceId, aBankId, aSeqData);
+    return DynOS_Audio_LoadEntry(override, aSequenceId, aBankId, aSeqData, aSeqDataLen);
 }
 
 void DynOS_Audio_ActivatePackOverride(AudioOverrideEntry *aOverride) {

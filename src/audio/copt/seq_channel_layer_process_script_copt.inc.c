@@ -78,7 +78,7 @@ void seq_channel_layer_process_script(struct SequenceChannelLayer *layer) {
     struct SequenceChannel *seqChannel = layer->seqChannel;
     struct SequencePlayer *seqPlayer = seqChannel->seqPlayer;
     u8 *seqData = seqPlayer->seqData;
-    s64 seqLen = gSeqFileHeader->seqArray[seqPlayer->seqId].len;
+    s64 seqLen = seqPlayer->seqLen;
     
     struct M64ScriptState *state = NULL;
     for (;;) {

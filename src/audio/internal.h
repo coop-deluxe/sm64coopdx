@@ -147,22 +147,21 @@ struct NotePool
 };
 
 struct VibratoState {
-    /*0x00, 0x00*/ struct SequenceChannel *seqChannel;
-    /*0x04, 0x04*/ u32 time;
+    u8 active;
+    u16 delay;
+    u16 rateChangeTimer;
+    u16 extentChangeTimer;
+    u32 time;
 #if defined(VERSION_EU) || defined(VERSION_SH)
-    /*    , 0x08*/ s16 *curve;
-    /*    , 0x0C*/ f32 extent;
-    /*    , 0x10*/ f32 rate;
-    /*    , 0x14*/ u8 active;
+    f32 extent;
+    f32 rate;
+    s16 *curve;
 #else
-    /*0x08,     */ s8 *curve;
-    /*0x0C,     */ u8 active;
-    /*0x0E,     */ u16 rate;
-    /*0x10,     */ u16 extent;
+    u16 extent;
+    u16 rate;
+    s8 *curve;
 #endif
-    /*0x12, 0x16*/ u16 rateChangeTimer;
-    /*0x14, 0x18*/ u16 extentChangeTimer;
-    /*0x16, 0x1A*/ u16 delay;
+    struct SequenceChannel *seqChannel;
 }; // size = 0x18, 0x1C on EU
 
 // Pitch sliding by up to one octave in the positive direction. Negative
@@ -272,82 +271,76 @@ struct M64ScriptState {
 // Also known as a Group, according to debug strings.
 struct SequencePlayer
 {
-    /*US/JP, EU,    SH   */
 #if defined(VERSION_EU) || defined(VERSION_SH)
-    /*0x000, 0x000, 0x000*/ u8 enabled : 1;
+    u8 enabled : 1;
 #else
-    /*0x000, 0x000*/ volatile u8 enabled : 1;
+    volatile u8 enabled : 1;
 #endif
-    /*0x000, 0x000*/ u8 finished : 1; // never read
-    /*0x000, 0x000*/ u8 muted : 1;
-    /*0x000, 0x000*/ u8 seqDmaInProgress : 1;
-    /*0x000, 0x000*/ u8 bankDmaInProgress : 1;
+
+    u8 finished : 1; // never read
+    u8 muted : 1;
+    u8 seqDmaInProgress : 1;
+    u8 bankDmaInProgress : 1;
+    
 #if defined(VERSION_EU) || defined(VERSION_SH)
-    /*       0x000*/ u8 recalculateVolume : 1;
+    u8 recalculateVolume : 1;
 #endif
+
 #ifdef VERSION_SH
-    /*              0x000*/ u8 unkSh: 1;
+    u8 unkSh: 1;
 #endif
-#if defined(VERSION_JP) || defined(VERSION_US)
-    /*0x001       */ s8 seqVariation;
-#endif
-    /*0x002, 0x001, 0x001*/ u8 state;
-    /*0x003, 0x002*/ u8 noteAllocPolicy;
-    /*0x004, 0x003*/ u8 muteBehavior;
-    /*0x005, 0x004*/ u8 seqId;
-    /*0x006, 0x005*/ u8 defaultBank[1]; // must be an array to get a comparison
+
+    u8 state;
+    u8 noteAllocPolicy;
+    u8 muteBehavior;
+    u8 seqId;
+    u8 defaultBank[1]; // must be an array to get a comparison
     // to match; other u8's might also be part of that array
-    /*0x007, 0x006*/ u8 loadingBankId;
-#if defined(VERSION_JP) || defined(VERSION_US)
-    /*0x008, ?????*/ u8 loadingBankNumInstruments;
-    /*0x009, ?????*/ u8 loadingBankNumDrums;
-#endif
+    u8 loadingBankId;
 #if defined(VERSION_EU) || defined(VERSION_SH)
-    /*     , 0x007, 0x007*/ s8 seqVariationEu[1];
-#endif
-    /*0x00A, 0x008*/ u16 tempo; // beats per minute in JP, tatums per minute in US/EU
-    /*0x00C, 0x00A*/ u16 tempoAcc;
-#if defined(VERSION_JP) || defined(VERSION_US)
-    /*0x00E, 0x010*/ u16 fadeRemainingFrames;
-#endif
-#ifdef VERSION_SH
-    /*              0x00C*/ s16 tempoAdd;
-#endif
-    /*0x010, 0x00C, 0x00E*/ s16 transposition;
-    /*0x012, 0x00E, 0x010*/ u16 delay;
-#if defined(VERSION_EU) || defined(VERSION_SH)
-    /*0x00E, 0x010, 0x012*/ u16 fadeRemainingFrames;
-    /*     , 0x012, 0x014*/ u16 fadeTimerUnkEu;
-#endif
-    /*0x014, 0x014*/ u8 *seqData; // buffer of some sort
-    /*0x018, 0x018, 0x1C*/ f32 fadeVolume; // set to 1.0f
-    /*0x01C, 0x01C*/ f32 fadeVelocity; // set to 0.0f
-    /*0x020, 0x020, 0x024*/ f32 volume; // set to 0.0f
-    /*0x024, 0x024*/ f32 muteVolumeScale; // set to 0.5f
-#if defined(VERSION_EU) || defined(VERSION_SH)
-    /*     , 0x028, 0x02C*/ f32 fadeVolumeScale;
-    /*     , 0x02C*/ f32 appliedFadeVolume;
+    s8 seqVariationEu[1];
 #else
-    /*            */ u8 pad2[4];
+    u8 loadingBankNumInstruments;
+    u8 loadingBankNumDrums;
+    s8 seqVariation;
 #endif
-    /*0x02C, 0x030, 0x034*/ struct SequenceChannel *channels[CHANNELS_MAX];
-    /*0x06C, 0x070*/ struct M64ScriptState scriptState;
-    /*0x088, 0x08C*/ u8 *shortNoteVelocityTable;
-    /*0x08C, 0x090*/ u8 *shortNoteDurationTable;
-    /*0x090, 0x094*/ struct NotePool notePool;
-    /*0x0D0, 0x0D4*/ OSMesgQueue seqDmaMesgQueue;
-    /*0x0E8, 0x0EC*/ OSMesg seqDmaMesg;
-    /*0x0EC, 0x0F0*/ OSIoMesg seqDmaIoMesg;
-    /*0x100, 0x108*/ OSMesgQueue bankDmaMesgQueue;
-    /*0x118, 0x120*/ OSMesg bankDmaMesg;
-    /*0x11C, 0x124*/ OSIoMesg bankDmaIoMesg;
-    /*0x130, 0x13C*/ u8 *bankDmaCurrMemAddr;
+    s16 transposition;
+#ifdef VERSION_SH
+    s16 tempoAdd;
+#endif
+    u16 tempo; // beats per minute in JP, tatums per minute in US/EU
+    u16 tempoAcc;
+    u16 delay;
+    u16 fadeRemainingFrames;
+#if defined(VERSION_EU) || defined(VERSION_SH)
+    u16 fadeTimerUnkEu;
+    f32 fadeVolumeScale;
+    f32 appliedFadeVolume;
+#endif
+    f32 fadeVolume; // set to 1.0f
+    f32 fadeVelocity; // set to 0.0f
+    f32 volume; // set to 0.0f
+    f32 volumeScale;
+    f32 muteVolumeScale; // set to 0.5f
+    s64 seqLen; // Custom addition to store the length of our sequence buffer. (seqData)
+    ssize_t bankDmaRemaining;
+    uintptr_t bankDmaCurrDevAddr;
+    u8 *bankDmaCurrMemAddr;
+    u8 *shortNoteVelocityTable;
+    u8 *shortNoteDurationTable;
+    u8 *seqData; // Buffer for all of the data of a sequence.
 #if defined(VERSION_JP) || defined(VERSION_US)
-    /*0x134, ?????*/ struct AudioBank *loadingBank;
+    struct AudioBank *loadingBank;
 #endif
-    /*0x138, 0x140*/ uintptr_t bankDmaCurrDevAddr;
-    /*0x13C, 0x144*/ ssize_t bankDmaRemaining;
-    /*     ext    */ f32 volumeScale;
+    struct M64ScriptState scriptState;
+    struct NotePool notePool;
+    OSMesgQueue seqDmaMesgQueue;
+    OSMesg seqDmaMesg;
+    OSIoMesg seqDmaIoMesg;
+    OSMesgQueue bankDmaMesgQueue;
+    OSMesg bankDmaMesg;
+    OSIoMesg bankDmaIoMesg;
+    struct SequenceChannel *channels[CHANNELS_MAX];
 }; // size = 0x140, 0x148 on EU, 0x14C on SH
 
 struct AdsrSettings
@@ -362,30 +355,30 @@ struct AdsrSettings
 }; // size = 0x8
 
 struct AdsrState {
-    /*0x00, 0x00*/ u8 action;
-    /*0x01, 0x01*/ u8 state;
+    u8 action;
+    u8 state;
 #if defined(VERSION_JP) || defined(VERSION_US)
-    /*0x02,     */ s16 initial; // always 0
-    /*0x04,     */ s16 target;
-    /*0x06,     */ s16 current;
+    s16 initial; // always 0
 #endif
-    /*0x08, 0x02*/ s16 envIndex;
-    /*0x0A, 0x04*/ s16 delay;
+    s16 envIndex;
+    s16 delay;
 #if defined(VERSION_EU) || defined(VERSION_SH)
-    /*    , 0x08*/ f32 sustain;
-    /*    , 0x0C*/ f32 velocity;
-    /*    , 0x10*/ f32 fadeOutVel;
-    /*    , 0x14*/ f32 current;
-    /*    , 0x18*/ f32 target;
+    f32 current;
+    f32 target;
+    f32 sustain;
+    f32 fadeOutVel;
+    f32 velocity;
     s32 pad1C;
 #else
-    /*0x0C,     */ s16 sustain;
-    /*0x0E,     */ s16 fadeOutVel;
-    /*0x10,     */ s32 velocity;
-    /*0x14,     */ s32 currentHiRes;
-    /*0x18,     */ s16 *volOut;
+    s16 current;
+    s16 target;
+    s16 sustain;
+    s16 fadeOutVel;
+    s32 velocity;
+    s32 currentHiRes;
+    s16 *volOut;
 #endif
-    /*0x1C, 0x20*/ struct AdsrEnvelope *envelope;
+    struct AdsrEnvelope *envelope;
 }; // size = 0x20, 0x24 in EU
 
 struct ReverbBitsData {
