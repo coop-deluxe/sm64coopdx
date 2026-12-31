@@ -820,23 +820,14 @@ s32 act_in_cannon(struct MarioState *m) {
                 break;
 
             case 2:
-                m->faceAngle[0] -= (s16)(m->controller->stickY * gLevelValues.cannonSensitivity);
-                marioObj->oMarioCannonInputYaw -= (s16)(m->controller->stickX * gLevelValues.cannonSensitivity);
+                s32 pitch = m->faceAngle[0] - (s32)(m->controller->stickY * gLevelValues.cannonSensitivity);
+                s32 yaw = marioObj->oMarioCannonInputYaw - (s32)(m->controller->stickX * gLevelValues.cannonSensitivity);
+                
+                pitch = clamp(pitch, 0, 0x38E3);
+                yaw = clamp(yaw, -0x4000, 0x4000);
 
-                if (m->faceAngle[0] > 0x38E3) {
-                    m->faceAngle[0] = 0x38E3;
-                }
-                if (m->faceAngle[0] < 0) {
-                    m->faceAngle[0] = 0;
-                }
-
-                if (marioObj->oMarioCannonInputYaw > 0x4000) {
-                    marioObj->oMarioCannonInputYaw = 0x4000;
-                }
-                if (marioObj->oMarioCannonInputYaw < -0x4000) {
-                    marioObj->oMarioCannonInputYaw = -0x4000;
-                }
-
+                m->faceAngle[0] = pitch;
+                marioObj->oMarioCannonInputYaw = yaw;
                 m->faceAngle[1] = marioObj->oMarioCannonObjectYaw + marioObj->oMarioCannonInputYaw;
 
                 extern struct MarioState gMarioStates[];
