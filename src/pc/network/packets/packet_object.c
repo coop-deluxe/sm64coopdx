@@ -25,7 +25,10 @@ struct DelayedPacketObject* delayedPacketObjectTail = NULL;
 void network_delayed_packet_object_remember(struct Packet* p) {
     struct DelayedPacketObject* node = calloc(1, sizeof(struct DelayedPacketObject));
     packet_duplicate(p, &node->p);
+    node->p.cursor = p->cursor;
+    node->p.localIndex = p->localIndex;
     node->next = NULL;
+
     LOG_INFO("saving delayed object");
 
     if (delayedPacketObjectHead == NULL) {
@@ -39,6 +42,9 @@ void network_delayed_packet_object_remember(struct Packet* p) {
 
 void network_delayed_packet_object_execute(void) {
     struct DelayedPacketObject* node = delayedPacketObjectHead;
+    delayedPacketObjectHead = NULL;
+    delayedPacketObjectTail = NULL;
+
     while (node != NULL) {
         struct DelayedPacketObject* next = node->next;
         LOG_INFO("executing delayed object");
@@ -46,6 +52,17 @@ void network_delayed_packet_object_execute(void) {
         free(node);
         node = next;
     }
+}
+
+void network_delayed_packet_object_clear(void) {
+    struct DelayedPacketObject* node = delayedPacketObjectHead;
+
+    while (node != NULL) {
+        struct DelayedPacketObject* next = node->next;
+        free(node);
+        node = next;
+    }
+
     delayedPacketObjectHead = NULL;
     delayedPacketObjectTail = NULL;
 }
@@ -416,6 +433,7 @@ void network_receive_object(struct Packet* p) {
     }
 
     // read the header and sanity check the packet
+    u16 cursor = p->cursor;
     u8 fromLocalIndex = 0;
     struct SyncObject* so = packet_read_object_header(p, &fromLocalIndex);
     if (so == NULL) {
@@ -423,8 +441,11 @@ void network_receive_object(struct Packet* p) {
         return;
     }
     struct Object* o = so->o;
+
+    // delay objects received before they're initialized
     if (!sync_object_is_initialized(o->oSyncID)) {
-        LOG_ERROR("received uninitialized sync object");
+        p->cursor = cursor;
+        network_delayed_packet_object_remember(p);
         return;
     }
 
