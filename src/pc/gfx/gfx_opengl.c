@@ -453,11 +453,9 @@ static struct ShaderProgram *gfx_opengl_create_and_load_new_shader(struct ColorC
         }
     }
 
-    append_line(fs_buf, &fs_len, (opt_alpha) ? "vec4 texel = vec4(0.0, 0.0, 0.0, 0.0);" : "vec3 texel = vec3(0.0, 0.0, 0.0);");
-
+    append_str(fs_buf, &fs_len, (opt_alpha) ? "vec4 texel = " : "vec3 texel = ");
     for (int i = 0; i < (opt_2cycle + 1); i++) {
         u8* cmd = &cc->shader_commands[i * 8];
-        append_str(fs_buf, &fs_len, "texel = ");
         if (!ccf.color_alpha_same[i] && opt_alpha) {
             append_str(fs_buf, &fs_len, "vec4(");
             append_formula(fs_buf, &fs_len, cmd, ccf.do_single[i*2+0], ccf.do_multiply[i*2+0], ccf.do_mix[i*2+0], false, false, true);
@@ -469,12 +467,10 @@ static struct ShaderProgram *gfx_opengl_create_and_load_new_shader(struct ColorC
         }
         append_line(fs_buf, &fs_len, ";");
 
-        if (i == 0) {
-            append_line(fs_buf, &fs_len, "texel = mod(texel + 0.5, 2.0) - 0.5;");
+        if (i == 0 && opt_2cycle) {
+            append_str(fs_buf, &fs_len, "texel = ");
         }
     }
-
-    append_line(fs_buf, &fs_len, "texel = clamp(mod(texel + 0.5, 2.0) - 0.5, 0.0, 1.0);");
 
     if (opt_texture_edge && opt_alpha) {
         append_line(fs_buf, &fs_len, "if (texel.a > 0.3) texel.a = 1.0; else discard;");

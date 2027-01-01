@@ -229,6 +229,7 @@ Mtx* gBackgroundSkyboxMtx = NULL;
 static struct GraphNodeBackground* sBackgroundNode = NULL;
 static struct GraphNodeRoot* sBackgroundNodeRoot = NULL;
 static struct GraphNodeCamera* sCameraNode = NULL;
+static Mtx* sInverseCameraMtx = NULL; // allocated from the display list pool, only valid for the current game frame
 
 static struct GrowingArray* sShadowInterp = NULL;
 struct ShadowInterp* gShadowInterpCurrent = NULL;
@@ -281,6 +282,7 @@ static void reset_mtx(void) {
 
 void patch_mtx_before(void) {
     init_mtx();
+    sInverseCameraMtx = NULL;
 
     if (sPerspectiveNode != NULL) {
         sPerspectiveNode->prevFov = sPerspectiveNode->fov;
@@ -393,6 +395,13 @@ void patch_mtx_interpolated(f32 delta) {
         delta_interpolate_vec3f(focusInterp, sCameraNode->prevFocus, sCameraNode->focus, delta);
         mtxf_lookat(camInterp.m, posInterp, focusInterp, sCameraNode->roll);
         mtxf_to_mtx(&camInterp, camInterp.m);
+
+        // the lighting engine and fresnel strip the camera off of the interpolated modelview matrices,
+        // so the inverse camera matrix has to match the interpolated camera
+        Mat4 invCamInterp;
+        if (sInverseCameraMtx && mtxf_inverse_non_affine(invCamInterp, camInterp.m)) {
+            mtxf_to_mtx(sInverseCameraMtx, invCamInterp);
+        }
     }
 
     for (u32 i = 0; i < sMtxTbl->count; i++) {
@@ -412,7 +421,7 @@ void patch_mtx_interpolated(f32 delta) {
             srcMtxPrev = &bufMtxPrev;
         }
         delta_interpolate_mtx(&interp->interp, srcMtxPrev, srcMtx, delta);
-        if (interp->usingCamSpace) {
+        if (interp->usingCamSpace && translateCamSpace) {
             // transform back to camera space, respecting camera interpolation
             mtxf_mul(interp->interp.m, interp->interp.m, camInterp.m);
         }
@@ -766,6 +775,7 @@ static void geo_process_camera(struct GraphNodeCamera *node) {
     }
     node->prevTimestamp = gGlobalTimer;
     sCameraNode = node;
+    sInverseCameraMtx = NULL;
 
     // Increment the matrix stack, If we fail to do so. Just return.
     if (!increment_mat_stack()) { return; }
@@ -781,6 +791,7 @@ static void geo_process_camera(struct GraphNodeCamera *node) {
         Mtx *invMtx = alloc_display_list(sizeof(Mtx));
         mtxf_to_mtx(invMtx, invCameraMatrix);
         gSPMatrix(gDisplayListHead++, invMtx, G_MTX_INVERSE_CAMERA_EXT);
+        sInverseCameraMtx = invMtx; // updated every interpolated frame
     }
 
     if (node->fnNode.node.children != 0) {
@@ -2076,6 +2087,7 @@ static void geo_clear_interp_variables(void) {
 
     sMtxTbl->count = 0;
     sCameraNode = NULL;
+    sInverseCameraMtx = NULL;
     gCurGraphNodeProcessingObject = NULL;
     gCurGraphNodeMarioState = NULL;
 }
