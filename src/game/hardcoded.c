@@ -135,6 +135,8 @@ struct LevelValues gDefaultLevelValues = {
     .ceilNormalMaxY                   = -0.01,
     .skipGoddard                      = FALSE,
     .skipFileSelect                   = TRUE,
+    .cannonSensitivity                = 10.0f,
+    .cannonLaunchSpeed                = 100.0f,
 };
 
 struct LevelValues gLevelValues = { 0 };

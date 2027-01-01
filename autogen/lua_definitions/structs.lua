@@ -1073,6 +1073,8 @@
 --- @field public ceilNormalMaxY number
 --- @field public skipGoddard integer
 --- @field public skipFileSelect integer
+--- @field public cannonSensitivity number
+--- @field public cannonLaunchSpeed number
 
 --- @class MarioAnimation
 --- @field public currentAnimAddr Pointer_integer

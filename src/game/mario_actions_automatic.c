@@ -24,6 +24,7 @@
 #include "pc/configfile.h"
 #include "pc/network/network.h"
 #include "pc/lua/smlua.h"
+#include "game/hardcoded.h"
 
 #define POLE_NONE          0
 #define POLE_TOUCHED_FLOOR 1
@@ -786,8 +787,6 @@ s32 act_in_cannon(struct MarioState *m) {
     s16 startFacePitch = m->faceAngle[0];
     s16 startFaceYaw = m->faceAngle[1];
 
-    f32 cannonSensitivity = 5.0f;
-
     if (m->usedObj != NULL) {
         switch (m->actionState) {
             case 0:
@@ -821,30 +820,21 @@ s32 act_in_cannon(struct MarioState *m) {
                 break;
 
             case 2:
-                m->faceAngle[0] -= (s16)(m->controller->stickY * cannonSensitivity);
-                marioObj->oMarioCannonInputYaw -= (s16)(m->controller->stickX * cannonSensitivity);
+                s32 pitch = m->faceAngle[0] - (s32)(m->controller->stickY * gLevelValues.cannonSensitivity);
+                s32 yaw = marioObj->oMarioCannonInputYaw - (s32)(m->controller->stickX * gLevelValues.cannonSensitivity);
+                
+                pitch = clamp(pitch, 0, 0x38E3);
+                yaw = clamp(yaw, -0x4000, 0x4000);
 
-                if (m->faceAngle[0] > 0x38E3) {
-                    m->faceAngle[0] = 0x38E3;
-                }
-                if (m->faceAngle[0] < 0) {
-                    m->faceAngle[0] = 0;
-                }
-
-                if (marioObj->oMarioCannonInputYaw > 0x4000) {
-                    marioObj->oMarioCannonInputYaw = 0x4000;
-                }
-                if (marioObj->oMarioCannonInputYaw < -0x4000) {
-                    marioObj->oMarioCannonInputYaw = -0x4000;
-                }
-
+                m->faceAngle[0] = pitch;
+                marioObj->oMarioCannonInputYaw = yaw;
                 m->faceAngle[1] = marioObj->oMarioCannonObjectYaw + marioObj->oMarioCannonInputYaw;
 
                 extern struct MarioState gMarioStates[];
                 if (m->input & INPUT_A_PRESSED && m == &gMarioStates[0]) {
-                    m->forwardVel = 100.0f * coss(m->faceAngle[0]);
+                    m->forwardVel = gLevelValues.cannonLaunchSpeed * coss(m->faceAngle[0]);
 
-                    m->vel[1] = 100.0f * sins(m->faceAngle[0]);
+                    m->vel[1] = gLevelValues.cannonLaunchSpeed * sins(m->faceAngle[0]);
 
                     m->pos[0] += 120.0f * coss(m->faceAngle[0]) * sins(m->faceAngle[1]);
                     m->pos[1] += 120.0f * sins(m->faceAngle[0]);
