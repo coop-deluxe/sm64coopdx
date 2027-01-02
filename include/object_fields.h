@@ -24,6 +24,8 @@
 #define OBJECT_FIELD_SURFACE(index)       index
 #define OBJECT_FIELD_VPTR(index)          index
 #define OBJECT_FIELD_CVPTR(index)         index
+#define OBJECT_FIELD_V3I(index)           index
+#define OBJECT_FIELD_V3F(index)           index
 #else
 #define OBJECT_FIELD_U16(index, subIndex)     rawData.asU16[index][subIndex]
 #define OBJECT_FIELD_S16(index, subIndex)     rawData.asS16[index][subIndex]
@@ -42,6 +44,8 @@
 #define OBJECT_FIELD_SURFACE(index)           ptrData.asSurface[index]
 #define OBJECT_FIELD_VPTR(index)              ptrData.asVoidPtr[index]
 #define OBJECT_FIELD_CVPTR(index)             ptrData.asConstVoidPtr[index]
+#define OBJECT_FIELD_V3I(index)               rawData.asS32[index]
+#define OBJECT_FIELD_V3F(index)               rawData.asF32[index]
 #endif
 
 // 0x088 (0x00), the first field, is object-specific and defined below the common fields.
@@ -53,9 +57,11 @@
 #define /*0x098*/ oSyncID                     OBJECT_FIELD_U32(0x04)
 #define /*0x09C*/ oIntangibleTimer            OBJECT_FIELD_S32(0x05)
 #define /*0x0A0*/ O_POS_INDEX                 0x06
+#define           oPos                        OBJECT_FIELD_V3F(O_POS_INDEX)
 #define /*0x0A0*/ oPosX                       OBJECT_FIELD_F32(O_POS_INDEX + 0)
 #define /*0x0A4*/ oPosY                       OBJECT_FIELD_F32(O_POS_INDEX + 1)
 #define /*0x0A8*/ oPosZ                       OBJECT_FIELD_F32(O_POS_INDEX + 2)
+#define           oVel                        OBJECT_FIELD_V3F(0x09)
 #define /*0x0AC*/ oVelX                       OBJECT_FIELD_F32(0x09)
 #define /*0x0B0*/ oVelY                       OBJECT_FIELD_F32(0x0A)
 #define /*0x0B4*/ oVelZ                       OBJECT_FIELD_F32(0x0B)
@@ -67,6 +73,7 @@
 #define /*0x0C4*/ O_MOVE_ANGLE_PITCH_INDEX    (O_MOVE_ANGLE_INDEX + 0)
 #define /*0x0C4*/ O_MOVE_ANGLE_YAW_INDEX      (O_MOVE_ANGLE_INDEX + 1)
 #define /*0x0C4*/ O_MOVE_ANGLE_ROLL_INDEX     (O_MOVE_ANGLE_INDEX + 2)
+#define           oMoveAngle                  OBJECT_FIELD_V3I(O_MOVE_ANGLE_INDEX)
 #define /*0x0C4*/ oMoveAnglePitch             OBJECT_FIELD_S32(O_MOVE_ANGLE_PITCH_INDEX)
 #define /*0x0C8*/ oMoveAngleYaw               OBJECT_FIELD_S32(O_MOVE_ANGLE_YAW_INDEX)
 #define /*0x0CC*/ oMoveAngleRoll              OBJECT_FIELD_S32(O_MOVE_ANGLE_ROLL_INDEX)
@@ -74,6 +81,7 @@
 #define /*0x0D0*/ O_FACE_ANGLE_PITCH_INDEX    (O_FACE_ANGLE_INDEX + 0)
 #define /*0x0D0*/ O_FACE_ANGLE_YAW_INDEX      (O_FACE_ANGLE_INDEX + 1)
 #define /*0x0D0*/ O_FACE_ANGLE_ROLL_INDEX     (O_FACE_ANGLE_INDEX + 2)
+#define           oFaceAngle                  OBJECT_FIELD_V3I(O_FACE_ANGLE_INDEX)
 #define /*0x0D0*/ oFaceAnglePitch             OBJECT_FIELD_S32(O_FACE_ANGLE_PITCH_INDEX)
 #define /*0x0D4*/ oFaceAngleYaw               OBJECT_FIELD_S32(O_FACE_ANGLE_YAW_INDEX)
 #define /*0x0D8*/ oFaceAngleRoll              OBJECT_FIELD_S32(O_FACE_ANGLE_ROLL_INDEX)
@@ -84,6 +92,7 @@
 #define /*0x0EC*/ oMoveFlags                  OBJECT_FIELD_U32(0x19)
 #define /*0x0F0*/ oAnimState                  OBJECT_FIELD_S32(0x1A)
 // 0x0F4-0x110 (0x1B-0x22) are object specific and defined below the common fields.
+#define           oAngleVel                   OBJECT_FIELD_V3I(0x23)
 #define /*0x114*/ oAngleVelPitch              OBJECT_FIELD_S32(0x23)
 #define /*0x118*/ oAngleVelYaw                OBJECT_FIELD_S32(0x24)
 #define /*0x11C*/ oAngleVelRoll               OBJECT_FIELD_S32(0x25)
@@ -94,6 +103,7 @@
 #define /*0x130*/ oInteractType               OBJECT_FIELD_U32(0x2A)
 #define /*0x134*/ oInteractStatus             OBJECT_FIELD_S32(0x2B)
 #define /*0x138*/ O_PARENT_RELATIVE_POS_INDEX 0x2C
+#define           oParentRelativePos          OBJECT_FIELD_V3F(O_PARENT_RELATIVE_POS_INDEX)
 #define /*0x138*/ oParentRelativePosX         OBJECT_FIELD_F32(O_PARENT_RELATIVE_POS_INDEX + 0)
 #define /*0x13C*/ oParentRelativePosY         OBJECT_FIELD_F32(O_PARENT_RELATIVE_POS_INDEX + 1)
 #define /*0x140*/ oParentRelativePosZ         OBJECT_FIELD_F32(O_PARENT_RELATIVE_POS_INDEX + 2)
@@ -105,6 +115,7 @@
 #define /*0x158*/ oBounciness                 OBJECT_FIELD_F32(0x34)
 #define /*0x15C*/ oDistanceToMario            OBJECT_FIELD_F32(0x35)
 #define /*0x160*/ oAngleToMario               OBJECT_FIELD_S32(0x36)
+#define           oHomePos                    OBJECT_FIELD_V3F(0x37)
 #define /*0x164*/ oHomeX                      OBJECT_FIELD_F32(0x37)
 #define /*0x168*/ oHomeY                      OBJECT_FIELD_F32(0x38)
 #define /*0x16C*/ oHomeZ                      OBJECT_FIELD_F32(0x39)
@@ -217,6 +228,7 @@
 #define /*0x0F8*/ oBobombBuddyHasTalkedToMario OBJECT_FIELD_S32(0x1C)
 #define /*0x0FC*/ oBobombBuddyRole             OBJECT_FIELD_S32(0x1D)
 #define /*0x100*/ oBobombBuddyCannonStatus     OBJECT_FIELD_S32(0x1E)
+#define           oBobombBuddyPosCopy          OBJECT_FIELD_V3F(0x20)
 #define /*0x108*/ oBobombBuddyPosXCopy         OBJECT_FIELD_F32(0x20)
 #define /*0x10C*/ oBobombBuddyPosYCopy         OBJECT_FIELD_F32(0x21)
 #define /*0x110*/ oBobombBuddyPosZCopy         OBJECT_FIELD_F32(0x22)
@@ -301,6 +313,7 @@
 #define /*0x0F4*/ oBowserPuzzleCompletionFlags OBJECT_FIELD_S32(0x1B)
 
 /* Bowser Puzzle Piece */
+#define           oBowserPuzzlePieceOffset                   OBJECT_FIELD_V3F(0x1D)
 #define /*0x0FC*/ oBowserPuzzlePieceOffsetX                  OBJECT_FIELD_F32(0x1D)
 #define /*0x100*/ oBowserPuzzlePieceOffsetY                  OBJECT_FIELD_F32(0x1E)
 #define /*0x104*/ oBowserPuzzlePieceOffsetZ                  OBJECT_FIELD_F32(0x1F)
@@ -326,6 +339,7 @@
 
 /* Bully (all variants) */
 #define /*0x0F4*/ oBullySubtype                      OBJECT_FIELD_S32(0x1B)
+#define           oBullyPrevPos                      OBJECT_FIELD_V3F(0x1C)
 #define /*0x0F8*/ oBullyPrevX                        OBJECT_FIELD_F32(0x1C)
 #define /*0x0FC*/ oBullyPrevY                        OBJECT_FIELD_F32(0x1D)
 #define /*0x100*/ oBullyPrevZ                        OBJECT_FIELD_F32(0x1E)
@@ -604,6 +618,7 @@
 #define /*0x0F8*/ oKleptoUnkF8                 OBJECT_FIELD_F32(0x1C)
 #define /*0x0FC*/ oKleptoUnkFC                 OBJECT_FIELD_F32(0x1D)
 #define /*0x100*/ oKleptoSpeed                 OBJECT_FIELD_F32(0x1E)
+#define           oKleptoStartPos              OBJECT_FIELD_V3F(0x1F)
 #define /*0x104*/ oKleptoStartPosX             OBJECT_FIELD_F32(0x1F)
 #define /*0x108*/ oKleptoStartPosY             OBJECT_FIELD_F32(0x20)
 #define /*0x10C*/ oKleptoStartPosZ             OBJECT_FIELD_F32(0x21)
@@ -668,6 +683,7 @@
 /* Main Menu Button */
 #define /*0x0F4*/ oMenuButtonState       OBJECT_FIELD_S32(0x1B)
 #define /*0x0F8*/ oMenuButtonTimer       OBJECT_FIELD_S32(0x1C)
+#define           oMenuButtonOrigPos     OBJECT_FIELD_V3F(0x1D)
 #define /*0x0FC*/ oMenuButtonOrigPosX    OBJECT_FIELD_F32(0x1D)
 #define /*0x100*/ oMenuButtonOrigPosY    OBJECT_FIELD_F32(0x1E)
 #define /*0x104*/ oMenuButtonOrigPosZ    OBJECT_FIELD_F32(0x1F)
@@ -676,6 +692,7 @@
 #define /*0x110*/ oMenuButtonIsCustom    OBJECT_FIELD_S32(0x22)
 
 /* Manta Ray */
+#define           oMantaTargetAngle OBJECT_FIELD_V3I(0x1B)
 #define /*0x0F4*/ oMantaTargetPitch OBJECT_FIELD_S32(0x1B)
 #define /*0x0F8*/ oMantaTargetYaw   OBJECT_FIELD_S32(0x1C)
 
@@ -700,6 +717,7 @@
 /* Monty Mole */
 #define /*0x0F4*/ oMontyMoleCurrentHole           OBJECT_FIELD_OBJ(0x1B)
 #define /*0x0F8*/ oMontyMoleHeightRelativeToFloor OBJECT_FIELD_F32(0x1C)
+#define           oMontyMoleHolePos               OBJECT_FIELD_V3F(0x1D)
 #define /*0x0FC*/ oMontyMoleHoleX                 OBJECT_FIELD_F32(0x1D)
 #define /*0x100*/ oMontyMoleHoleY                 OBJECT_FIELD_F32(0x1E)
 #define /*0x104*/ oMontyMoleHoleZ                 OBJECT_FIELD_F32(0x1F)
@@ -958,6 +976,7 @@
 
 /* Swoop */
 #define /*0x0F4*/ oSwoopBonkCountdown OBJECT_FIELD_S32(0x1B)
+#define           oSwoopTargetAngle   OBJECT_FIELD_V3I(0x1C)
 #define /*0x0F8*/ oSwoopTargetPitch   OBJECT_FIELD_S32(0x1C)
 #define /*0x0FC*/ oSwoopTargetYaw     OBJECT_FIELD_S32(0x1D)
 
@@ -965,6 +984,7 @@
 #define /*0x0F4*/ oThwompRandomTimer OBJECT_FIELD_S32(0x1B)
 
 /* Tilting Platform */
+#define           oTiltingPyramidNormal          OBJECT_FIELD_V3F(0x1B)
 #define /*0x0F4*/ oTiltingPyramidNormalX         OBJECT_FIELD_F32(0x1B)
 #define /*0x0F8*/ oTiltingPyramidNormalY         OBJECT_FIELD_F32(0x1C)
 #define /*0x0FC*/ oTiltingPyramidNormalZ         OBJECT_FIELD_F32(0x1D)
@@ -1111,9 +1131,11 @@
 #define /*0x100*/ oWaterObjUnk100 OBJECT_FIELD_S32(0x1E)
 
 /* Water Ring (both variants) */
+#define           oWaterRingScalePhase       OBJECT_FIELD_V3I(0x1B)
 #define /*0x0F4*/ oWaterRingScalePhaseX      OBJECT_FIELD_S32(0x1B)
 #define /*0x0F8*/ oWaterRingScalePhaseY      OBJECT_FIELD_S32(0x1C)
 #define /*0x0FC*/ oWaterRingScalePhaseZ      OBJECT_FIELD_S32(0x1D)
+#define           oWaterRingNormal           OBJECT_FIELD_V3F(0x1E)
 #define /*0x100*/ oWaterRingNormalX          OBJECT_FIELD_F32(0x1E)
 #define /*0x104*/ oWaterRingNormalY          OBJECT_FIELD_F32(0x1F)
 #define /*0x108*/ oWaterRingNormalZ          OBJECT_FIELD_F32(0x20)
@@ -1178,5 +1200,26 @@
 
 /* Point Light */
 #define /*0x0F4*/ oLightID        OBJECT_FIELD_S32(0x1B)
+
+#ifndef LUA_FIELDS
+#undef oPos
+#undef oVel
+#undef oMoveAngle
+#undef oFaceAngle
+#undef oAngleVel
+#undef oParentRelativePos
+#undef oHomePos
+#undef oBobombBuddyPosCopy
+#undef oBowserPuzzlePieceOffset
+#undef oBullyPrevPos
+#undef oKleptoStartPos
+#undef oMenuButtonOrigPos
+#undef oMantaTargetAngle
+#undef oMontyMoleHolePos
+#undef oSwoopTargetAngle
+#undef oTiltingPyramidNormal
+#undef oWaterRingScalePhase
+#undef oWaterRingNormal
+#endif
 
 #endif // OBJECT_FIELDS_H
